@@ -1,0 +1,34 @@
+/* Desktop shell root. No z-index on purpose: windows (100 + z), dock,
+   menu bar and menus all stack inside <main class="os">. */
+.dshell {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The one colour the desktop icons and the dock rest in (AppIcon's `quiet` layer), by mood: lavender
+   at sunrise, peach at sunset, plum at night. Pointed at, focused, picked or open, an icon shows its
+   own colours again (desktop.css, dock.css). */
+.dshell {
+  --icon-quiet-from: #bba6ff;
+  --icon-quiet-to: #d6c8ff;
+  --icon-quiet-bloom: #e9e1ff;
+  --icon-quiet-ink: #3b2559;
+  --icon-quiet-shade: #3b2559;
+}
+
+:root[data-mood='sunset'] .dshell {
+  --icon-quiet-from: #ffb08f;
+  --icon-quiet-to: #ffcbb3;
+  --icon-quiet-bloom: #ffe99a;
+  --icon-quiet-ink: #7a3b2e;
+  --icon-quiet-shade: #c93a2c;
+}
+
+:root[data-mood='night'] .dshell {
+  --icon-quiet-from: #5e4782;
+  --icon-quiet-to: #3b2559;
+  --icon-quiet-bloom: #8c7aa8;
+  --icon-quiet-ink: #241640;
+  --icon-quiet-shade: #120a22;
+}

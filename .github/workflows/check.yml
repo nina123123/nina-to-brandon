@@ -1,0 +1,50 @@
+# ☀️ NinaOS: checks on every push
+#
+# The live site is on Vercel (https://jainwonpersonalwebsite.vercel.app/), which builds and
+# deploys every push to this repo's default branch by itself. This workflow deploys nothing:
+# it runs the same lint and build on every push and pull request as a safety check, and warns
+# about photos in the repo that still carry hidden metadata (EXIF / GPS / XMP).
+
+name: Check NinaOS
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, build & photo check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # The same build Vercel runs: typecheck, Vite, then hidden photo metadata stripped from dist/.
+      - name: Build
+        run: npm run build
+
+      # The live site always gets clean copies (the build strips them), but a photo committed with
+      # its metadata keeps it in the repo. Plain Python, no Pillow needed.
+      - name: Photos in the repo without hidden metadata
+        run: |
+          if ! python3 scripts/resize-photos.py --check; then
+            echo "::warning::Some photos in the repo still carry hidden metadata. The live site gets clean copies; run python3 scripts/resize-photos.py and commit, so the repo's copies are clean too."
+          fi

@@ -1,0 +1,251 @@
+/*
+ * Nina's arcade on the desktop (DeskArcade.tsx): a wallpaper widget with a tab for each game, the
+ * game below (the games' own compact looks: .hoops__play--desk, .flags__play--desk). On a desktop too
+ * short for it, a small card with a button for each game (DeskArcadeMini.tsx, .darcade-mini).
+ */
+
+/* keep in sync with ARCADE in deskDecor.ts */
+.darcade {
+  box-sizing: border-box;
+  width: 272px;
+  height: 392px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+  animation: darcade-in 760ms var(--ease-spring) both;
+}
+
+@keyframes darcade-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+}
+
+.darcade__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 30px;
+}
+
+/* the games: a little segmented control */
+.darcade__tabs {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+}
+
+.darcade__tab {
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+
+.darcade__tab:hover {
+  color: var(--ink);
+}
+
+.darcade__tab[aria-selected='true'] {
+  color: var(--ink);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.darcade__tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.darcade__board {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--butter-300) 50%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--butter-400) 60%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.darcade__board:hover {
+  background: color-mix(in srgb, var(--butter-300) 75%, transparent);
+}
+
+.darcade__board:active {
+  transform: scale(0.95);
+}
+
+.darcade__board:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+:root[data-mood='night'] .darcade__board {
+  background: color-mix(in srgb, var(--butter-400) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--butter-400) 35%, transparent);
+}
+
+.darcade__top {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.darcade__top b {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.darcade__panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.darcade__panel[hidden] {
+  display: none;
+}
+
+/* ── the small card on a short desktop ─────────────────────────── */
+
+/* keep in sync with MINI in deskDecor.ts */
+.darcade-mini {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 248px;
+  height: 100px;
+  padding: 10px 10px 10px;
+  border-radius: 24px;
+  color: var(--ink);
+  background:
+    radial-gradient(110% 90% at 100% 0%, color-mix(in srgb, var(--butter-300) 55%, transparent), transparent 65%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--mint-300) 42%, transparent), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+  animation: darcade-in 760ms var(--ease-spring) both;
+}
+
+:root[data-mood='night'] .darcade-mini {
+  background-blend-mode: soft-light, soft-light, normal;
+}
+
+.darcade-mini__kicker {
+  margin: 0;
+  padding-left: 6px;
+}
+
+.darcade-mini__games {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.darcade-mini__game {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0 8px;
+  border-radius: 16px;
+  text-align: left;
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+  /* (translate and scale, so the card's entrance transform doesn't fight them) */
+  transition:
+    translate var(--dur-2) var(--ease-spring),
+    scale var(--dur-2) var(--ease-spring);
+}
+
+.darcade-mini__game:hover {
+  translate: 0 -2px;
+}
+
+.darcade-mini__game:active {
+  scale: 0.96;
+}
+
+.darcade-mini__game:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.darcade-mini__icon {
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.darcade-mini__text {
+  display: grid;
+  min-width: 0;
+}
+
+.darcade-mini__title {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.darcade-mini__score {
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.darcade-mini__score b {
+  font-weight: 800;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .darcade-mini__game {
+    transition: none;
+  }
+
+  .darcade-mini__game:hover {
+    translate: none;
+  }
+}

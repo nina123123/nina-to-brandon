@@ -1,0 +1,749 @@
+/*
+ * Flags: the game (FlagGame.tsx: the score/time bar, the flag, its four names) and, in the app, the
+ * high scores beside it (below it when narrow; the arcade's .hboard). The same game stands on the
+ * desktop's arcade widget (.flags__play--desk, at the end).
+ */
+
+/* a size container, like Hoops: the game fits the height that's really there */
+.flags {
+  container-type: size;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.flags__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding: var(--s-4);
+}
+
+.flags__play {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 0;
+  outline: none;
+}
+
+/* ── the score / time bar ───────────────────────────────────────── */
+
+.flags__hud {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0 var(--s-1);
+}
+
+.flags__stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 64px;
+}
+
+.flags__stat--time {
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.flags__num {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.flags__stat--time[data-low] .flags__num {
+  color: var(--accent-ink);
+}
+
+.flags__flags {
+  display: flex;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.flags__fire {
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--on-accent);
+  background: linear-gradient(120deg, var(--butter-300), var(--coral-300));
+  white-space: nowrap;
+  animation: flags-pop var(--dur-4) var(--ease-spring) both;
+}
+
+/* a wrong answer: "−3s" floats off the clock */
+.flags__lost {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--accent-ink);
+  pointer-events: none;
+  animation: flags-lost 900ms var(--ease-out) both;
+}
+
+@keyframes flags-lost {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes flags-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.flags__pause {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.flags__pause:disabled {
+  opacity: 0.4;
+}
+
+/* ── the flag and its names ─────────────────────────────────────── */
+
+.flags__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 0;
+}
+
+/* a 4:3 card (the flags are drawn 4:3); a soft well while one loads */
+.flags__flag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 360px);
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  background: var(--surface-sunken);
+  box-shadow:
+    0 0 0 1px var(--border),
+    var(--shadow-md);
+  overflow: hidden;
+}
+
+.flags__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  animation: flags-in 220ms var(--ease-out) both;
+}
+
+@keyframes flags-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* white flags (Japan's field, say) keep an edge on the white card */
+.flags__flag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(59 37 89 / 0.1);
+  pointer-events: none;
+}
+
+/* (the answer's colours fade in, but never out: the next flag must not show the last one's) */
+.flags__flag[data-state='right'] {
+  box-shadow:
+    0 0 0 3px var(--mint-400),
+    var(--shadow-md);
+  transition: box-shadow var(--dur-2) var(--ease-out);
+}
+
+.flags__flag[data-state='wrong'] {
+  box-shadow:
+    0 0 0 3px var(--accent),
+    var(--shadow-md);
+  transition: box-shadow var(--dur-2) var(--ease-out);
+  animation: flags-shake 360ms var(--ease-out);
+}
+
+@keyframes flags-shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+}
+
+/* on fire: a warm glow round the flag */
+.flags__play[data-fire] .flags__flag:not([data-state]) {
+  box-shadow:
+    0 0 0 2px var(--butter-400),
+    0 0 26px 4px rgb(255 160 90 / 0.45),
+    var(--shadow-md);
+}
+
+/* behind the intro and time's-up cards */
+.flags__mosaic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  opacity: 0.55;
+}
+
+.flags__mosaic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.flags__count {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  color: var(--accent-ink);
+  animation: flags-pop 420ms var(--ease-spring) both;
+}
+
+.flags__broken {
+  position: absolute;
+  inset: auto var(--s-3) var(--s-3);
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--surface-strong);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.flags__skip {
+  font-weight: 700;
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.flags__choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  width: min(100%, 440px);
+}
+
+.flags__choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 12px 8px 10px;
+  border-radius: var(--r-md);
+  text-align: left;
+  font-size: var(--text-base);
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.flags__choice:hover:not(:disabled):not([aria-disabled]) {
+  background: var(--surface-solid);
+  transform: translateY(-1px);
+}
+
+.flags__choice:active:not(:disabled):not([aria-disabled]) {
+  transform: scale(0.97);
+}
+
+.flags__choice:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.flags__choice:disabled {
+  cursor: default;
+}
+
+.flags__choice[aria-disabled] {
+  cursor: default;
+}
+
+.flags__key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-sunken);
+}
+
+.flags__choice:disabled .flags__key {
+  opacity: 0.4;
+}
+
+.flags__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.flags__choice[data-state] {
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out);
+}
+
+.flags__choice[data-state='right'] {
+  background: var(--mint-300);
+  border-color: var(--mint-400);
+  color: var(--plum-900);
+}
+
+.flags__choice[data-state='right'] .flags__key {
+  color: var(--plum-900);
+  background: rgb(255 255 255 / 0.6);
+}
+
+.flags__choice[data-state='wrong'] {
+  background: var(--coral-200);
+  border-color: var(--accent);
+  color: var(--plum-900);
+}
+
+.flags__choice[data-state='wrong'] .flags__key {
+  color: var(--plum-900);
+  background: rgb(255 255 255 / 0.6);
+}
+
+.flags__choice[data-state='dim'] {
+  opacity: 0.45;
+}
+
+.flags__hint {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+/* paused: nothing to think about while the clock is stopped */
+.flags__play[data-paused] .flags__img,
+.flags__play[data-paused] .flags__choices {
+  visibility: hidden;
+}
+
+/* ── cards over the game: intro, paused, time's up ─────────────── */
+
+.flags__card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  box-sizing: border-box;
+  width: min(330px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  border-radius: var(--r-lg);
+  text-align: center;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--shadow-lg);
+  translate: -50% 0;
+  animation: flags-card-in var(--dur-4) var(--ease-spring) both;
+}
+
+@keyframes flags-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+.flags__card > * + * {
+  margin-top: var(--s-2);
+}
+
+/* time's up: the card takes the game's place, in the flow (so a long one scrolls with the window, never inside itself) */
+.flags__play[data-phase='over'] .flags__flag,
+.flags__play[data-phase='over'] .flags__choices {
+  display: none;
+}
+
+.flags__over {
+  position: relative;
+  top: auto;
+  left: auto;
+  translate: none;
+  max-height: none;
+  overflow: visible;
+}
+
+/* the hint is for the round */
+.flags__play:is([data-phase='ready'], [data-phase='over']) .flags__hint {
+  visibility: hidden;
+}
+
+.flags__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.flags__rules {
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.flags__go {
+  margin-top: var(--s-4) !important;
+  height: 46px;
+  padding: 0 var(--s-6);
+  font-size: var(--text-base);
+}
+
+.flags__mine {
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.flags__final {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.flags__final b {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: var(--text-4xl);
+  line-height: 1;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.flags__line {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.flags__best {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--accent-ink);
+}
+
+/* the flags missed, to learn from */
+.flags__review {
+  margin-top: var(--s-3) !important;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.flags__reviewtitle {
+  margin: 0 0 var(--s-2);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.flags__missed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 6px 10px;
+  text-align: left;
+}
+
+.flags__missed li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.flags__missed img {
+  flex: none;
+  width: 28px;
+  height: 21px;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.flags__endrow {
+  margin-top: var(--s-3) !important;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+/* ── side by side in a wide window ────────────────────────────── */
+
+@container (min-width: 640px) {
+  .flags__layout {
+    box-sizing: border-box;
+    min-height: 100%;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    align-items: start;
+  }
+}
+
+/* a short window or phone: a smaller flag, so the names stay in view */
+@container (max-height: 620px) {
+  .flags__flag {
+    width: min(100%, 280px);
+  }
+}
+
+@container (max-height: 520px) {
+  .flags__flag {
+    width: min(100%, 220px);
+  }
+
+  .flags__choice {
+    min-height: 44px;
+  }
+}
+
+/* ── on the desktop's arcade widget: compact ───────────────────── */
+
+.flags__play--desk {
+  flex: 1 1 auto;
+  gap: 8px;
+}
+
+.flags__play--desk .flags__hud {
+  gap: 6px;
+  padding: 0;
+}
+
+.flags__play--desk .flags__hud .kicker {
+  display: none;
+}
+
+.flags__play--desk .flags__stat {
+  min-width: 0;
+  flex-direction: row;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.flags__play--desk .flags__num {
+  font-size: 19px;
+}
+
+.flags__play--desk .flags__lost {
+  top: -18px;
+  font-size: var(--text-xs);
+}
+
+.flags__play--desk .flags__fire {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.flags__play--desk .flags__pause {
+  width: 28px;
+  height: 28px;
+}
+
+.flags__play--desk .flags__stage {
+  flex: 1 1 auto;
+  gap: 8px;
+}
+
+.flags__play--desk .flags__flag {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.flags__play--desk .flags__choices {
+  width: 100%;
+  gap: 6px;
+}
+
+.flags__play--desk .flags__choice {
+  gap: 6px;
+  min-height: 46px;
+  padding: 5px 8px 5px 6px;
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.flags__play--desk .flags__key {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.flags__play--desk .flags__card {
+  width: 100%;
+  padding: 14px 12px 12px;
+  border-radius: 18px;
+}
+
+.flags__play--desk .flags__card > * + * {
+  margin-top: 6px;
+}
+
+.flags__play--desk .flags__title {
+  font-size: 25px;
+}
+
+.flags__play--desk .flags__rules {
+  margin-top: 8px;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.flags__play--desk .flags__go {
+  height: 40px;
+  margin-top: 12px !important;
+  padding: 0 var(--s-5);
+}
+
+.flags__play--desk .flags__final b {
+  font-size: 46px;
+}
+
+.flags__play--desk .flags__best {
+  font-size: var(--text-md);
+}
+
+.flags__play--desk .flags__endrow {
+  margin-top: var(--s-2) !important;
+}
+
+.flags__play--desk .flags__endrow .btn {
+  height: 36px;
+  padding: 0 var(--s-4);
+}
+
+/* ── night ─────────────────────────────────────────────────────── */
+
+:root[data-mood='night'] .flags__flag::after {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+:root[data-mood='night'] .flags__choice[data-state='right'],
+:root[data-mood='night'] .flags__choice[data-state='wrong'] {
+  color: var(--plum-900);
+}
+
+/* fingers: 44px targets */
+@media (pointer: coarse) {
+  .flags__pause {
+    width: 44px;
+    height: 44px;
+  }
+
+  .flags .btn {
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flags__img,
+  .flags__fire,
+  .flags__count,
+  .flags__card,
+  .flags__flag[data-state='wrong'] {
+    animation: none;
+  }
+
+  .flags__lost {
+    animation: flags-fade 900ms linear both;
+  }
+}
+
+@keyframes flags-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .flags__flag {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+  }
+
+  .flags__choice[data-state='right'],
+  .flags__choice[data-state='wrong'] {
+    outline: 3px solid Highlight;
+  }
+
+  .flags__choice[data-state='dim'] {
+    opacity: 1;
+  }
+}

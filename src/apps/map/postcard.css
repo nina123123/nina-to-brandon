@@ -1,0 +1,587 @@
+/* Postcard from a place on the map. Prefix: pc- */
+
+.pc-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  /* flex, not an auto grid row: the card's max-height must resolve against a
+     definite height, so a tall card shrinks and its message side scrolls */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 30px;
+  overflow: hidden;
+  container: pc / size;
+}
+
+.pc-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 50%, rgb(59 37 89 / 0.16), rgb(59 37 89 / 0.32));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  cursor: default;
+}
+
+:root[data-mood='night'] .pc-scrim {
+  background: radial-gradient(120% 90% at 50% 50%, rgb(10 6 26 / 0.4), rgb(10 6 26 / 0.62));
+}
+
+.pc {
+  --pc-ink: var(--plum-800);
+  --pc-ink-2: rgb(59 37 89 / 0.74);
+  --pc-paper: #fffaf3;
+  position: relative;
+  width: min(640px, 100%);
+  max-height: 100%;
+  display: flex;
+  outline: none;
+  color: var(--pc-ink);
+}
+
+.pc:focus-visible {
+  box-shadow: none;
+}
+
+.pc:focus-visible .pc__paper {
+  box-shadow:
+    var(--focus-ring),
+    0 30px 60px -22px rgb(59 37 89 / 0.5);
+}
+
+.pc__paper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  padding: 12px;
+  gap: 0;
+  border-radius: 7px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(255 233 154 / 0.22), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgb(214 200 255 / 0.2), transparent 60%),
+    var(--pc-paper);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 2px 5px rgb(59 37 89 / 0.1),
+    0 30px 60px -22px rgb(59 37 89 / 0.5);
+}
+
+/* paper fibres */
+.pc__paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .4 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+:root[data-mood='night'] .pc__paper {
+  --pc-paper: #f6eee6;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.3),
+    0 34px 70px -20px rgb(0 0 0 / 0.75);
+}
+
+/* ── picture side ───────────────────────────────────────────────── */
+
+.pc__front {
+  position: relative;
+  min-height: min(260px, 100%);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(59 37 89 / 0.08);
+}
+
+.pc__pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pc__pic .cover__float {
+  font-size: clamp(54px, 9cqw, 78px);
+}
+
+.pc__hi {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  padding: 26px 14px 12px;
+  background: linear-gradient(to top, rgb(59 37 89 / 0.42), rgb(59 37 89 / 0.12) 62%, transparent);
+  color: #fff;
+  pointer-events: none;
+}
+
+.pc__hi-small {
+  font-size: 21px;
+  line-height: 1;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+  text-shadow: 0 1px 6px rgb(59 37 89 / 0.4);
+}
+
+.pc__hi-big {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: 680;
+  font-style: italic;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 2px 0 var(--coral-400),
+    0 4px 14px rgb(59 37 89 / 0.35);
+}
+
+/* ── message side ───────────────────────────────────────────────── */
+
+.pc__back {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 6px 2px 20px;
+  margin-left: 14px;
+  border-left: 1.5px dashed rgb(59 37 89 / 0.16);
+}
+
+/* it scrolls when short: nothing in it may squash (the stamp's box above all,
+   whose negative margin would then pull the city name out of reach) */
+.pc__back > * {
+  flex-shrink: 0;
+}
+
+.pc__post {
+  position: relative;
+  float: right;
+  align-self: flex-end;
+  width: 96px;
+  height: 100px;
+  margin: 0 -4px -66px 0;
+  pointer-events: none;
+}
+
+.pc-stamp {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 70px;
+  height: 86px;
+  padding: 5px;
+  background: #fff;
+  /* perforated edge */
+  -webkit-mask:
+    radial-gradient(circle at 3px 3px, #0000 2.3px, #000 2.7px) -3px -3px / 6.4px 6.4px round,
+    linear-gradient(#000 0 0) content-box;
+  mask:
+    radial-gradient(circle at 3px 3px, #0000 2.3px, #000 2.7px) -3px -3px / 6.4px 6.4px round,
+    linear-gradient(#000 0 0) content-box;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 1px 1.5px rgb(59 37 89 / 0.3));
+}
+
+.pc-stamp__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background:
+    radial-gradient(90% 70% at 30% 20%, rgb(255 255 255 / 0.6), transparent 60%),
+    linear-gradient(160deg, var(--c1), var(--c2));
+  box-shadow: inset 0 0 0 1px rgb(59 37 89 / 0.1);
+}
+
+.pc-stamp__emoji {
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgb(59 37 89 / 0.2));
+}
+
+.pc-stamp__flags {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 2px;
+}
+
+.pc-stamp__value {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--plum-800);
+}
+
+.pc-mark {
+  position: absolute;
+  top: 34px;
+  left: -14px;
+  width: 136px;
+  height: 80px;
+  transform: rotate(-9deg);
+  overflow: visible;
+  color: rgb(94 71 130 / 0.62);
+  mix-blend-mode: multiply;
+}
+
+.pc--home .pc-mark {
+  color: rgb(201 58 44 / 0.62);
+}
+
+.pc-mark__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.pc-mark__ring--in {
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+
+.pc-mark__waves path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.pc-mark__text {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  fill: currentColor;
+}
+
+.pc-mark__mid {
+  font-size: 22px;
+  fill: currentColor;
+}
+
+.pc__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-right: 104px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pc-ink-2);
+}
+
+.pc__home {
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--plum-900);
+  background: var(--coral-400);
+}
+
+.pc__city {
+  margin: 8px 104px 0 0;
+  font-size: clamp(30px, 4.6vw, 40px);
+  font-weight: 620;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--pc-ink);
+}
+
+.pc__local {
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pc-ink-2);
+}
+
+.pc__hello {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 30px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.1;
+  color: #b03224;
+}
+
+.pc__hello :lang(zh),
+.pc__hello :lang(ja),
+.pc__hello :lang(ko),
+.pc__hello :lang(ne) {
+  font-style: normal;
+  font-size: 27px;
+}
+
+.pc__say {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--pc-ink-2);
+}
+
+/* the message, on faint ruled lines */
+.pc__msg {
+  margin-top: 12px;
+  padding: 2px 2px 6px;
+  background: repeating-linear-gradient(to bottom, transparent 0 25px, rgb(59 37 89 / 0.13) 25px 26px);
+  background-position: 0 3px;
+  min-height: 56px;
+}
+
+.pc__note {
+  font-size: 22px;
+  line-height: 26px;
+  color: var(--plum-600);
+  white-space: pre-line;
+}
+
+.pc__msg--hello .pc__note {
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+
+.pc__made {
+  margin-top: 12px;
+}
+
+.pc__made-head {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pc-ink-2);
+}
+
+.pc__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 3px 10px 3px 3px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--pc-ink);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow:
+    inset 0 0 0 1px rgb(59 37 89 / 0.12),
+    0 1px 2px rgb(59 37 89 / 0.08);
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.pc__chip:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 107 91 / 0.45),
+    0 6px 14px -6px rgb(255 107 91 / 0.5);
+}
+
+.pc__chip:active {
+  transform: scale(0.97);
+}
+
+.pc__chip-art {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.pc__chip-art .cover__bubble {
+  transform: scale(0.42);
+}
+
+.pc__chip-go {
+  font-size: 11px;
+  color: #b03224;
+}
+
+.pc__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.pc__coords {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--pc-ink-2);
+}
+
+.pc__from {
+  font-size: 21px;
+  line-height: 1;
+  color: #b03224;
+  transform: rotate(-4deg);
+  /* tilts up from its baseline, so it never pokes past the bottom (a stray scrollbar) */
+  transform-origin: left bottom;
+}
+
+/* the close button floats off the card's corner */
+.pc__close {
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.pc__close:hover {
+  transform: rotate(90deg) scale(1.06);
+}
+
+.pc__close:focus-visible {
+  border-radius: 50%;
+}
+
+/* ── narrow windows: picture on top ─────────────────────────────── */
+
+@container (max-width: 600px) {
+  .pc-layer {
+    padding: 18px 16px;
+  }
+}
+
+@container pc (max-width: 600px) {
+  .pc__paper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  /* the picture gives way first when the window is short */
+  .pc__front {
+    min-height: 0;
+    height: clamp(92px, 26cqh, 150px);
+  }
+  .pc__back {
+    margin: 12px 0 0;
+    padding: 4px 4px 2px;
+    border-left: 0;
+  }
+}
+
+/* ── phone: a card that rises from the bottom ───────────────────── */
+
+.pc-layer--sheet {
+  align-items: flex-end;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.pc-layer--sheet .pc {
+  width: 100%;
+  max-height: calc(100% - 28px);
+}
+
+.pc-layer--sheet .pc__paper {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 10px;
+}
+
+.pc-layer--sheet .pc__front {
+  min-height: 0;
+  height: clamp(96px, 26cqh, 164px);
+}
+
+.pc-layer--sheet .pc__back {
+  margin: 12px 0 0;
+  padding: 2px 4px 2px;
+  border-left: 0;
+}
+
+/* a phone on its side: picture beside the message again, so both fit */
+@container pc (max-height: 440px) and (min-width: 601px) {
+  .pc-layer--sheet .pc__paper {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .pc-layer--sheet .pc__front {
+    height: auto;
+  }
+  .pc-layer--sheet .pc__back {
+    margin: 0 0 0 12px;
+    padding: 2px 4px 2px 14px;
+    border-left: 1.5px dashed rgb(59 37 89 / 0.16);
+  }
+  /* off the corner, clear of the stamp */
+  .pc-layer--sheet .pc__close {
+    top: -12px;
+    right: -9px;
+  }
+}
+
+.pc-layer--sheet .pc__close {
+  top: -15px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+}
+
+.pc-layer--sheet .pc__chip {
+  min-height: 44px;
+  padding-right: 12px;
+}
+
+@media (forced-colors: active) {
+  .pc__paper {
+    border: 1px solid CanvasText;
+  }
+}

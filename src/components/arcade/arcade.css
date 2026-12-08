@@ -1,0 +1,256 @@
+/*
+ * What the arcade games share (components/arcade): the form that puts a round on the board
+ * (ScorePost.tsx; data-compact: on a desk widget) and the high scores beside a game (Board.tsx).
+ */
+
+/* ── putting a round on the board ───────────────────────────────── */
+
+.hpost {
+  margin-top: var(--s-3) !important;
+  display: grid;
+  gap: 6px;
+}
+
+.hpost__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hpost__row {
+  display: flex;
+  gap: var(--s-2);
+  justify-content: center;
+}
+
+.hpost__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 13em;
+  height: 44px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--hairline);
+  background: var(--surface-sunken);
+  font-size: var(--text-md);
+  font-weight: 650;
+  text-align: center;
+  color: var(--ink);
+}
+
+.hpost__name::placeholder {
+  font-weight: 500;
+  color: var(--ink-3);
+  opacity: 0.8;
+}
+
+.hpost__name:focus-visible {
+  outline: none;
+  border-color: var(--accent-ink);
+  box-shadow: var(--focus-ring);
+}
+
+.hpost__name[aria-invalid='true'] {
+  border-color: var(--accent-ink);
+}
+
+.hpost__send {
+  flex: none;
+  height: 44px;
+}
+
+.hpost__help {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: var(--text-2xs);
+  color: var(--ink-2);
+}
+
+.hpost__help [role='alert'] {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.hpost__posted {
+  margin-top: var(--s-3) !important;
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.hpost__who {
+  color: var(--accent-ink);
+}
+
+/* a desk widget: a size smaller */
+.hpost[data-compact] {
+  margin-top: var(--s-2) !important;
+  gap: 4px;
+}
+
+.hpost[data-compact] .hpost__name {
+  height: 40px;
+  padding: 0 var(--s-2);
+  font-size: var(--text-base);
+}
+
+.hpost[data-compact] .hpost__send {
+  height: 40px;
+  padding: 0 var(--s-4);
+}
+
+.hpost__posted[data-compact] {
+  margin-top: var(--s-2) !important;
+  font-size: var(--text-base);
+}
+
+/* fingers: 44px targets, even on a desk widget */
+@media (pointer: coarse) {
+  .hpost[data-compact] .hpost__name,
+  .hpost[data-compact] .hpost__send {
+    height: 44px;
+  }
+}
+
+/* ── the high scores ────────────────────────────────────────────── */
+
+.hboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.hboard__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.hboard__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hboard__note,
+.hboard__state,
+.hboard__empty {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.hboard__retry {
+  font-weight: 700;
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.hboard__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.hboard__row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 5px 8px;
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+}
+
+.hboard__rank {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.hboard__row[data-rank='1'] .hboard__rank {
+  background: var(--butter-400);
+  color: var(--plum-900);
+}
+
+.hboard__row[data-rank='2'] .hboard__rank {
+  background: var(--sky-300);
+  color: var(--plum-900);
+}
+
+.hboard__row[data-rank='3'] .hboard__rank {
+  background: var(--peach-300);
+  color: var(--plum-900);
+}
+
+.hboard__name {
+  overflow: hidden;
+  font-weight: 650;
+  font-size: var(--text-base);
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hboard__score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.hboard__row[data-mine] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent-ink);
+  animation: hboard-mine 1.2s var(--ease-out) 2;
+}
+
+@keyframes hboard-mine {
+  50% {
+    background: rgb(255 107 91 / 0.28);
+  }
+}
+
+.hboard__best {
+  margin: var(--s-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.hboard__best b {
+  color: var(--ink);
+}
+
+.hboard__rules {
+  margin: var(--s-2) 0 0;
+  padding: var(--s-3) 0 0;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.hboard__rules b {
+  display: inline-block;
+  min-width: 2.4em;
+  color: var(--accent-ink);
+}

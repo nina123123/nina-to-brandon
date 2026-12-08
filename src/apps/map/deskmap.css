@@ -1,0 +1,113 @@
+/*
+ * The travel globe in the middle of the desktop. Prefix: dmap-
+ * No card and no title line: the glass globe (DeskGlobe, deskglobe.css) floats
+ * on the wallpaper on its own, or where it can't, a ghost of the flat world
+ * (WorldMap's widget variant, see map.css). Its heading is .sr-only; its "open
+ * map" button only shows while it has keyboard focus.
+ * Only what's drawn takes the pointer (the globe's disc or the flat map's land,
+ * the pins): around them is wallpaper, so clicks there reach the desktop.
+ */
+
+.dmap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: dmap-in 1000ms var(--ease-spring) 150ms both;
+}
+
+@keyframes dmap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+}
+
+.dmap__map {
+  height: 100%;
+  transition: opacity 400ms var(--ease-out);
+}
+
+/* quiet until first uncovered (see DeskMap): only the map shows, softly */
+.dmap[data-quiet] .dmap__map {
+  opacity: 0.7;
+}
+
+/* the land answers the pointer too: it's one big "open map" */
+.dmap:hover .wm-ghost {
+  fill: var(--wm-ghost-land-hover);
+}
+
+/* the keyboard's way into the app (a click on the globe or the land is the pointer's): out of
+   sight like .sr-only, until it has keyboard focus. Then a small solid pill, readable over the
+   arcs in every mood: in the globe's empty air above the disc, or over the open sea at the
+   bottom of the flat map */
+.dmap__open {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--surface-solid);
+  translate: -50% 0;
+}
+
+/* the air above the disc is box × (1 − 1/1.19) / 2 = 7.98% of .dmap's height (the box, see
+   deskSlots' GLOBE_AIR): the pill (32px) sits 10px above the disc at every size, and at most
+   14px above the box, which starts at least 18px under the menu bar (so pill and ring stay clear of it) */
+.dmap--globe .dmap__open {
+  top: max(-14px, min(12px, calc(7.98% - 42px)));
+}
+
+/* the flat map's top is Scandinavia, the Europe pins and the arcs to Asia; its bottom is open sea,
+   but for the Cape of Good Hope at 84.5% of its height: the pill sits 10px under that tip (on a
+   small map that hangs it a little below the map's invisible edge), at most 12px off the bottom */
+.dmap--flat .dmap__open {
+  top: auto;
+  bottom: clamp(-8px, 15.5% - 42px, 12px);
+}
+
+/* quiet (the welcome card over it): out of the tab order too, so no pill can turn up behind the
+   card; Tab reaches it once the map is first uncovered */
+.dmap[data-quiet] .dmap__open {
+  visibility: hidden;
+}
+
+.dmap__open:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+/* the pill, its focus ring and a lift (.dmap: outranks global.css's :focus-visible rules for
+   buttons); only now does it take the pointer */
+.dmap .dmap__open:focus-visible {
+  border-radius: var(--r-pill);
+  pointer-events: auto;
+  box-shadow: var(--focus-ring), var(--shadow-md);
+  animation: dmap-open-in var(--dur-2) var(--ease-out);
+}
+
+.dmap__open-arrow {
+  color: var(--accent-ink);
+}
+
+@keyframes dmap-open-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}

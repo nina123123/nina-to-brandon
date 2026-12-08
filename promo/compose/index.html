@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>NinaOS promo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="sky">
+        <div class="sky sky--sunrise" data-mood="sunrise"></div>
+        <div class="sky sky--sunset" data-mood="sunset"></div>
+        <div class="sky sky--night" data-mood="night"></div>
+        <div class="sky sky--party" data-mood="party"></div>
+        <div class="grain"></div>
+      </div>
+      <canvas id="confetti" width="1920" height="1080"></canvas>
+      <div id="views"></div>
+
+      <div id="endcard">
+        <div class="ec-glow"></div>
+        <svg class="ec-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="ec-sun" x1="0" y1="5" x2="0" y2="21.5" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ffd96a" />
+              <stop offset="0.55" stop-color="#ffa07a" />
+              <stop offset="1" stop-color="#ff6b5b" />
+            </linearGradient>
+            <radialGradient id="ec-glow" cx="16" cy="20" r="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ffd96a" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#ff8475" stop-opacity="0" />
+            </radialGradient>
+            <clipPath id="ec-sky"><rect x="-4" y="-8" width="40" height="29.2" /></clipPath>
+          </defs>
+          <circle class="ec-logo-glow" cx="16" cy="20" r="14" fill="url(#ec-glow)" clip-path="url(#ec-sky)" />
+          <g class="ec-rays" stroke="url(#ec-sun)" stroke-width="2.4" stroke-linecap="round">
+            <line x1="5.16" y1="17.48" x2="2.11" y2="16.49" />
+            <line x1="9.3" y1="11.78" x2="7.42" y2="9.19" />
+            <line x1="16" y1="9.6" x2="16" y2="6.4" />
+            <line x1="22.7" y1="11.78" x2="24.58" y2="9.19" />
+            <line x1="26.84" y1="17.48" x2="29.89" y2="16.49" />
+          </g>
+          <g clip-path="url(#ec-sky)">
+            <g class="ec-sun">
+              <circle cx="16" cy="21" r="8.6" fill="url(#ec-sun)" />
+              <ellipse cx="13.4" cy="16.4" rx="2.6" ry="1.5" fill="#fff" opacity="0.45" transform="rotate(-24 13.4 16.4)" />
+            </g>
+          </g>
+          <g stroke="#3b2559" stroke-linecap="round" fill="none">
+            <path class="ec-h1" d="M3.4 24.8h25.2" stroke-width="2.4" />
+            <path class="ec-h2" d="M9.6 28.8h12.8" stroke-width="2.2" opacity="0.5" />
+          </g>
+        </svg>
+        <div class="ec-word" aria-label="NinaOS">
+          <span class="ec-ch">N</span><span class="ec-ch">i</span><span class="ec-ch">n</span><span class="ec-ch">a</span><span class="ec-ch ec-ch--os ec-ch--gap">O</span><span class="ec-ch ec-ch--os">S</span>
+        </div>
+        <div class="ec-url">
+          <span class="ec-url__dot">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a1842" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l2.8-2.8a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2" />
+              <path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-2.8 2.8a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" />
+            </svg>
+          </span>
+          <span>nina123123.github.io/personalwebsite</span>
+        </div>
+        <div class="ec-hi">
+          come <span class="ec-hi__u">say hi<svg class="ec-underline" viewBox="0 0 300 40" preserveAspectRatio="none">
+              <path class="ec-underline-path" d="M6 24 C 70 12, 150 10, 214 16 S 282 26, 294 14" fill="none" stroke="#ff8475" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            </svg></span>
+          <span class="emoji">✨</span>
+        </div>
+      </div>
+
+      <div id="moodtag"></div>
+      <div id="caption"></div>
+      <div id="flash"></div>
+      <div id="veil"></div>
+      <div id="top"></div>
+    </div>
+    <script type="module" src="./compose.js"></script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+/* The like button ♥ (LikeButton.tsx): 'bar' in the desktop menu bar, 'widget' on the phone home screen. */
+
+.like {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.like__icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.like__pop {
+  display: grid;
+  place-items: center;
+}
+
+.like__heart {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  overflow: visible;
+  transition:
+    fill var(--dur-2) var(--ease-out),
+    stroke var(--dur-2) var(--ease-out);
+}
+
+.like[aria-pressed='true'] .like__heart {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.like__burst {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.like__bit {
+  position: absolute;
+  fill: var(--accent);
+  overflow: visible;
+}
+
+.like__bit:nth-child(2n) {
+  fill: var(--pink-300);
+}
+
+.like__bit:nth-child(3n) {
+  fill: var(--butter-400);
+}
+
+.like[data-busy] {
+  cursor: progress;
+}
+
+/* ── in the desktop menu bar: a soft pink pill ─────────────────── */
+
+.like--bar {
+  gap: 7px;
+  height: 27px;
+  margin-right: 6px;
+  padding: 0 13px 0 10px;
+  border-radius: var(--r-pill);
+  background: rgb(255 107 91 / 0.14);
+  box-shadow: inset 0 0 0 1.5px rgb(255 107 91 / 0.3);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.like--bar:hover {
+  background: rgb(255 107 91 / 0.2);
+}
+
+.like--bar:active {
+  transform: scale(0.94);
+}
+
+.like--bar:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent-ink);
+}
+
+@media (pointer: coarse) {
+  .like--bar {
+    height: 32px;
+    min-width: 44px;
+  }
+}
+
+/* ── a phone home-screen widget ────────────────────────────────── */
+
+.like--widget {
+  gap: 0;
+  white-space: normal;
+  color: var(--ink);
+  background:
+    radial-gradient(110% 90% at 100% 0%, color-mix(in srgb, var(--pink-300) 42%, transparent), transparent 65%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--peach-300) 38%, transparent), transparent 70%),
+    var(--surface);
+}
+
+:root[data-mood='night'] .like--widget {
+  background-blend-mode: soft-light, soft-light, normal;
+}
+
+.like--widget .like__icon {
+  margin-top: auto;
+  color: var(--accent-ink);
+}
+
+.like--widget .like__heart {
+  stroke-width: 1.8;
+}
+
+.like__num {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.like__cap {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+
+@media (forced-colors: active) {
+  .like__heart,
+  .like__bit {
+    forced-color-adjust: none;
+    stroke: ButtonText;
+  }
+
+  .like[aria-pressed='true'] .like__heart {
+    fill: Highlight;
+    stroke: Highlight;
+  }
+}

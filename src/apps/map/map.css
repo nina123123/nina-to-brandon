@@ -1,0 +1,1227 @@
+/* The shared map surface (WorldMap). Prefix: wm- */
+
+.wm {
+  /* illustration colours, per mood (raw palette on purpose: it's a drawing) */
+  --wm-sea-1: #d8e4ff;
+  --wm-sea-2: #e6deff;
+  --wm-sea-3: #ffe2da;
+  --wm-glow: rgb(255 255 255 / 0.6);
+  --wm-grat: rgb(255 255 255 / 0.85);
+  --wm-land-1: #efe5ff;
+  --wm-land-2: #fff3cc;
+  --wm-land-3: #ffe1d1;
+  --wm-land-4: #ffdcea;
+  --wm-sheen: rgb(255 255 255 / 0.6);
+  --wm-land-shadow: rgb(156 130 240 / 0.42);
+  --wm-land-edge: #fff;
+  --wm-land-hi: rgb(255 255 255 / 0.9);
+  --wm-land-lo: rgb(187 166 255 / 0.32);
+  --wm-tint: rgb(255 132 117 / 0.2);
+  --wm-tint-strong: rgb(255 132 117 / 0.3);
+  --wm-border: rgb(140 122 168 / 0.6);
+  --wm-rim: rgb(255 255 255 / 0.95);
+  --wm-rim-glow: rgb(255 255 255 / 0.38);
+  --wm-arc-a: #ff6b5b;
+  --wm-arc-b: #9c82f0;
+  --wm-arc-glow: rgb(255 132 117 / 0.26);
+  --wm-arc-dot: #fff;
+  --wm-heart-a: #ff8475;
+  --wm-heart-b: #ee5444;
+  --wm-heart-glow: rgb(255 107 91 / 0.55);
+  --wm-star: #ee5444;
+  --wm-star-edge: #fff;
+  --wm-star-glow: rgb(255 217 106 / 0.75);
+  --wm-cloud: rgb(255 255 255 / 0.78);
+  --wm-cloud-shadow: rgb(156 130 240 / 0.2);
+  --wm-tether: rgb(176 50 36 / 0.5);
+  --wm-grain: 0.5;
+  --wm-doodle: var(--accent-ink);
+
+  --u: 1;
+  --pin-hit: 22px;
+  --pin-star: 15px;
+  --pin-heart: 21px;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* clip, not hidden: focusing a pin that's off-screen must never scroll the map's layers */
+  overflow: hidden;
+  overflow: clip;
+  container-type: size;
+  contain: layout paint;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+:root[data-mood='sunset'] .wm {
+  --wm-sea-1: #ffd5e3;
+  --wm-sea-2: #ffcdc6;
+  --wm-sea-3: #ffe2b0;
+  --wm-land-1: #fff0f6;
+  --wm-land-2: #fff6da;
+  --wm-land-3: #ffeadb;
+  --wm-land-4: #ffe4ee;
+  --wm-land-shadow: rgb(238 84 68 / 0.32);
+  --wm-land-lo: rgb(255 132 117 / 0.26);
+  --wm-tint: rgb(203 184 255 / 0.32);
+  --wm-tint-strong: rgb(156 130 240 / 0.3);
+  --wm-border: rgb(201 58 44 / 0.42);
+  --wm-arc-b: #8c6be8;
+  --wm-cloud-shadow: rgb(238 84 68 / 0.18);
+}
+
+:root[data-mood='night'] .wm {
+  --wm-sea-1: #252c64;
+  --wm-sea-2: #2a2059;
+  --wm-sea-3: #3f2255;
+  --wm-glow: rgb(139 111 232 / 0.32);
+  --wm-grat: rgb(255 255 255 / 0.16);
+  /* same lightness, wider hues: periwinkle → mauve → plum-rose → violet, so the
+     continents keep their pastel journey at night too */
+  --wm-land-1: #5148a0;
+  --wm-land-2: #6b5a88;
+  --wm-land-3: #80507e;
+  --wm-land-4: #6a4c9c;
+  --wm-sheen: rgb(255 255 255 / 0.16);
+  --wm-land-shadow: rgb(8 4 24 / 0.4);
+  --wm-land-edge: rgb(255 196 225 / 0.3);
+  --wm-land-hi: rgb(255 255 255 / 0.28);
+  --wm-land-lo: rgb(10 6 30 / 0.34);
+  --wm-tint: rgb(255 125 110 / 0.22);
+  --wm-tint-strong: rgb(255 125 110 / 0.32);
+  --wm-border: rgb(255 255 255 / 0.32);
+  --wm-rim: rgb(214 200 255 / 0.5);
+  --wm-rim-glow: rgb(139 111 232 / 0.3);
+  --wm-arc-a: #ff8a7c;
+  --wm-arc-b: #c9b8ff;
+  --wm-arc-glow: rgb(255 125 110 / 0.3);
+  --wm-arc-dot: #fff4c7;
+  --wm-heart-a: #ff9488;
+  --wm-heart-b: #ff6b5b;
+  --wm-heart-glow: rgb(255 125 110 / 0.7);
+  --wm-star: #ffd96a;
+  --wm-star-edge: #2a1842;
+  --wm-star-glow: rgb(255 125 110 / 0.7);
+  --wm-cloud: rgb(214 200 255 / 0.16);
+  --wm-cloud-shadow: rgb(0 0 0 / 0);
+  --wm-tether: rgb(255 233 154 / 0.55);
+  --wm-grain: 0.35;
+  --wm-doodle: var(--accent-ink);
+}
+
+/* the desktop widget: the flat ghost map, and the glass globe's pins (DeskGlobe's root is a .wm--widget too) */
+.wm--widget {
+  --pin-hit: 15px;
+  --pin-star: 12px;
+  --pin-heart: 17px;
+  /* the widget's ghost world (see .wm-ghost): see-through land on the wallpaper,
+     a blush on the countries Nina knows, and a step brighter while it's hovered */
+  --wm-ghost-land: rgb(255 255 255 / 0.5);
+  --wm-ghost-land-hover: rgb(255 255 255 / 0.66);
+  --wm-ghost-tint: rgb(255 132 117 / 0.24);
+}
+
+:root[data-mood='sunset'] .wm--widget {
+  --wm-ghost-land: rgb(255 255 255 / 0.46);
+  --wm-ghost-land-hover: rgb(255 255 255 / 0.62);
+  --wm-ghost-tint: rgb(238 84 68 / 0.2);
+}
+
+:root[data-mood='night'] .wm--widget {
+  --wm-ghost-land: rgb(214 200 255 / 0.17);
+  --wm-ghost-land-hover: rgb(214 200 255 / 0.26);
+  --wm-ghost-tint: rgb(255 125 110 / 0.24);
+}
+
+.wm--app {
+  touch-action: none;
+  cursor: grab;
+}
+
+.wm--app[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.wm--touch {
+  --pin-hit: 40px;
+  --pin-star: 15px;
+  --pin-heart: 21px;
+}
+
+/* nothing moves until the first measure has placed everything */
+.wm[data-ready='false'] > * {
+  visibility: hidden;
+}
+
+.wm__geo,
+.wm__arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── the world ──────────────────────────────────────────────────── */
+
+.wm-stop-sea1 {
+  stop-color: var(--wm-sea-1);
+}
+.wm-stop-sea2 {
+  stop-color: var(--wm-sea-2);
+}
+.wm-stop-sea3 {
+  stop-color: var(--wm-sea-3);
+}
+.wm-stop-glow {
+  stop-color: var(--wm-glow);
+}
+.wm-stop-land1 {
+  stop-color: var(--wm-land-1);
+}
+.wm-stop-land2 {
+  stop-color: var(--wm-land-2);
+}
+.wm-stop-land3 {
+  stop-color: var(--wm-land-3);
+}
+.wm-stop-land4 {
+  stop-color: var(--wm-land-4);
+}
+.wm-stop-sheen {
+  stop-color: var(--wm-sheen);
+}
+
+.wm-grat {
+  fill: none;
+  stroke: var(--wm-grat);
+  stroke-width: calc(var(--u) * 1.3px);
+  stroke-linecap: round;
+  /* dot spacing in world units, not px: zooming in spreads the dots instead of
+     multiplying them (dashing a long path is costly) */
+  stroke-dasharray: 0 24;
+}
+
+/* puffy marshmallow continents: a soft offset shadow, a white sticker edge,
+   the pastel fill, then a light band along the top edges and a shade along the bottom */
+.wm-land-shadow {
+  fill: var(--wm-land-shadow);
+  stroke: var(--wm-land-shadow);
+  stroke-width: calc(var(--u) * 3.2px);
+  stroke-linejoin: round;
+  transform: translate(0, calc(var(--u) * 2.6px));
+}
+
+.wm-land-edge {
+  fill: none;
+  stroke: var(--wm-land-edge);
+  stroke-width: calc(var(--u) * 2.6px);
+  stroke-linejoin: round;
+}
+
+.wm-land {
+  stroke: none;
+}
+
+.wm-land-hi {
+  fill: none;
+  stroke: var(--wm-land-hi);
+  stroke-width: calc(var(--u) * 3.4px);
+  stroke-linejoin: round;
+  transform: translate(0, calc(var(--u) * 2px));
+}
+
+.wm-land-lo {
+  fill: none;
+  stroke: var(--wm-land-lo);
+  stroke-width: calc(var(--u) * 7px);
+  stroke-linejoin: round;
+  transform: translate(0, calc(var(--u) * -2.6px));
+}
+
+.wm-tint {
+  fill: var(--wm-tint);
+  transition:
+    fill var(--dur-4) var(--ease-out),
+    opacity var(--dur-4) var(--ease-out);
+}
+
+/* the widget's world is a ghost (WorldMap leaves out the sea, relief, borders, clouds
+   and grain for it): flat see-through land, a soft blush on the countries Nina knows */
+.wm-ghost {
+  fill: var(--wm-ghost-land);
+  transition: fill var(--dur-3) var(--ease-out);
+}
+
+.wm--widget .wm-tint {
+  fill: var(--wm-ghost-tint);
+  /* by day the blush lands on the sea's own lightness: a light hairline keeps the coast
+     (and tiny Korea, Japan, Nepal) */
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: calc(var(--u) * 0.8px);
+  stroke-linejoin: round;
+}
+
+:root[data-mood='night'] .wm--widget .wm-tint {
+  stroke: none;
+}
+
+/* only the land (and the pins) is clickable: the sea between is just wallpaper, so a
+   click there reaches the desktop (see DeskMap) */
+.wm--widget .wm-ghost,
+.wm--widget .wm-tint {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+
+/* the world melts into the wallpaper at its left and right edges (where the far-east
+   coasts and the trans-Pacific arcs run off), instead of stopping at a cut */
+.wm--widget .wm__geo,
+.wm--widget .wm__arcs {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.wm-tint.is-focus {
+  fill: var(--wm-tint-strong);
+  stroke: var(--wm-arc-a);
+  stroke-width: calc(var(--u) * 1.4px);
+  stroke-opacity: 0.45;
+  stroke-linejoin: round;
+}
+
+.wm-tint.is-dim {
+  opacity: 0.35;
+}
+
+.wm-borders {
+  fill: none;
+  stroke: var(--wm-border);
+  stroke-width: calc(var(--u) * 1.15px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0 11;
+}
+
+.wm[data-near='true'] .wm-borders {
+  stroke-dasharray: none;
+  stroke-width: calc(var(--u) * 1px);
+  stroke-opacity: 0.55;
+}
+
+.wm-rim {
+  fill: none;
+  stroke: var(--wm-rim);
+  stroke-width: calc(var(--u) * 1.6px);
+}
+
+.wm-rim-glow {
+  fill: none;
+  stroke: var(--wm-rim-glow);
+  stroke-width: calc(var(--u) * 26px);
+}
+
+/* ── clouds & paper grain ───────────────────────────────────────── */
+
+.wm__clouds,
+.wm__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wm-cloud {
+  position: absolute;
+  left: 0;
+  top: var(--top);
+  width: var(--w);
+  opacity: var(--o, 1);
+  transform: translate3d(var(--x), 0, 0);
+  animation: wm-drift var(--dur) linear infinite;
+  animation-delay: var(--delay);
+  will-change: transform;
+}
+
+.wm-cloud svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--wm-cloud);
+  filter: drop-shadow(0 5px 7px var(--wm-cloud-shadow));
+}
+
+.wm-cloud--0 {
+  --top: 9%;
+  --w: 11cqw;
+  --x: 14cqw;
+  --dur: 96s;
+  --delay: -30s;
+}
+.wm-cloud--1 {
+  --top: 34%;
+  --w: 8cqw;
+  --x: 62cqw;
+  --dur: 120s;
+  --delay: -84s;
+  --o: 0.8;
+}
+.wm-cloud--2 {
+  --top: 58%;
+  --w: 13cqw;
+  --x: 36cqw;
+  --dur: 108s;
+  --delay: -56s;
+  --o: 0.7;
+}
+.wm-cloud--3 {
+  --top: 74%;
+  --w: 7cqw;
+  --x: 84cqw;
+  --dur: 132s;
+  --delay: -112s;
+  --o: 0.65;
+}
+.wm-cloud--4 {
+  --top: 20%;
+  --w: 6.5cqw;
+  --x: 92cqw;
+  --dur: 140s;
+  --delay: -10s;
+  --o: 0.7;
+}
+
+@keyframes wm-drift {
+  from {
+    transform: translate3d(-18cqw, 0, 0);
+  }
+  to {
+    transform: translate3d(104cqw, 0, 0);
+  }
+}
+
+.wm__grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: soft-light;
+  opacity: var(--wm-grain);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ── flight arcs ────────────────────────────────────────────────── */
+
+.wm-stop-arc0 {
+  stop-color: color-mix(in oklab, var(--wm-arc-a), var(--wm-arc-b) var(--f0, 0%));
+}
+.wm-stop-arc1 {
+  stop-color: color-mix(in oklab, var(--wm-arc-a), var(--wm-arc-b) var(--f1, 100%));
+}
+
+.wm-arc {
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.wm-arc.is-dim {
+  opacity: 0.28;
+}
+
+.wm-arc__glow,
+.wm-arc__line,
+.wm-arc__flow,
+.wm-link__line,
+.wm-link__glow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wm-arc__glow {
+  stroke: var(--wm-arc-glow);
+  stroke-width: calc(var(--u) * 4.5px);
+  opacity: 0.4;
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    stroke-width var(--dur-3) var(--ease-out);
+}
+
+.wm-arc__line {
+  stroke-width: calc(var(--u) * 1.2px);
+  opacity: 0.62;
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    stroke-width var(--dur-3) var(--ease-out);
+}
+
+/* on the widget the arcs are thin and soft until a pin lights them up */
+.wm--widget .wm-arc__glow {
+  opacity: 0.16;
+}
+
+.wm--widget .wm-arc__line {
+  stroke-width: calc(var(--u) * 0.9px);
+  opacity: 0.48;
+}
+
+.wm-arc__flow {
+  stroke: var(--wm-arc-dot);
+  stroke-width: calc(var(--u) * 2.2px);
+  stroke-dasharray: 0 calc(var(--u) * 9px);
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.wm-arc.is-lit .wm-arc__line,
+.wm-arc.is-flying .wm-arc__line {
+  opacity: 1;
+  stroke-width: calc(var(--u) * 1.7px);
+}
+
+.wm-arc.is-lit .wm-arc__glow,
+.wm-arc.is-flying .wm-arc__glow {
+  opacity: 0.8;
+  stroke-width: calc(var(--u) * 6px);
+}
+
+/* the one arc you're pointing at (or whose postcard is open) shines brightest */
+.wm-arc.is-hot .wm-arc__line {
+  stroke-width: calc(var(--u) * 2.3px);
+}
+
+.wm-arc.is-hot .wm-arc__glow {
+  opacity: 1;
+  stroke-width: calc(var(--u) * 9px);
+}
+
+/* the one arc you're pointing at (or whose postcard is open) has dots flowing from
+   home to the place; other lit arcs (a country, a home) just glow, so nothing
+   repaints the arcs layer every frame while a country is picked */
+.wm-arc.is-hot .wm-arc__flow {
+  opacity: 0.95;
+  animation: wm-flow 1.2s linear infinite;
+}
+
+@keyframes wm-flow {
+  to {
+    stroke-dashoffset: calc(var(--u) * -9px);
+  }
+}
+
+/* the two homes, linked 🔗 by a dotted coral thread */
+.wm-link__glow {
+  stroke: var(--wm-heart-glow);
+  stroke-width: calc(var(--u) * 6px);
+  opacity: 0.35;
+}
+
+.wm-link__line {
+  stroke: var(--wm-heart-b);
+  stroke-width: calc(var(--u) * 2px);
+  stroke-dasharray: 0 calc(var(--u) * 4.4px);
+}
+
+.wm-link.is-lit .wm-link__glow {
+  opacity: 0.9;
+}
+
+/* intro: arcs draw themselves out from home, once */
+.wm[data-intro='wait'] .wm__arcs,
+.wm[data-intro='wait'] .wm-doodle {
+  opacity: 0;
+}
+
+.wm[data-intro='play'] .wm-arc__line {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: wm-draw var(--draw-dur) var(--ease-out) var(--draw-delay) forwards;
+}
+
+.wm[data-intro='play'] .wm-arc__glow,
+.wm[data-intro='play'] .wm-link {
+  animation: wm-fade 0.8s var(--ease-out) var(--draw-delay, 0s) both;
+}
+
+.wm[data-intro='play'] .wm-doodle {
+  animation: wm-fade 0.8s var(--ease-out) 1.6s both;
+}
+
+@keyframes wm-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wm-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── the little paper plane ─────────────────────────────────────── */
+
+.wm-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.wm--widget .wm-plane {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+}
+
+.wm-plane svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgb(59 37 89 / 0.3));
+}
+
+.wm-plane::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 55%;
+  width: 34px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: linear-gradient(to left, var(--wm-arc-dot), transparent);
+  opacity: 0.9;
+}
+
+.wm-plane__wing {
+  fill: #fff;
+}
+
+.wm-plane__fold {
+  fill: var(--lavender-300);
+}
+
+/* ── the plane's hello on landing ───────────────────────────────── */
+
+.wm-hello {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 120ms var(--ease-out);
+}
+
+.wm-hello__bubble {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  translate: -50% 0;
+  padding: 2px 10px 4px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 15px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--accent-ink);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: translateY(5px) scale(0.8);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 360ms var(--ease-spring);
+}
+
+/* a little tail down to the pin */
+.wm-hello__bubble::after {
+  content: '';
+  position: absolute;
+  left: calc(50% + var(--tail, 0px));
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 0 0 2px 0;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.wm-hello__bubble:lang(zh),
+.wm-hello__bubble:lang(ja),
+.wm-hello__bubble:lang(ko),
+.wm-hello__bubble:lang(ne) {
+  font-style: normal;
+  font-size: 14px;
+}
+
+.wm--widget .wm-hello__bubble {
+  font-size: 13.5px;
+}
+
+.wm-hello[data-show='true'] .wm-hello__bubble {
+  opacity: 1;
+  transform: none;
+}
+
+/* a hover's hello takes over */
+.wm:has(.wm-tip[data-show='true']) .wm-hello {
+  opacity: 0;
+}
+
+/* ── handwritten "my homes ♥" doodle ────────────────────────────── */
+
+.wm-doodle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: var(--wm-doodle);
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.wm-doodle[data-show='false'] {
+  opacity: 0;
+}
+
+.wm-doodle__arrow {
+  position: absolute;
+  max-width: none;
+  left: 14px;
+  top: 10px;
+  width: 30px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.wm-doodle__text {
+  position: absolute;
+  left: 42px;
+  top: 22px;
+  font-size: 19px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-6deg);
+}
+
+.wm--widget .wm-doodle__arrow {
+  left: 10px;
+  top: 8px;
+  width: 24px;
+  height: 18px;
+}
+
+.wm--widget .wm-doodle__text {
+  left: 33px;
+  top: 17px;
+  font-size: 16px;
+  /* no card behind it any more: a tight halo keeps it crisp over a drifting blob */
+  text-shadow:
+    0 0 1px var(--surface-solid),
+    0 0 2px var(--surface-solid),
+    0 0 4px var(--surface-solid);
+}
+
+/* ── pins ───────────────────────────────────────────────────────── */
+
+.wm__pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wm-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pin-hit);
+  height: var(--pin-hit);
+  margin: calc(var(--pin-hit) / -2) 0 0 calc(var(--pin-hit) / -2);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+/* only the button's own box is the hit area (halos and glints are bigger than it) */
+.wm-pin > * {
+  pointer-events: none;
+}
+
+.wm-pin--home {
+  z-index: 2;
+}
+
+.wm-pin[data-hot] {
+  z-index: 3;
+}
+
+.wm-pin:focus-visible {
+  box-shadow: none;
+}
+
+.wm-pin[data-dim] {
+  opacity: 0.32;
+}
+
+/* a thin thread back to the true spot when crowded pins are nudged apart */
+.wm-pin__tether {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  border-radius: 1px;
+  background: var(--wm-tether);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.wm-pin__body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--pin-star);
+  height: var(--pin-star);
+  transition: scale 380ms var(--ease-spring);
+}
+
+.wm-pin--home .wm-pin__body {
+  width: var(--pin-heart);
+  height: var(--pin-heart);
+}
+
+/* zoom-dependent size (phones start a little smaller), separate from the hover scale */
+.wm-pin__size {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: scale(var(--pin-k, 1));
+}
+
+.wm-pin[data-hot] .wm-pin__body,
+.wm-pin:hover .wm-pin__body {
+  scale: 1.4;
+}
+
+.wm-pin:active .wm-pin__body {
+  scale: 1.15;
+}
+
+.wm-pin__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wm-pin__shape {
+  stroke: var(--wm-star-edge);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.wm-pin--star .wm-pin__shape {
+  fill: var(--wm-star);
+}
+
+.wm-pin--home .wm-pin__shape {
+  fill: var(--wm-heart-b);
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+
+.wm-pin__shine {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.85;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* soft glow behind every pin; homes pulse */
+.wm-pin__halo {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--wm-star-glow), transparent);
+  opacity: 0.75;
+}
+
+.wm-pin--home .wm-pin__halo {
+  inset: -40%;
+  background: radial-gradient(closest-side, var(--wm-heart-glow), transparent);
+  animation: wm-pulse 2.8s var(--ease-out) infinite;
+}
+
+.wm-pin--home .wm-pin__svg {
+  animation: wm-beat 2.8s var(--ease-in-out) infinite;
+  filter: drop-shadow(0 1.5px 2px rgb(176 50 36 / 0.35));
+}
+
+.wm-pin--star .wm-pin__svg {
+  animation: wm-twinkle 3.4s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--d) * -1);
+  filter: drop-shadow(0 1px 1.2px rgb(59 37 89 / 0.25));
+}
+
+/* a tiny four-point glint that winks now and then */
+.wm-pin__glint {
+  position: absolute;
+  top: -38%;
+  right: -42%;
+  width: 62%;
+  height: 62%;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  animation: wm-glint 3.4s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--d) * -1);
+}
+
+:root[data-mood='night'] .wm-pin__glint {
+  background: var(--butter-200);
+}
+
+@keyframes wm-twinkle {
+  0%,
+  100% {
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(14deg);
+  }
+}
+
+@keyframes wm-glint {
+  0%,
+  38%,
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@keyframes wm-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.14);
+  }
+  28% {
+    transform: scale(0.98);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wm-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.95;
+  }
+  80%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* pins pop in after the arcs start drawing */
+.wm[data-intro='wait'] .wm-pin__body {
+  opacity: 0;
+}
+
+.wm[data-intro='play'] .wm-pin__body {
+  animation: wm-pop 620ms var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 28ms + 120ms);
+}
+
+.wm[data-intro='play'] .wm-pin--home .wm-pin__body {
+  animation-delay: 0ms;
+}
+
+@keyframes wm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) translateY(6px);
+  }
+}
+
+/* names beside pins, in the app: on whichever side has room (WorldMap's placeLabels) */
+.wm-pin__label {
+  --gx: calc(11px * var(--pin-k, 1));
+  --gy: calc(9px * var(--pin-k, 1));
+  position: absolute;
+  top: 50%;
+  left: calc(50% + var(--gx));
+  padding: 1px 7px 2px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+  pointer-events: none;
+}
+
+.wm-pin--home .wm-pin__label {
+  --gx: calc(14px * var(--pin-k, 1));
+  --gy: calc(12px * var(--pin-k, 1));
+  color: var(--accent-ink);
+}
+
+.wm-pin[data-label-side='left'] .wm-pin__label {
+  left: auto;
+  right: calc(50% + var(--gx));
+}
+
+.wm-pin[data-label-side='above'] .wm-pin__label,
+.wm-pin[data-label-side='below'] .wm-pin__label {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.wm-pin[data-label-side='above'] .wm-pin__label {
+  top: auto;
+  bottom: calc(50% + var(--gy));
+}
+
+.wm-pin[data-label-side='below'] .wm-pin__label {
+  top: calc(50% + var(--gy));
+}
+
+.wm-pin[data-label-side='right'] .wm-pin__label,
+.wm-pin[data-label-side='left'] .wm-pin__label,
+.wm-pin[data-label-side='above'] .wm-pin__label,
+.wm-pin[data-label-side='below'] .wm-pin__label {
+  opacity: 1;
+}
+
+.wm-pin[data-hot] .wm-pin__label {
+  opacity: 0;
+}
+
+/* keyboard focus: a coral ring around the mark */
+.wm-pin:focus-visible .wm-pin__body::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  box-shadow: var(--focus-ring);
+}
+
+/* ── greeting tooltip ───────────────────────────────────────────── */
+
+.wm-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  display: grid;
+  gap: 1px;
+  max-width: min(270px, calc(100% - 12px));
+  padding: 9px 14px 10px;
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 140ms var(--ease-out),
+    visibility 0s linear 140ms;
+}
+
+.wm-tip[data-show='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 140ms var(--ease-out);
+}
+
+.wm-tip > * {
+  position: relative;
+}
+
+/* little tail pointing at the pin */
+.wm-tip::after {
+  content: '';
+  position: absolute;
+  left: var(--tail, 50%);
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: inherit;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 0 3px 0;
+  transform: rotate(45deg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.wm-tip[data-side='below']::after {
+  top: -6px;
+  bottom: auto;
+  transform: rotate(-135deg);
+}
+
+.wm-tip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.wm-tip__flags {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.wm-tip__local {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.wm-tip__home {
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.wm-tip__hello {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-top: 1px;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 27px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--accent-ink);
+}
+
+.wm-tip__hello :lang(zh),
+.wm-tip__hello :lang(ja),
+.wm-tip__hello :lang(ko),
+.wm-tip__hello :lang(ne) {
+  font-style: normal;
+  font-size: 24px;
+}
+
+.wm-tip__sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* the call to action gets its own short line (no orphaned "postcard") */
+.wm-tip__cta {
+  display: block;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+/* the "my homes" note would show through the glass while a hello is up */
+.wm:has(.wm-tip[data-show='true']) .wm-doodle {
+  opacity: 0;
+  transition-duration: 120ms;
+}
+
+/* ── flags ──────────────────────────────────────────────────────── */
+
+.flag {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.12em;
+  filter: drop-shadow(0 0.5px 0.8px rgb(42 24 66 / 0.25));
+}
+
+/* ── reduced motion: still pins, static arcs, parked clouds ─────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-cloud,
+  .wm-pin__svg,
+  .wm-pin__halo,
+  .wm-pin__glint,
+  .wm-arc.is-hot .wm-arc__flow {
+    animation: none !important;
+  }
+
+  .wm-pin__body {
+    transition: none;
+  }
+}
+
+/* paused (covered by windows, tab hidden, scrolled away) */
+.wm[data-paused='true'] *,
+.wm[data-paused='true'] *::before,
+.wm[data-paused='true'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ── forced colours: keep pins and arcs visible ─────────────────── */
+
+@media (forced-colors: active) {
+  .wm-pin__shape {
+    fill: CanvasText !important;
+  }
+  .wm-arc__line {
+    stroke: CanvasText;
+  }
+}

@@ -1,0 +1,1787 @@
+/*
+ * NinaOS mobile shell: status bar · home screen · sheet stack.
+ * Prefixes: .mshell .mstatus .mhome .mgreet .mwidget .msheet
+ */
+
+/* ── shell ─────────────────────────────────────────────────────── */
+.mshell {
+  --mshell-sb: calc(44px + env(safe-area-inset-top, 0px));
+  --mshell-scrim: rgb(59 37 89 / 0.2);
+  --mshell-glow: 0 1px 10px rgb(255 255 255 / 0.9), 0 0 2px rgb(255 255 255 / 0.7);
+  --mshell-wash: rgb(255 255 255 / 0.32);
+  --mhome-dock-space: 148px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+:root[data-mood='sunset'] .mshell {
+  --mshell-scrim: rgb(69 33 63 / 0.2);
+  --mshell-wash: rgb(255 246 240 / 0.3);
+}
+
+:root[data-mood='night'] .mshell {
+  --mshell-scrim: rgb(8 4 22 / 0.42);
+  --mshell-glow: 0 1px 12px rgb(26 18 48 / 0.85);
+  --mshell-wash: rgb(26 18 48 / 0.4);
+}
+
+/* ── status bar ────────────────────────────────────────────────── */
+.mstatus {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-menubar);
+  height: var(--mshell-sb);
+  padding: env(safe-area-inset-top, 0px) 6px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* soft frosted fade so home content scrolling underneath stays out of the way */
+.mstatus::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -18px;
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--mshell-wash), transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  pointer-events: none;
+}
+
+.mstatus > * {
+  pointer-events: auto;
+}
+
+.mstatus__time {
+  justify-self: start;
+  padding-left: 14px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--mshell-glow);
+}
+
+.mstatus__center {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+}
+
+.mstatus__center > * {
+  grid-area: 1 / 1;
+}
+
+.mstatus__done {
+  height: 44px;
+  padding: 0 2px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+}
+
+.mstatus__donepill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  font-size: 14.5px;
+  box-shadow:
+    0 6px 16px -6px var(--accent-glow),
+    var(--shadow-sm);
+}
+
+.mstatus__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+}
+
+.mstatus__logo {
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 1px 4px var(--accent-glow));
+}
+
+.mstatus__word {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: var(--mshell-glow);
+}
+
+.mstatus__word span {
+  font-style: italic;
+  color: var(--accent-ink);
+}
+
+.mstatus__right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+}
+
+.mstatus__mood {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.mstatus__mood:focus-visible {
+  border-radius: 50%;
+}
+
+.mstatus__moodchip {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.mstatus__mood:active .mstatus__moodchip {
+  transform: scale(0.88);
+}
+
+.mstatus__moodemoji {
+  grid-area: 1 / 1;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.mstatus__battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px 0 4px;
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--mshell-glow);
+}
+
+.mstatus__cell {
+  position: relative;
+  width: 25px;
+  height: 12.5px;
+  padding: 1.5px;
+  border: 1.5px solid currentColor;
+  border-radius: 4.5px;
+  opacity: 0.92;
+}
+
+.mstatus__cell::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 2px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+}
+
+.mstatus__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mint-400), var(--butter-400) 55%, var(--coral-400));
+  background-size: 200% 100%;
+  animation: mstatus-vibes 4s ease-in-out infinite alternate;
+}
+
+@keyframes mstatus-vibes {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* The sound chip is only "off" when it reads 🔈; dim it a touch so the state is visible at a glance. */
+.mstatus__sound[aria-pressed='false'] .mstatus__moodchip {
+  opacity: 0.72;
+}
+
+/* Sound + mood chips need room beside the centred wordmark: below 450px the battery
+   keeps just its icon (its label still says 100%), and below 370px it steps aside. */
+@media (max-width: 449px) {
+  .mstatus__pct {
+    display: none;
+  }
+}
+
+@media (max-width: 369px) {
+  .mstatus__battery {
+    display: none;
+  }
+
+  .mstatus__brand {
+    padding: 0 6px;
+  }
+}
+
+/* ── home layer (pushed back while a sheet is open) ────────────── */
+.mhome-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.mhome {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 46%;
+  transition:
+    transform 560ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+/* Pushed back while a sheet is open; once the sheet has fully covered it, stop
+   painting the home screen (the glass then frosts the wallpaper only — cleaner and
+   cheaper). It reappears instantly on drag (.is-lifting) or close (attr removed). */
+.mhome-wrap[data-pushed] .mhome {
+  transform: scale(calc(0.92 + 0.08 * var(--lift, 0)));
+  visibility: hidden;
+  transition:
+    transform 560ms var(--ease-out),
+    visibility 0s linear 700ms;
+}
+
+.mhome-wrap[data-pushed].is-lifting .mhome {
+  visibility: visible;
+}
+
+.mhome__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--mshell-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 480ms var(--ease-out);
+}
+
+.mhome-wrap[data-pushed] .mhome__scrim {
+  opacity: calc(1 - var(--lift, 0));
+}
+
+.mhome-wrap.is-lifting .mhome,
+.mhome-wrap.is-lifting .mhome__scrim {
+  transition: none;
+}
+
+/* Ambient loops rest while the home screen is covered. */
+.mhome[data-paused] *,
+.mhome[data-paused] *::before,
+.mhome[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+.mhome__scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--mshell-sb) + 6px) 16px calc(var(--mhome-dock-space) + env(safe-area-inset-bottom, 0px));
+  /* keyboard focus scrolls things clear of the status bar and the dock */
+  scroll-padding: calc(var(--mshell-sb) + 6px) 0 calc(var(--mhome-dock-space) + env(safe-area-inset-bottom, 0px));
+  scrollbar-width: none;
+}
+
+.mhome__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* everything under the first screen */
+.mhome__inner {
+  width: 100%;
+  max-width: 480px;
+  margin: 14px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* entrance after boot: the first screen rises in and the dock's icons pop (staggered by --i)… */
+.mhome [data-rise],
+.mhome [data-pop] {
+  opacity: 0;
+}
+
+.mhome[data-booted] [data-rise] {
+  animation: mhome-rise 820ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+
+.mhome[data-booted] .mhome__dock [data-pop] {
+  animation: mhome-pop 620ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 160ms);
+}
+
+/* …and the rest comes in as it's scrolled to: HomeScreen sets data-shown (and --d, to
+   stagger the ones that show up together). Cards rise; the app grid's icons pop. */
+.mhome [data-reveal='card'] {
+  opacity: 0;
+}
+
+.mhome[data-booted] [data-reveal='card'][data-shown] {
+  animation: mhome-rise 760ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.mhome[data-booted] [data-reveal='icons'][data-shown] [data-pop] {
+  animation: mhome-pop 620ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+}
+
+/* translate + scale, not transform, so a card's own transform (pressed) still works */
+@keyframes mhome-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+
+@keyframes mhome-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.45);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── the first screen: Nina (Greeting.tsx) ──────────────────────── */
+/* One focus: a big photo, her name, who she is and the two ways in. It fills the space
+   between the status bar and the dock (100% of the scroller's content box); the rest of
+   the home screen waits below it and comes in as it's scrolled to. */
+.mgreet {
+  /* the photo gets the height the words and buttons leave */
+  --mgreet-photo: clamp(112px, calc(100svh - 460px), 260px);
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mgreet__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3svh, 28px);
+  padding-top: 6px;
+  text-align: center;
+}
+
+.mgreet__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* the photo: a white-rimmed circle on a soft pastel glow, a 👋 on its rim */
+.mgreet__portrait {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: var(--mgreet-photo);
+  aspect-ratio: 1;
+}
+
+.mgreet__glow {
+  position: absolute;
+  z-index: -1;
+  inset: -24%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 30% 34%, var(--peach-300), transparent),
+    radial-gradient(closest-side at 72% 38%, var(--lavender-300), transparent),
+    radial-gradient(closest-side at 50% 76%, var(--pink-300), transparent);
+  filter: blur(20px);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: mgreet-glow 14s ease-in-out infinite alternate;
+}
+
+:root[data-mood='night'] .mgreet__glow {
+  opacity: 0.4;
+}
+
+@keyframes mgreet-glow {
+  from {
+    rotate: 0deg;
+    scale: 1;
+  }
+  to {
+    rotate: 50deg;
+    scale: 1.08;
+  }
+}
+
+.mgreet__ring {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow:
+    0 0 0 5px var(--surface-strong),
+    0 26px 50px -20px var(--accent-glow),
+    var(--shadow-lg);
+}
+
+.mgreet__ring img,
+.mgreet__orb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* no photo yet: a drawn orb with her initial */
+.mgreet__orb {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 26%, rgb(255 255 255 / 0.85) 0 6%, transparent 30%),
+    radial-gradient(circle at 70% 80%, var(--coral-400) 0%, transparent 55%),
+    conic-gradient(from 210deg, var(--lavender-400), var(--pink-300), var(--peach-300), var(--butter-300), var(--lavender-400));
+}
+
+.mgreet__initial {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-style: italic;
+  font-weight: 600;
+  font-size: calc(var(--mgreet-photo) * 0.46);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 10px rgb(94 71 130 / 0.45);
+}
+
+.mgreet__wave {
+  position: absolute;
+  right: 1%;
+  bottom: 3%;
+  width: max(40px, 25%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow:
+    0 0 0 3px var(--surface-strong),
+    var(--shadow-md);
+  font-size: max(20px, calc(var(--mgreet-photo) * 0.12));
+  line-height: 1;
+}
+
+.mgreet__wave > span {
+  display: block;
+  transform-origin: 70% 85%;
+}
+
+/* it waves twice once the photo is in */
+.mhome[data-booted] .mgreet__wave > span {
+  animation: mgreet-wave 1.4s ease-in-out 0.9s 2;
+}
+
+@keyframes mgreet-wave {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  10%,
+  30% {
+    rotate: 16deg;
+  }
+  20%,
+  40% {
+    rotate: -10deg;
+  }
+  50% {
+    rotate: 10deg;
+  }
+}
+
+.mgreet__sparkle {
+  position: absolute;
+  height: auto;
+  aspect-ratio: 1;
+  fill: var(--butter-300);
+  filter: drop-shadow(0 0 4px rgb(255 217 106 / 0.8));
+  animation: mgreet-twinkle 2.8s ease-in-out infinite;
+}
+
+.mgreet__sparkle--a {
+  width: 13%;
+  left: -7%;
+  top: 6%;
+}
+
+.mgreet__sparkle--b {
+  width: 9%;
+  right: -6%;
+  top: 22%;
+  fill: var(--coral-300);
+  filter: drop-shadow(0 0 4px var(--accent-glow));
+  animation-delay: -1.1s;
+}
+
+.mgreet__sparkle--c {
+  width: 7%;
+  left: 4%;
+  bottom: 2%;
+  fill: var(--lavender-400);
+  animation-delay: -2s;
+}
+
+@keyframes mgreet-twinkle {
+  0%,
+  100% {
+    transform: scale(0.55) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1) rotate(25deg);
+    opacity: 1;
+  }
+}
+
+.mgreet__title {
+  font-size: clamp(38px, 11.4vw, 52px);
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.mgreet__name {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-ink);
+  padding-right: 0.06em;
+}
+
+.mgreet__tagline {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+/* "people say i'm ___": the lead ends at the middle and the words flip in right of it,
+   so the lead never jumps about as they change */
+.mgreet__said {
+  margin-top: 12px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.mgreet__saidlead {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.mgreet__flip {
+  justify-self: start;
+  position: relative;
+  display: inline-grid;
+  perspective: 420px;
+  min-height: 1.3em;
+}
+
+.mgreet__word {
+  grid-area: 1 / 1; /* incoming + outgoing words share one cell while they flip */
+  justify-self: start;
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--accent-ink);
+  transform-origin: 50% 50% -10px;
+  backface-visibility: hidden;
+  white-space: nowrap;
+}
+
+/* hand-drawn squiggle under the word */
+.mgreet__word::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -5px;
+  height: 7px;
+  background: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5C6 1.5 9 6 14 3.5S22 1 27 4s9-1 12-1.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5C6 1.5 9 6 14 3.5S22 1 27 4s9-1 12-1.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.mgreet__actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.mgreet__actions .btn {
+  height: 48px;
+  padding: 0 18px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.mgreet__chat {
+  background: var(--surface-strong);
+}
+
+.mgreet__cta {
+  color: var(--on-accent);
+}
+
+/* touch screens keep :hover after a tap; don't leave buttons lifted */
+@media (hover: none) {
+  .mgreet__actions .btn:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mgreet__actions .btn--accent:hover {
+    background: var(--accent);
+    box-shadow:
+      0 6px 18px -6px var(--accent-glow),
+      var(--shadow-sm);
+  }
+}
+
+.mgreet__arrow {
+  display: inline-block;
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.mgreet__cta:active .mgreet__arrow {
+  transform: translateX(4px);
+}
+
+/* "there's more ⌄" at the bottom of the first screen: down to the rest */
+.mgreet__foot {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.mgreet__more {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px 2px;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  text-shadow: var(--mshell-glow);
+}
+
+:root[data-mood='night'] .mgreet__more {
+  color: var(--ink);
+}
+
+.mgreet__more .hand {
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.mgreet__chev {
+  width: 22px;
+  height: 22px;
+  margin-top: -2px;
+}
+
+/* a little nudge downwards, three times, once the first screen is in */
+.mhome[data-booted] .mgreet__chev {
+  animation: mgreet-nudge 1.5s var(--ease-out) 1.6s 3;
+}
+
+@keyframes mgreet-nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 6px;
+  }
+}
+
+/* ── small widgets ─────────────────────────────────────────────── */
+.mwidgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mwidget {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 164px;
+  padding: 14px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  transition: transform 380ms var(--ease-spring);
+}
+
+.mwidget:active {
+  transform: scale(0.96);
+  transition-duration: 120ms;
+}
+
+.mwidget:focus-visible {
+  border-radius: 24px;
+  box-shadow: var(--focus-ring), var(--shadow-md);
+}
+
+.mwidget__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* now playing */
+.mwidget--music {
+  background:
+    radial-gradient(120% 90% at 100% 30%, color-mix(in srgb, var(--c1) 34%, transparent), transparent 70%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--c2) 40%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.mwidget__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.mwidget__eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: 50% 100%;
+  animation: mwidget-eq 0.9s ease-in-out infinite alternate;
+}
+
+.mwidget__eq i:nth-child(2) {
+  animation-duration: 0.66s;
+  animation-delay: -0.3s;
+}
+
+.mwidget__eq i:nth-child(3) {
+  animation-duration: 1.1s;
+  animation-delay: -0.6s;
+}
+
+@keyframes mwidget-eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.mwidget__vinyl {
+  position: absolute;
+  z-index: -1;
+  width: 118px;
+  height: 118px;
+  right: -36px;
+  top: -34px;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 30deg, transparent 0 12%, rgb(255 255 255 / 0.16) 16%, transparent 22% 62%, rgb(255 255 255 / 0.1) 66%, transparent 72%),
+    radial-gradient(circle, #3b2559 0 34%, #1d1235 35% 100%);
+  box-shadow:
+    0 14px 26px -12px rgb(26 18 48 / 0.6),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  animation: mwidget-spin 6s linear infinite;
+}
+
+.mwidget__grooves {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 4px);
+}
+
+.mwidget__label {
+  position: absolute;
+  inset: 31%;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 45%),
+    linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.mwidget__label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mwidget__hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: var(--plum-950);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.6);
+}
+
+@keyframes mwidget-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.mwidget__play {
+  margin-top: 2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow:
+    0 8px 18px -6px var(--accent-glow),
+    var(--shadow-sm);
+}
+
+.mwidget-slot {
+  position: relative;
+  display: grid;
+}
+
+.mwidget-slot > .mwidget {
+  grid-area: 1 / 1;
+}
+
+/* the real ▶ / ❚❚ for a Spotify song, layered exactly over the card's play badge */
+.mwidget__playbtn {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 8px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.mwidget__playbtn .mwidget__play {
+  margin-top: 0;
+}
+
+.mwidget__playbtn:active {
+  transform: scale(0.88);
+}
+
+.mwidget__playbtn:focus-visible {
+  border-radius: 50%;
+}
+
+.mwidget__play svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  transform: translateX(1px);
+}
+
+.mwidget__track {
+  margin-top: auto;
+  display: grid;
+  max-width: 100%;
+  padding-right: 4px;
+}
+
+.mwidget__track .mwidget__kicker {
+  margin-bottom: 4px;
+}
+
+.mwidget__title {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mwidget__artist {
+  font-size: 13px;
+  color: var(--ink-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* the arcade (Hoops, Flags) + the like button, right under the greeting (PlayRow.tsx; the like widget's own
+   look is in LikeButton.css) */
+.mplay {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mwidget--hoops {
+  background:
+    radial-gradient(110% 90% at 100% 0%, color-mix(in srgb, var(--butter-300) 55%, transparent), transparent 65%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--lavender-300) 42%, transparent), transparent 70%),
+    var(--surface);
+}
+
+:root[data-mood='night'] .mwidget--hoops {
+  background-blend-mode: soft-light, soft-light, normal;
+}
+
+.mwidget__hoop {
+  position: absolute;
+  z-index: -1;
+  top: 10px;
+  right: 8px;
+  width: 84px;
+  height: 76px;
+  color: var(--ink);
+}
+
+/* the flag quiz: a wide, short card across the row */
+.mwidget--flags {
+  grid-column: 1 / -1;
+  min-height: 104px;
+  padding-right: 150px;
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--mint-300) 50%, transparent), transparent 65%),
+    radial-gradient(80% 90% at 0% 100%, color-mix(in srgb, var(--sky-300) 40%, transparent), transparent 70%),
+    var(--surface);
+}
+
+:root[data-mood='night'] .mwidget--flags {
+  background-blend-mode: soft-light, soft-light, normal;
+}
+
+/* three little flags fanned out on the right */
+.mwidget__fan {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 18px;
+  width: 128px;
+  height: 72px;
+  translate: 0 -50%;
+}
+
+.mwidget__fan img {
+  position: absolute;
+  top: 10px;
+  left: calc(var(--i) * 34px);
+  width: 60px;
+  height: 45px;
+  border-radius: 7px;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1px rgb(59 37 89 / 0.1),
+    0 6px 14px -6px rgb(59 37 89 / 0.35);
+  rotate: calc((var(--i) - 1) * 9deg);
+  translate: 0 calc((var(--i) - 1) * (var(--i) - 1) * 6px);
+}
+
+.mwidget__score {
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mwidget__score b {
+  font-weight: 800;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* currently */
+.mwidget--now {
+  background:
+    radial-gradient(110% 80% at 0% 0%, color-mix(in srgb, var(--mint-300) 32%, transparent), transparent 65%),
+    var(--surface);
+}
+
+:root[data-mood='night'] .mwidget--now,
+:root[data-mood='night'] .mwidget--music {
+  background-blend-mode: soft-light, soft-light, normal;
+}
+
+.mwidget__pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint-400);
+}
+
+.mwidget__pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--mint-400);
+  animation: mwidget-ping 2.2s var(--ease-out) infinite;
+}
+
+@keyframes mwidget-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.mwidget__list {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.mwidget__item {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mwidget__label2 {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.mwidget__value {
+  font-size: var(--mwidget-value, 13.5px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+@media (max-width: 379px) {
+  .mwidget {
+    --mwidget-value: 12.5px;
+    min-height: 150px;
+    padding: 13px;
+  }
+
+  .mwidget__list {
+    gap: 6px;
+  }
+
+  .mgreet__actions .btn {
+    font-size: 13.5px;
+    padding: 0 10px;
+  }
+}
+
+/* shorter screens (a browser's toolbars take their share): the words sit a little tighter,
+   so the photo keeps more of its size */
+@media (max-height: 760px) {
+  .mgreet {
+    --mgreet-photo: clamp(96px, calc(100svh - 456px), 260px);
+  }
+
+  .mgreet__title {
+    font-size: clamp(34px, 10.4vw, 44px);
+  }
+
+  .mgreet__tagline,
+  .mgreet__said {
+    margin-top: 8px;
+  }
+
+  .mgreet__word {
+    font-size: 25px;
+  }
+
+  .mgreet__actions {
+    margin-top: 18px;
+  }
+}
+
+/* the smallest (an older phone in a browser): tighter still */
+@media (max-height: 600px) {
+  .mgreet {
+    --mgreet-photo: clamp(96px, calc(100svh - 432px), 260px);
+  }
+
+  .mgreet__main {
+    gap: 12px;
+  }
+
+  .mgreet__actions {
+    margin-top: 14px;
+  }
+
+  .mgreet__foot {
+    padding-top: 0;
+  }
+}
+
+/* ── app grid + dock icons ─────────────────────────────────────── */
+.mhome__grid,
+.mhome__dockgrid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mhome__grid {
+  row-gap: 14px;
+  padding-top: 4px;
+}
+
+.mhome__cell {
+  display: grid;
+  justify-items: center;
+}
+
+.mhome__app {
+  width: 100%;
+  max-width: 84px;
+  min-height: 44px;
+  padding: 4px 0 2px;
+  border-radius: 18px;
+  display: grid;
+  justify-items: center;
+  color: var(--ink);
+}
+
+.mhome__app:focus-visible {
+  box-shadow: none;
+}
+
+.mhome__wiggle {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.mhome__art {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--r-icon);
+  box-shadow: var(--shadow-md);
+  transition: transform 420ms var(--ease-spring);
+}
+
+.mhome__app[data-pressed] .mhome__art,
+.mhome__app:active .mhome__art {
+  transform: scale(0.9);
+  transition-duration: 110ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.mhome__app:focus-visible .mhome__art {
+  box-shadow: var(--focus-ring), var(--shadow-md);
+}
+
+.mhome__label {
+  max-width: 100%;
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: var(--mshell-glow);
+}
+
+/* a little handwritten nudge near the end of the home screen */
+.mhome__psst {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 19px;
+  color: var(--ink-2);
+  transform: rotate(-1.5deg);
+  text-shadow: var(--mshell-glow);
+}
+
+/* night: the lavender glow behind it is bright, so full ink plus a darker halo */
+:root[data-mood='night'] .mhome__psst {
+  color: var(--ink);
+  text-shadow:
+    0 0 2px rgb(26 18 48 / 0.9),
+    0 1px 12px rgb(26 18 48 / 0.85);
+}
+
+/* the quiet "about & privacy" link at the end of the home screen */
+.mhome__fine {
+  display: flex;
+  justify-content: center;
+  margin-top: -4px;
+}
+
+.mhome__finebtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  text-shadow: var(--mshell-glow);
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.mhome__finebtn > span {
+  font-size: 11px;
+  text-shadow: none;
+}
+
+.mhome__finebtn:active {
+  transform: scale(0.96);
+}
+
+:root[data-mood='night'] .mhome__finebtn {
+  color: var(--ink);
+}
+
+/* jiggle mode */
+.mhome[data-jiggle] .mhome__wiggle {
+  animation: mhome-jiggle 0.26s ease-in-out infinite alternate;
+  animation-delay: var(--jd, 0ms);
+}
+
+.mhome[data-jiggle] .mhome__cell:nth-child(even) .mhome__wiggle {
+  animation-duration: 0.3s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes mhome-jiggle {
+  from {
+    transform: rotate(-2.6deg) translate3d(0, 0.5px, 0);
+  }
+  to {
+    transform: rotate(2.6deg) translate3d(0, -0.5px, 0);
+  }
+}
+
+/* dock */
+.mhome__dock {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 8px);
+  pointer-events: none;
+}
+
+.mhome__dockbar {
+  pointer-events: auto;
+  width: min(100%, 480px);
+  padding: 9px 6px 7px;
+  border-radius: 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Our own home indicator, hidden where the phone draws a real one (safe-area inset > 0). */
+.mhome__indicator {
+  width: 134px;
+  height: max(0px, calc(5px - env(safe-area-inset-bottom, 0px) * 100));
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  opacity: 0.3;
+}
+
+/* Phones held sideways: a compact dock (icons only), the first screen side by side (the
+   photo on the left, the words beside it) and the rest in two columns below. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mhome {
+    --mhome-dock-space: 96px;
+  }
+
+  .mgreet {
+    --mgreet-photo: clamp(96px, calc(100svh - 230px), 200px);
+    max-width: 760px;
+  }
+
+  .mgreet__main {
+    flex-direction: row;
+    gap: clamp(24px, 5vw, 48px);
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .mgreet__text {
+    flex: 0 1 380px;
+    align-items: flex-start;
+  }
+
+  .mgreet__title {
+    font-size: 36px;
+  }
+
+  .mgreet__tagline,
+  .mgreet__said {
+    margin-top: 6px;
+  }
+
+  .mgreet__said {
+    width: auto;
+    grid-template-columns: auto auto;
+  }
+
+  .mgreet__word {
+    font-size: 22px;
+  }
+
+  .mgreet__actions {
+    margin-top: 14px;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .mgreet__actions .btn {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .mgreet__foot {
+    padding-top: 0;
+  }
+
+  .mhome__inner {
+    max-width: 780px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 16px;
+    align-items: start;
+  }
+
+  .mhome__gridnav,
+  .mhome__psst,
+  .mhome__fine {
+    grid-column: 1 / -1;
+  }
+
+  .mhome__gridnav {
+    justify-self: center;
+    width: min(100%, 480px);
+  }
+
+  .mhome__dock {
+    gap: 6px;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+  }
+
+  .mhome__dockbar {
+    padding: 5px 6px 4px;
+  }
+
+  .mhome__cell[data-variant='dock'] .mhome__app {
+    padding: 2px 0;
+  }
+
+  .mhome__cell[data-variant='dock'] .mhome__art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .mhome__cell[data-variant='dock'] .mhome__art svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* visually hidden, still the button's accessible name */
+  .mhome__cell[data-variant='dock'] .mhome__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ── sheets ────────────────────────────────────────────────────── */
+.msheet {
+  --push-y: calc(var(--mshell-sb) - 2px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  transition: transform 560ms var(--ease-out);
+}
+
+.msheet[data-card] {
+  --push-y: -12px;
+  top: calc(var(--mshell-sb) + 10px);
+}
+
+.msheet[data-pushed] {
+  transform: translate3d(0, calc(var(--push-y) * (1 - var(--lift, 0))), 0) scale(calc(0.94 + 0.06 * var(--lift, 0)));
+}
+
+.msheet.is-lifting {
+  transition: none;
+}
+
+.msheet__panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* clip, not a scroll container: scrollIntoView() on a stray absolutely-positioned
+     child (a honeypot, an sr-only span) can't shift the whole sheet under the
+     status bar (Safari < 16 falls back to hidden) */
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  transform-origin: 50% 50%;
+  /* heavier glass: surface-strong over surface reads like frosted milk glass */
+  background:
+    radial-gradient(120% 40% at 0% 0%, var(--accent-soft), transparent 70%),
+    radial-gradient(100% 36% at 100% 0%, color-mix(in srgb, var(--lavender-300) 26%, transparent), transparent 70%),
+    linear-gradient(var(--surface-strong), var(--surface-strong)),
+    var(--surface);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 20px)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(calc(var(--glass-blur) + 20px)) saturate(var(--glass-saturate));
+  box-shadow:
+    inset 0 1px 0 var(--border),
+    var(--shadow-lg);
+  will-change: transform;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .msheet__panel {
+    background: var(--surface-solid);
+  }
+}
+
+/* A sheet pushed under a card is barely visible: render it as solid milk glass
+   (no nested backdrop blur → no streaks, and cheaper) with rounded top corners. */
+.msheet[data-pushed] .msheet__panel {
+  border-radius: 24px 24px 0 0 !important;
+  background:
+    radial-gradient(120% 40% at 0% 0%, var(--accent-soft), transparent 70%),
+    radial-gradient(100% 36% at 100% 0%, color-mix(in srgb, var(--lavender-300) 26%, transparent), transparent 70%),
+    var(--surface-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 var(--border),
+    0 -2px 18px -6px rgb(26 18 48 / 0.18);
+}
+
+/* …and once the card on top has settled, its content stops painting (the peek only
+   shows the panel's top edge). Back instantly on drag or when it becomes the top. */
+.msheet .msheet__content {
+  transition: visibility 0s linear 0s;
+}
+
+.msheet[data-pushed] .msheet__content {
+  visibility: hidden;
+  transition: visibility 0s linear 700ms;
+}
+
+.msheet[data-pushed].is-lifting .msheet__content {
+  visibility: visible;
+}
+
+.msheet[data-leaving] .msheet__panel {
+  pointer-events: none;
+}
+
+/* Opening: the panel still catches taps (a quick second tap on the icon must not
+   fall through to the home screen) but the app inside doesn't take them yet. */
+.msheet[data-opening] .msheet__content {
+  pointer-events: none;
+}
+
+.msheet__content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.msheet__header {
+  flex: none;
+  position: relative;
+  padding: var(--mshell-sb) 10px 0;
+  touch-action: none;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.msheet[data-card] .msheet__header {
+  padding-top: 0;
+}
+
+.msheet__grabber {
+  display: block;
+  width: 40px;
+  height: 5px;
+  margin: 6px auto 0;
+  border-radius: var(--r-pill);
+  background: var(--ink-3);
+  opacity: 0.55;
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    opacity var(--dur-2);
+}
+
+/* while dragged up a touch, a skirt keeps the bottom edge from showing a gap */
+.msheet[data-dragging] .msheet__panel {
+  box-shadow:
+    0 40px 0 0 var(--surface-solid),
+    inset 0 1px 0 var(--border);
+}
+
+.msheet[data-dragging] .msheet__grabber {
+  transform: scaleX(1.3);
+  opacity: 0.85;
+}
+
+.msheet__bar {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 84px;
+  align-items: center;
+  min-height: 50px;
+  padding-bottom: 2px;
+}
+
+.msheet__back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--r-pill);
+  color: var(--accent-ink);
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.msheet__back:active {
+  background: var(--accent-soft);
+  transform: scale(0.95);
+}
+
+.msheet__back svg {
+  width: 9px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.msheet__title {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.msheet__title:focus,
+.msheet__title:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.msheet__titleicon {
+  flex: none;
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.msheet__titletext {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.msheet__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  /* the shell is non-selectable (long-press = jiggle); text inside apps stays selectable */
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.msheet__splash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.msheet__splashicon {
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
+.msheet__dim {
+  position: absolute;
+  inset: 0;
+  background: var(--mshell-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 480ms var(--ease-out);
+}
+
+.msheet[data-pushed] .msheet__dim {
+  opacity: calc(1 - var(--lift, 0));
+}
+
+.msheet.is-lifting .msheet__dim {
+  transition: none;
+}
+
+/* ── reduced motion: no big transforms, only quick fades ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .mhome,
+  .msheet {
+    transition: none;
+  }
+
+  .mhome-wrap[data-pushed] .mhome,
+  .msheet[data-pushed] {
+    transform: none;
+  }
+
+  .mhome__scrim,
+  .msheet__dim {
+    transition-duration: 150ms;
+  }
+
+  .mgreet__glow,
+  .mwidget__vinyl {
+    animation: none;
+  }
+}
