@@ -688,8 +688,8 @@ file.
 
 ## 12. 🌍 Publishing your changes
 
-Once the repo is connected to Vercel, the site rebuilds and goes live by itself whenever
-its live branch changes on GitHub. More in the [README](../README.md#-deploying-vercel).
+The site rebuilds and goes live by itself (GitHub Pages) whenever the repo's default branch
+changes on GitHub. More in the [README](../README.md#-deploying).
 
 ### From your computer
 
@@ -715,8 +715,8 @@ On a phone, if you don't see the ✏️ pencil, switch your browser to **Desktop
 
 ### Then
 
-1. A minute or two later it's live at your site's address (vercel.com → the project →
-   **Deployments** shows each build).
+1. A minute or two later it's live at your site's address (GitHub's **Actions** tab shows
+   each **Publish to GitHub Pages** run).
 2. GitHub's **Actions** tab shows a run of **Check the site**: the same lint and build.
    A yellow ⚠ on the run lists photos that still carry hidden metadata in the repo (see
    the photo script above).

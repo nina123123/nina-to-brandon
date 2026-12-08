@@ -1,9 +1,9 @@
 # Checks on every push
 #
-# The site is meant for Vercel, which builds and deploys every push to the repo's default
-# branch by itself once the repo is imported there. This workflow deploys nothing:
-# it runs the same lint and build on every push and pull request as a safety check, and warns
-# about photos in the repo that still carry hidden metadata (EXIF / GPS / XMP).
+# This workflow deploys nothing (pages.yml publishes the site on GitHub Pages; Vercel builds
+# by itself once the repo is imported there). It runs the same lint and build on every push
+# and pull request as a safety check, and warns about photos in the repo that still carry
+# hidden metadata (EXIF / GPS / XMP).
 
 name: Check the site
 
@@ -37,7 +37,7 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      # The same build Vercel runs: typecheck, Vite, then hidden photo metadata stripped from dist/.
+      # The same build the live site gets: typecheck, Vite, then hidden photo metadata stripped from dist/.
       - name: Build
         run: npm run build
 

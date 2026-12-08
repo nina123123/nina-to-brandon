@@ -1,0 +1,71 @@
+# Publishes the site on GitHub Pages
+#
+# On every push to the repo's default branch (and on demand: Actions → Publish to GitHub
+# Pages → Run workflow) this builds the site and puts the result (dist/) on the `gh-pages`
+# branch, which GitHub Pages serves at https://<owner>.github.io/<repo>/.
+#
+# Pages is switched on once, by hand, in the repo's Settings → Pages → Build and deployment:
+# Source "Deploy from a branch", Branch `gh-pages`, folder `/ (root)`, Save. After that every
+# push here goes live a minute or two later. (GitHub's free plan serves Pages from public
+# repositories only.)
+#
+# GitHub Pages serves files and nothing else, so this build leaves out the one thing that
+# needs a server: the Ask page's AI replies (api/chat.js, a Vercel Function). The chat keeps
+# to Nina's written answers and the privacy note says so. Everything else is the same site.
+
+name: Publish to GitHub Pages
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# a newer push replaces a publish that's still on its way
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Build & publish
+    # only the default branch is the live site
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          # the site's full address, for link previews. With a custom domain, set the repo
+          # variable SITE_URL (Settings → Secrets and variables → Actions → Variables).
+          VITE_SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          VITE_HOST: GitHub Pages
+          VITE_CHAT: 'off'
+
+      # One fresh commit each time: the branch holds the built site and no history of it.
+      - name: Put dist/ on the gh-pages branch
+        working-directory: dist
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Publish ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

@@ -22,6 +22,10 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY?: string
   /** Guestbook table name (default guestbook, created by supabase/guestbook.sql) */
   readonly VITE_GUESTBOOK_TABLE?: string
+  /** Who hosts this build, for the privacy note (default Vercel; the GitHub Pages build says "GitHub Pages") */
+  readonly VITE_HOST?: string
+  /** 'off': this host can't run the chat's function (GitHub Pages), so the Ask page keeps to the written answers */
+  readonly VITE_CHAT?: string
 }
 
 interface ImportMeta {

@@ -257,7 +257,7 @@ Vercel Function (the site's only server code; plain JavaScript, type-checked thr
 by `tsconfig.api.json`). `src/lib/ninaChat.ts` asks it once whether it's on (`GET
 /api/chat` → `{ on }`, true once `ANTHROPIC_API_KEY` is set on Vercel), then posts the
 conversation so far; it answers with 1–4 bubbles, which the page types out like any other
-answer. Off (no key, the dev server without `.env.local`, any other host), the page
+answer. Off (no key, the dev server without `.env.local`, a build with `VITE_CHAT=off`), the page
 answers a typed message with the nearest written question, or a fallback line, and its
 note says the answers are Nina's own words. The function turns away a post without the
 site's own Origin, checks the conversation, counts the reply against the flood guards and
@@ -272,8 +272,18 @@ that still carries a clue (or a word from `CHAT_PRIVATE_WORDS`) is withheld. In 
 ## Link previews
 
 `index.html` writes its `og:` and `twitter:` addresses as `%SITE_URL%/…`. A small Vite
-plugin (`siteUrl()` in `vite.config.ts`) replaces that with `VITE_SITE_URL`, or on Vercel
-with the project's production address (`VERCEL_PROJECT_PRODUCTION_URL`), or with nothing.
+plugin (`siteUrl()` in `vite.config.ts`) replaces that with `VITE_SITE_URL` (the GitHub
+Pages workflow sets it), or on Vercel with the project's production address
+(`VERCEL_PROJECT_PRODUCTION_URL`), or with nothing.
+
+## Two hosts
+
+- **GitHub Pages** (`.github/workflows/pages.yml`): builds on every push to the default
+  branch and force-pushes `dist/` as one commit to `gh-pages`. Static files only, so it
+  builds with `VITE_CHAT=off` (`AI_BUILT_IN` in `lib/ninaChat.ts` is false: `/api/chat` is
+  never asked) and `VITE_HOST="GitHub Pages"` (the host's name in the privacy note). The
+  site lives in a sub-folder there, which is why every path is relative (`base: './'`).
+- **Vercel**: the same build plus `api/chat.js`.
 
 ## Privacy
 

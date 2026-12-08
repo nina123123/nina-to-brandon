@@ -86,9 +86,33 @@ never have to touch the page code to update the site.
 👉 **[docs/EDITING.md](docs/EDITING.md)** walks through every file step by step: the pages
 and their words, adding a project, photos, videos, chat answers, songs, places and links.
 
-## 🌍 Deploying (Vercel)
+## 🌍 Deploying
 
-The site is made for [Vercel](https://vercel.com):
+### GitHub Pages
+
+The repo publishes itself: on every push to the default branch,
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site and puts it on
+the `gh-pages` branch, which GitHub Pages serves at
+**https://nina123123.github.io/nina-to-brandon/**.
+
+Pages is switched on once, by hand:
+
+1. The repo has to be **public** on GitHub's free plan (**Settings → General → Danger Zone →
+   Change repository visibility**). With GitHub Pro a private repo works too; the site
+   itself is public either way.
+2. **Settings → Pages → Build and deployment**: Source **Deploy from a branch**, Branch
+   **`gh-pages`**, folder **`/ (root)`**, **Save**. A minute or two later the site is up,
+   and from then on every push goes live by itself.
+
+GitHub Pages serves files and nothing else, so that build has no AI on the Ask page (it
+needs a server function): the chat keeps to Nina's written answers, and the privacy note
+says so. Everything else is the same site. A custom domain goes in **Settings → Pages →
+Custom domain**; then set the repo variable `SITE_URL` (Settings → Secrets and variables →
+Actions → Variables) to the new address, so link previews point at it.
+
+### Vercel
+
+Vercel runs the same site with the AI replies:
 
 1. On vercel.com: **Add New… → Project** → import this repo. The Vite preset is right as
    it is (`npm run build`, output `dist`).
@@ -99,23 +123,23 @@ The site is made for [Vercel](https://vercel.com):
    pre-written answers.
 
 Link previews (the picture a chat app shows for the link) need the site's full address.
-On Vercel it is filled in by itself; anywhere else, set `VITE_SITE_URL` (for example
+Both hosts fill it in by themselves; anywhere else, set `VITE_SITE_URL` (for example
 `https://example.com`) when building.
 
 GitHub Actions ([`.github/workflows/check.yml`](.github/workflows/check.yml)) runs the
 lint and the same build on every push as a safety check, and warns about photos in the
-repo that still carry hidden metadata. It doesn't deploy anything.
+repo that still carry hidden metadata.
 
 <details>
 <summary>Something went wrong? 🩹</summary>
 
-- **The site didn't update:** on vercel.com, open the project → **Deployments**. A failed
-  deployment shows its build log, with the file and line (a red ✗ in GitHub's **Actions**
-  tab shows the same). Run `npm run lint` and `npm run build` locally to see the same
+- **The site didn't update:** GitHub's **Actions** tab shows each publish; a red ✗ opens
+  its log, with the file and line (on Vercel: the project → **Deployments**). Run `npm run lint` and `npm run build` locally to see the same
   error. Usually it's a missing comma or quote in a content file. The live site keeps
   the last good version until a build passes.
-- **Go back to an earlier version:** on vercel.com → **Deployments**, open an older
-  deployment and choose **Promote to Production** (Vercel's Instant Rollback).
+- **Go back to an earlier version:** undo the change on GitHub (open the commit →
+  **Revert**) and the site publishes again. On Vercel: **Deployments** → an older
+  deployment → **Promote to Production**.
 - **Old version still showing:** hard-refresh (Ctrl/Cmd + Shift + R), or pull to refresh
   on a phone.
 
@@ -156,7 +180,7 @@ costs, editing the personality and turning it off.
 The site is static and keeps visitors' data to a minimum. The same note is on the site
 itself: **Privacy** on the last page (`/#/privacy`).
 
-- Hosted on **Vercel**, which keeps standard server logs.
+- Hosted on **GitHub Pages** or **Vercel**, which keep standard server logs.
 - No ads, analytics or tracking cookies. Whether sound is on, which pages a visitor has
   lit up, the guestbook's "you just signed" timer and the games' personal bests are saved
   in the visitor's own browser (`localStorage`) and never sent anywhere.
@@ -165,7 +189,8 @@ itself: **Privacy** on the last page (`/#/privacy`).
   comes up, a round starts, or a like, a score or a note is sent. Notes are public as soon
   as they're sent; a like is counted with a random id the visitor's browser keeps; scores
   show only the name people type with them.
-- **Ask**: the question chips are answered with Nina's pre-written words. A typed message
+- **Ask**: the question chips are answered with Nina's pre-written words. On GitHub Pages
+  so is everything typed, in the visitor's own browser. On Vercel, a typed message
   is sent, with the conversation so far, to **Anthropic** (Claude) for the AI reply,
   through the site's own Vercel Function; the site doesn't store or log it. The only thing
   kept is how many AI replies were asked for each day (a number in Supabase, nothing

@@ -4,6 +4,7 @@ import { links } from '../content/links'
 import { profile } from '../content/profile'
 import { categories, getCategory, getProject, projects } from '../content/projects'
 import type { Project } from '../content/types'
+import { AI_BUILT_IN } from '../lib/ninaChat'
 import { playSound } from '../lib/sound'
 import { Pic } from './Pic'
 import { closeRoute, goToChapter, openDoor, replaceRoute, useSite, type Route } from './site'
@@ -267,6 +268,9 @@ function AboutPage({ show }: { show: (p: Shown) => void }) {
   )
 }
 
+/** Who serves this build: Vercel, unless the build says otherwise (the GitHub Pages one does). */
+const HOST = import.meta.env.VITE_HOST || 'Vercel'
+
 /** What the site does with visitors' data. Short, plain and true. */
 function PrivacyPage() {
   return (
@@ -277,7 +281,7 @@ function PrivacyPage() {
       </header>
       <section className="read__part read__part--list">
         <p>
-          Hosted on <b>Vercel</b>, which keeps standard server logs (such as IP addresses).
+          Hosted on <b>{HOST}</b>, which keeps standard server logs (such as IP addresses).
         </p>
         <p>No ads, analytics or tracking cookies. Whether sound is on, and which pages you have lit up, stay in this browser.</p>
         <p>
@@ -287,10 +291,16 @@ function PrivacyPage() {
           Likes and the games’ high scores (Hoops, Flags) are kept with Supabase too. The site asks it for the like count and the high scores once when it opens. A like is counted
           with a random id your browser keeps; a score shows the name you type with it.
         </p>
-        <p>
-          On the <b>Ask</b> page, the question chips are answered in Nina’s own words. Anything you type is sent, with the chat so far, to <b>Anthropic</b> (Claude) to write a reply
-          from an AI version of Nina. This site doesn’t keep it.
-        </p>
+        {AI_BUILT_IN ? (
+          <p>
+            On the <b>Ask</b> page, the question chips are answered in Nina’s own words. Anything you type is sent, with the chat so far, to <b>Anthropic</b> (Claude) to write a
+            reply from an AI version of Nina. This site doesn’t keep it.
+          </p>
+        ) : (
+          <p>
+            On the <b>Ask</b> page, every answer is one Nina wrote herself. What you type there is matched to her answers in this browser and isn’t sent anywhere.
+          </p>
+        )}
         <p>
           <b>Spotify</b> and <b>YouTube</b> players load only when you press play (video thumbnails come from YouTube).
         </p>

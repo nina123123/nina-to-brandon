@@ -9,6 +9,11 @@ The Ask page has two kinds of answers:
   Anything you type is answered by an AI version of her."), and the input reads "Ask Nina
   anything…".
 
+> **Only on Vercel.** The AI needs a server function, and GitHub Pages serves files only: the
+> GitHub Pages build (`VITE_CHAT=off`, set in `.github/workflows/pages.yml`) never asks for
+> it, keeps to the pre-written answers and says so in its privacy note. Everything below is
+> about the site as Vercel runs it.
+
 The AI is Anthropic's Claude, asked by a small server function on Vercel. It answers in Nina's
 voice, following her own personality prompt, and it knows only what the site itself says.
 
