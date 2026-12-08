@@ -30,7 +30,7 @@
 --     so row level security doesn't apply to you in the dashboard.
 --   • Visitors can never edit, hide or delete notes.
 --   • A short list of rude words is refused, the same list the site checks as
---     you type (src/apps/guestbook/local.ts → isRude: keep the two in step).
+--     you type (src/lib/guestbookLocal.ts → isRude: keep the two in step).
 --
 -- Upgrading from the older copy where notes waited for approval: run this whole
 -- file again. From then on new notes show right away. Notes that were still
@@ -130,7 +130,7 @@ set search_path = ''
 as $$
 declare
   -- Whole-ish words with light leetspeak, case-insensitive: the same list as isRude()
-  -- in src/apps/guestbook/local.ts.
+  -- in src/lib/guestbookLocal.ts.
   rude constant text := '(^|[^a-z])('
     || 'f+u+c+k+\w*|f+u+k+|fck\w*|sh+i+t+\w*|b+i+t+c+h+\w*|a+s+s+h+o+l+e+\w*|b+a+s+t+a+r+d+\w*|'
     || 'c+u+n+t+\w*|d+i+c+k+(head)?s?|p+u+s+s+y+|w+h+o+r+e+\w*|s+l+u+t+\w*|tw+a+t+s?|wank\w*|'

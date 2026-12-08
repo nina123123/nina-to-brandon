@@ -1,7 +1,7 @@
 import type { ChatScript } from './types'
 
 /*
- * ✏️ Nina — the "Chat with Nina" app. Visitors tap a question and you
+ * ✏️ Nina — the Ask page. Visitors tap a question and you
  * "reply" with these bubbles. Answers are drawn from your old site.
  */
 export const chat: ChatScript = {
@@ -96,11 +96,11 @@ export const chat: ChatScript = {
       openLabel: 'open cross-generational connection',
     },
     {
-      id: 'ninaos',
-      q: 'wait, what is NinaOS?',
+      id: 'site',
+      q: 'wait, what is this place?',
       a: [
-        'it\'s my personal website… but make it a tiny operating system 💻',
-        'tap around (or double-click on a computer). some things are hidden 👀',
+        'it\'s my personal website… but make it a night sky ✨',
+        'every page is one verb: connect, explore, build, lead, keep, go, listen, play. some things are hidden 👀',
       ],
     },
     {
@@ -117,7 +117,7 @@ export const chat: ChatScript = {
         'drop me a message or sign my guestbook',
       ],
       openApp: 'contact',
-      openLabel: 'open contact',
+      openLabel: 'read my letter',
     },
   ],
 }

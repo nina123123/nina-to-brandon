@@ -3,23 +3,30 @@
 > The like button and the arcade leaderboards (Hoops, Flags) use the same Supabase project as
 > the guestbook, with one more SQL file. See [Likes and high scores](#likes-and-high-scores).
 
-Visitors can leave a note: a name or nickname, a message (up to 280 characters), a
-sticker and a pastel paper color. A note goes **up on the wall right away**: there's no
-approval step, and you can take a note down whenever you like. The Guestbook itself keeps
-its words to a minimum (just the title, the paper and the wall); the site's privacy note
-(NinaOS → Privacy on a computer, "about & privacy" at the bottom of the phone's home screen)
-tells visitors that notes show up on the wall right away and asks them to leave personal info out.
+Visitors leave a note on the **Leave** page: a line (up to 280 characters), a name or
+nickname and one of six colours. A note goes **up right away**, as a firework: there's no
+approval step, and you can take a note down whenever you like. While the page is on
+screen the notes go up one after the other, round and round, each one's words hanging in
+the sky for a moment where it bursts. The site's privacy note (**Privacy** on the last
+page) tells visitors that notes show for everyone right away and asks them to leave
+personal info out.
 
-After sending, they see *"your note is on the wall"*, and there it is. The site reads the
-wall again to check, so a project still on the older SQL (where notes waited for approval)
-gets *"your note will appear on the wall once it’s approved"* instead.
+After sending, they see *"up it goes. thank you!"* and their own firework has the sky to
+itself for a few seconds.
+
+> **One guestbook, two sites.** This site uses the same Supabase project and table as the
+> first version of the site (`.env.production` is the same), so a note left on either one
+> shows on both: there as a paper note on the wall, here as a firework. Notes written on
+> the first site may carry a sticker; this site doesn't show stickers and sends none. To
+> give this site a guestbook of its own, follow the steps below with a new Supabase
+> project and put its URL and key in `.env.production`.
 
 The notes live in a free **[Supabase](https://supabase.com)** database (a hosted Postgres
 with a friendly dashboard), in a table of this site's own: **`public.guestbook`**.
 
 > **Status: connected.** `.env.production` has the site's own project URL and publishable
-> key ([step 2](#2-connect-the-site)). If the live guestbook still says it
-> [opens soon](#before-the-table-exists-opens-soon), the table isn't in that project yet:
+> key ([step 2](#2-connect-the-site)). If the live guestbook only ever shows three sample
+> notes ([on-device mode](#before-the-table-exists-opens-soon)), the table isn't in that project yet:
 > run `supabase/guestbook.sql` there ([step 1](#1-create-the-project-and-the-table-once)).
 > Notes used to wait for approval: if the project was set up before that changed, run
 > `supabase/guestbook.sql` again (SQL Editor → paste everything → Run) so new notes go
@@ -28,7 +35,7 @@ with a friendly dashboard), in a table of this site's own: **`public.guestbook`*
 
 ```
  visitor ──▶ the site (static, Vercel)
-               │  reads the notes on the wall · sends new notes (up right away)
+               │  reads the notes · sends new notes (up right away)
                ▼
             Supabase ── table public.guestbook
                          🔒 Row Level Security decides what visitors may do
@@ -87,13 +94,13 @@ updates it).
 | `created_at` | when the note was posted, filled in automatically by the database |
 | `name` | the visitor's name, 1–40 characters |
 | `message` | the note, 1–280 characters |
-| `sticker` | the sticker they picked |
+| `sticker` | a sticker (the first site lets visitors pick one; notes from this site have none) |
 | `color` | one of `lavender`, `peach`, `butter`, `mint`, `sky`, `pink` |
-| `hidden` | **`true` = taken down** (off the wall). New notes start as `false`, on the wall. |
+| `hidden` | **`true` = taken down**. New notes start as `false`, showing. |
 
 …plus the rules that keep it safe:
 
-- **Row Level Security (RLS) is on.** Visitors can **read the notes on the wall** (`hidden =
+- **Row Level Security (RLS) is on.** Visitors can **read the notes that are up** (`hidden =
   false`) and **send new notes**. That's all. Visitors can't edit, hide or delete anything,
   they can't bring back a note you took down, and they can't fake a date.
 - **A flood guard** (a database trigger) pauses new notes for a minute if more than 30
@@ -101,8 +108,8 @@ updates it).
   run). The site also asks each visitor to wait a minute between notes.
 - **A short list of rude words is refused**, by the site as you type and by the database
   too (so skipping the site doesn't help). Keep the two lists in step:
-  `src/apps/guestbook/local.ts` and the trigger in the SQL file.
-- Stickers and paper colors are limited to the ones the site offers.
+  `src/lib/guestbookLocal.ts` and the trigger in the SQL file.
+- Stickers and colours are limited to the ones the two sites offer.
 
 ## 3. Copy your two keys
 
@@ -113,13 +120,14 @@ then push. The next deploy connects the guestbook.
 
 ## 3. Take a note down
 
-New notes go straight onto the wall. Supabase doesn't notify you, so glance at the wall now
-and then (the dashboard works in a phone browser too). When a note shouldn't be there (rude,
+New notes go straight up. Supabase doesn't notify you, so glance at the table now and
+then (the dashboard works in a phone browser too; the fireworks only show a few notes at a
+time, the table shows them all). When a note shouldn't be there (rude,
 spam, someone's personal info):
 
 1. Supabase → **Table Editor** → **guestbook**.
 2. Find the note. Double-click its **`hidden`** cell, set it to **`true`** and save. It's
-   gone from the wall the next time someone opens the guestbook. Nothing is deleted.
+   gone the next time someone opens the site. Nothing is deleted.
 
 Other things you can do:
 
@@ -142,11 +150,11 @@ Other things you can do:
 
 ## 4. Test it
 
-1. Open the site → **Guestbook** → write a test note → **send my note**. You should see
-   *"your note is on the wall"*, and there it is.
+1. Open the site → scroll to **Leave** → write a test line and a name → **Launch**. You
+   should see *"up it goes. thank you!"* and your firework.
 2. Supabase → **Table Editor** → **guestbook**: there's your note, with `hidden` =
    `false`.
-3. Set `hidden` to `true`, reopen the guestbook: the note is gone from the wall.
+3. Set `hidden` to `true` and reload the site: the note no longer goes up.
 4. Delete the test note when you're done.
 
 ---
@@ -183,9 +191,7 @@ The guestbook never breaks. If the URL/key are missing (before
 [step 2](#2-connect-the-site), or in local dev without `.env.local`), or the table hasn't
 been created yet (the site gets a 404 from Supabase), it switches to an **on-device** mode:
 
-- a small banner says *"the guestbook opens soon ✨ for now, notes you write here stay on
-  your device 💌"*;
-- the wall shows three sample hellos from Nina (with a *sample* chip);
+- the sky shows three sample hellos from Nina, and any notes this visitor has written;
 - notes a visitor writes are kept in **their own browser only**. Nothing is sent anywhere
   and nobody else sees them.
 
@@ -260,7 +266,7 @@ so these are not secrets. That's fine, [here's why](#is-it-safe-that-the-key-is-
 
 ## Moderation: hiding a note
 
-Someone wrote something you don't want on your wall? Hide it:
+Someone wrote something you don't want in your sky? Hide it:
 
 1. Supabase → **Table Editor** → **guestbook**.
 2. Find the row, double-click its **`hidden`** cell and set it to **`true`**.
@@ -284,7 +290,6 @@ If `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` is missing (for example, loca
 without `.env.local`, or a deploy before you've added the GitHub variables), the guestbook
 **doesn't break**. It switches to demo mode:
 
-- A small label shows it's in demo mode.
 - You can still write notes and see the whole experience, but **notes stay on that
   visitor's own device**. Nothing is sent anywhere, and nobody else sees them.
 - No requests go to Supabase at all.
@@ -298,7 +303,7 @@ As soon as both values are present at build time, the guestbook connects for rea
 Yes. The **publishable / anon key is designed to be public**. It's like the front door of a
 shop: anyone can walk in, but every shelf is locked except the ones you chose to open. What
 it may do is decided entirely by the **Row Level Security policies** from step 1: read the
-notes on the wall, and send new ones. Nothing else.
+notes that are up, and send new ones. Nothing else.
 
 The thing to keep private is the **`service_role` / secret key**, which ignores those
 rules. This site never uses it.
@@ -312,9 +317,9 @@ rules. This site never uses it.
   delete.
 - If someone asks for their note to be removed, delete the row.
 - Supabase receives each visitor's IP address and browser info in its API logs when the
-  guestbook opens or a note is sent.
+  Leave page first comes up or a note is sent.
 - Optional housekeeping lives at the top of `supabase/guestbook.sql` (for example,
-  keeping the wall to the last 12 months).
+  keeping only the last 12 months of notes).
 
 ---
 
@@ -322,13 +327,12 @@ rules. This site never uses it.
 
 | What you see | Likely cause | Fix |
 | --- | --- | --- |
-| "the guestbook opens soon" on the live site | no URL/key yet, or the table doesn't exist in that project yet | Do [steps 1–2](#1-create-the-project-and-the-table-once): run `supabase/guestbook.sql` in the project in `VITE_SUPABASE_URL`. |
-| "your note will appear on the wall once it’s approved" | the project still runs the older SQL, where notes waited for approval | Run `supabase/guestbook.sql` again, then put the waiting notes up ([step 3](#3-take-a-note-down)). |
-| "could you say that a little more kindly?" | the note has a word from the rude-word list | Reword it. |
-| "the guestbook said no" | wrong key (a typo, a cut-off paste, or a key from a different project) | Copy the publishable key again, from the same project as the URL. |
-| Notes won't load, or "couldn't reach the guestbook" | the free project was **paused**. Supabase pauses free projects after about a week without activity. | Open the Supabase dashboard and click **Restore project**. |
-| "try again in a minute" | the flood guard, the per-visitor cooldown, or 300+ notes in a day | Wait a minute; if spam is piling up, delete it ([step 3](#3-take-a-note-down)). |
-| Works online, "opens soon" locally | no `.env.local` (or the dev server wasn't restarted) | See [Settings](#settings-url-key-and-table-name). |
+| Only three sample notes ever go up on the live site, and your own test note is gone after a reload on another device | no URL/key yet, or the table doesn't exist in that project yet | Do [steps 1–2](#1-create-the-project-and-the-table-once): run `supabase/guestbook.sql` in the project in `VITE_SUPABASE_URL`. |
+| A note goes up for its writer but never for anyone else | the project still runs the older SQL, where notes waited for approval | Run `supabase/guestbook.sql` again, then put the waiting notes up ([step 3](#3-take-a-note-down)). |
+| "let’s keep the sky kind. could you say it another way?" | the note has a word from the rude-word list | Reword it. |
+| "that one didn’t take off. check your connection and try again?" | no connection, a wrong key (a typo, a cut-off paste, or a key from a different project), or the free project was **paused** (Supabase pauses free projects after about a week without activity) | Check the connection; copy the publishable key again, from the same project as the URL; in the Supabase dashboard, click **Restore project**. |
+| "the sky is full right now. try again in a minute?" or "one firework a minute…" | the flood guard, the per-visitor cooldown, or 300+ notes in a day | Wait a minute; if spam is piling up, delete it ([step 3](#3-take-a-note-down)). |
+| Works online, only sample notes locally | no `.env.local` (or the dev server wasn't restarted): that's the dev server's normal, safe state | See [Settings](#settings-url-key-and-table-name). |
 | The like button shows no number, or a game's board says "this device" | no URL/key yet, or `supabase/likes-arcade.sql` hasn't been run in that project | Run it ([step 1.5](#1-create-the-project-and-the-table-once)). The guestbook can work while this one isn't set up, and the other way round. |
 | "so much love right now" / "the leaderboard is extra busy" | the likes or scores flood guard (see below) | Wait a minute. |
 | A fair Hoops round says "this round can't go on the board" | the project still runs an older `supabase/likes-arcade.sql`, from the timed Hoops | Run it again ([When a SQL file changes](#when-a-sql-file-changes)). |
@@ -337,7 +341,7 @@ rules. This site never uses it.
 
 ## Likes and high scores
 
-The like button ♥ (the desktop menu bar and the phone home screen) and the leaderboards of
+The like button ♥ (the heart on the last page) and the leaderboards of
 the two arcade games, **Hoops** 🏀 and **Flags** 🌍 (one board each), live in the same
 Supabase project as the guestbook, in tables of their own: `site_likes_ninaos`,
 `arcade_runs_ninaos` and `arcade_scores_ninaos` (its `game` column says which board a score
@@ -409,5 +413,5 @@ be someone):
 for them once, right after it opens: one small request, so Supabase sees each visitor's IP
 address and browser in its logs, as any website would. A like is stored with a random id the
 visitor's browser made up and keeps, and nothing else about them. Opening a game loads its
-board, and each round asks for its id when it starts. The privacy note in About NinaOS says
-the same.
+board, and each round asks for its id when it starts. The site's privacy note says the
+same.

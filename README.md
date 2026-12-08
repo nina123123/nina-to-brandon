@@ -1,63 +1,54 @@
-# ☀️ NinaOS
+# ✦ Nina · open the door
 
-**hi, i'm nina, and this is my website. it's a tiny operating system.**
+**hi, i'm nina. this is my website: a door, and a night sky behind it.**
 
-NinaOS is the personal website of Nina (Ziyin Yuan): a dreamy little made-up
-operating system where you explore her projects, stories, songs and secrets the way
-you'd poke around a friend's laptop. Expect pastel gradients, frosted glass and soft
-floating shapes, with a brave pop of coral.
+The personal website of Nina (Ziyin Yuan). You open a green door and scroll through a sky
+of tiny lights that gathers into a new shape on every page: one page per verb, with a
+thing to play with in the middle of each.
 
-🌐 **Live:** https://jainwonpersonalwebsite.vercel.app/
+This is the second version of the site. The first one ([personalwebsite](https://github.com/nina123123/personalwebsite),
+a tiny made-up operating system) has the same words, photos, games and guestbook; here they
+are told in the form of [Brandon's site](https://aura.my/brandon), whose sky this one is
+after. The code, drawings and words here are this site's own.
 
 ---
 
 ## ✨ What's inside
 
-- **Two layouts, one OS.** On a computer you get a menu bar, desktop icons, frosted-glass
-  windows (drag, resize, minimize, maximize), a bouncy dock, the travel globe and Nina's
-  arcade; the icons rest in one calm colour that follows the mood and show their own when
-  you point at them. After boot Nina's welcome card has the desktop to itself, and the rest
-  comes in once it's closed (or after a few seconds). On a phone, where most visitors open links, the same OS becomes a home screen
-  whose first screen is just Nina (a big photo, her name, who she is and two buttons); the
-  games, widgets and app grid come in as you scroll, and apps open as full-screen sheets.
-- **Apps**
-  - 🗂️ **Projects** is the centerpiece: every project, grouped into Nina's four ways to
-    🔗 connect, each with its story, count-up stats, photo gallery and videos.
-  - 🏀 **Hoops**: an arcade shootout in a packed arena. Swipe the ball through a hoop
-    that starts sliding, zigzagging and bobbing as the levels go up, swish for 3, catch
-    fire for double points, and keep going until your third miss. Then put your name on
-    the world leaderboard.
-  - 🌍 **Flags**: a flag quiz. Name as many of the world's flags as you can in 60 seconds,
-    four names to choose from; five in a row and every flag counts double, a wrong guess
-    costs 3 seconds. It starts with famous flags and gets trickier (look-alikes!), and it
-    has its own leaderboard.
-  - Both games stand right on the desktop in **Nina's arcade**, a widget with a tab for
-    each, ready to play (and they're in the dock); on a phone they're the first thing under
-    Nina's photo.
-  - 👋 **About Me**: who Nina is, in her own words and photos.
-  - 🗺️ **Map**: the places Nina has been, on a pastel world map with
-    postcards. On a computer, a see-through glass globe also turns slowly on the desktop.
-  - 💬 **Chat**: tap a question and Nina "texts" back in her own words, or type anything and an
-    AI version of Nina (Claude, with Nina's own personality prompt) replies. The chat says so.
-  - 🎵 **Music**: songs from her dance journey.
-  - 💌 **Guestbook**: visitors leave a note with a sticker, and it goes up on the wall
-    right away (powered by Supabase).
-  - ✉️ **Contact**: how to reach Nina.
-  - 🗑️ **Trash**: definitely nothing interesting in here.
-- **A like button ♥** in the menu bar and on the phone home screen: visitors
-  like NinaOS and everyone sees how many times it's been liked (once Supabase is connected).
-- **A living WebGL wallpaper** with slow, calm, floating 3D blobs. It falls back to a soft
-  gradient when WebGL isn't available.
-- **A custom cursor**: a glowy orb with a sparkle trail that turns coral over clickable
-  things and bursts into little stars when you click. It's only for mouse and trackpad
-  users, so phones keep their normal touch behavior.
-- **Three moods:** ☀️ sunrise, 🌇 sunset and 🌙 night (dark mode). Switch whenever the
-  vibe changes.
-- **7 hidden secrets.** No spoilers. Go find them. 🤫
-- Optional synthesized sound effects.
-- **Accessible by design**: real buttons and links, keyboard navigation, visible focus
-  rings, screen-reader labels, and `prefers-reduced-motion` support. Everything still
-  works without the custom cursor or WebGL.
+- **The door.** A green door in a wooden frame, a brass plate with Nina's name and a
+  mailbox with a letter in it. Click it, scroll, swipe up or press ↓ / Space / Enter and it
+  swings open.
+- **The sky.** Thousands of points of light (WebGL) that drift into a shape for each page:
+  two linked rings, the dust in a projector's beam, a frame of loose pixels, warm motes
+  over a shelf, orbits, the air around a globe, a record and its arm, a hoop with a ball
+  on its way, a listening orb and, at the end, water. A gold firefly follows the pointer
+  and a meteor crosses now and then.
+- **Eleven pages**, each a big italic word and one line:
+
+  | Page | In the middle of it |
+  | --- | --- |
+  | **Connect** | a pile of paper prints of Nina: click and the top one goes to the back. *About me* opens her story. |
+  | **Explore** | two strips of film drifting past each other, one per project |
+  | **Build** | an old monitor with a program for each initiative: run one for its numbers and its story |
+  | **Lead** | a shelf of books, one per role, sorted by shelf or by time |
+  | **Keep** | polaroids pegged on a string |
+  | **Go** | a glass globe of the places Nina has been: drag it, or pick a flag |
+  | **Listen** | her songs, played through Spotify, over a turning record |
+  | **Play** | two game boxes: 🏀 **Hoops** and 🌍 **Flags**, with world leaderboards |
+  | **Ask** | a chat: tap a question for Nina's own words, or type anything and an AI version of her replies (the page says so) |
+  | **Leave** | the guestbook: every note goes up as a firework |
+  | *(the last page)* | a line from her poem, a ♥ like button and her links |
+
+- **Stories.** A book, a frame of film, a program or a polaroid opens that project to read:
+  its story, numbers that count up, a photo gallery with a lightbox, and videos.
+- **Little lights.** The ticks in the corner turn gold once you've played with a page.
+  Light them all and you get to make a wish. There's one more secret for people who
+  remember an old cheat code. 🤫
+- Optional synthesized sound (the ♪ in the corner).
+- **Accessible by design**: real buttons and links, keyboard paging (↑ ↓, Page Up/Down,
+  Space, Home, End), visible focus rings, screen-reader labels and
+  `prefers-reduced-motion` support. Without WebGL the sky is a still, painted one and
+  everything else works.
 
 ## 🚀 Quick start
 
@@ -75,28 +66,41 @@ file, the page updates on its own.
 
 | URL | What it does |
 | --- | --- |
-| `/?skipboot` | Opens the whole OS without the boot animation |
-| `/?app=projects` | **Dev harness:** shows one app on its own, in a glass window |
-| `/?app=projects&mobile=1` | The same app in the phone layout (shrink the browser or use your browser's device toolbar) |
-| `/?app=about&mood=night` | Any app in the `night` or `sunset` mood |
-| `/?app=project&params=%7B%22projectId%22%3A%22sikao%22%7D` | One project window (the params are `{"projectId":"sikao"}`, URL-encoded) |
+| `/?inside` | Starts past the door |
+| `/#/project/sikao` | Opens one project to read (any project id) |
+| `/#/about` · `/#/letter` · `/#/privacy` | About me, the letter from the mailbox, the privacy note |
+| `/#/play/hoops` · `/#/play/flags` | Straight into a game |
 
-The dev harness (`?app=…`) only exists in dev mode. The live site ignores it.
+These work on the live site too, so any of them can be shared as a link.
+
+The dev server has no database connection (unless you add a `.env.local`, see
+[docs/GUESTBOOK.md](docs/GUESTBOOK.md)): notes, likes and scores you try there stay on
+your own device. `npm run build` + `npm run preview` uses the live database
+(`.env.production`), so a note you launch there is a real one.
 
 ## ✏️ Editing content
 
-Every word, photo, project, chat answer and song lives in **`src/content/`**, so you never
-have to touch the app code to update the site.
+Every word, photo, project, chat answer, song and place lives in **`src/content/`**, so you
+never have to touch the page code to update the site.
 
-👉 **[docs/EDITING.md](docs/EDITING.md)** walks through every file step by step: adding a
-project, photos, videos, chat answers, songs, links and colors.
+👉 **[docs/EDITING.md](docs/EDITING.md)** walks through every file step by step: the pages
+and their words, adding a project, photos, videos, chat answers, songs, places and links.
 
 ## 🌍 Deploying (Vercel)
 
-The live site is hosted on [Vercel](https://vercel.com) (project **personalwebsite** in
-nina123123's account) and deploys itself: every push to **`main`** goes live at
-**https://jainwonpersonalwebsite.vercel.app/** a minute or two later. Vercel runs `npm run build`
-(its Vite preset), which also strips any hidden photo metadata from the build.
+The site is made for [Vercel](https://vercel.com):
+
+1. On vercel.com: **Add New… → Project** → import this repo. The Vite preset is right as
+   it is (`npm run build`, output `dist`).
+2. Pick the branch that should be live (**Settings → Environments → Production → Branch
+   Tracking**). Every push to it then goes live a minute or two later.
+3. For the Ask page's AI replies, add `ANTHROPIC_API_KEY` under **Settings → Environment
+   Variables** ([docs/CHAT.md](docs/CHAT.md)). Without it the chat keeps to Nina's
+   pre-written answers.
+
+Link previews (the picture a chat app shows for the link) need the site's full address.
+On Vercel it is filled in by itself; anywhere else, set `VITE_SITE_URL` (for example
+`https://example.com`) when building.
 
 GitHub Actions ([`.github/workflows/check.yml`](.github/workflows/check.yml)) runs the
 lint and the same build on every push as a safety check, and warns about photos in the
@@ -119,34 +123,30 @@ repo that still carry hidden metadata. It doesn't deploy anything.
 
 ## 💌 Guestbook, ♥ likes and 🏀 🌍 high scores
 
-The guestbook, the like count and the arcade leaderboards (Hoops, Flags) live in a free
-[Supabase](https://supabase.com) database, in tables of this site's own. Guestbook notes go
-up on the wall right away, and you can take any note down from the Supabase dashboard.
-The site is connected to a Supabase project of its own (`.env.production`). A part whose
-tables haven't been made there yet (two SQL files, run once) keeps to each visitor's own
-device instead: the Guestbook says it opens soon, the like button only remembers each
-visitor's own like (no number shows), and the games keep each visitor's scores on their
-own device. The site never breaks either way. A third, optional file gives the chat's AI its
-daily cap (`supabase/chat.sql`, see [docs/CHAT.md](docs/CHAT.md)).
+The guestbook, the like count and the games' leaderboards live in a free
+[Supabase](https://supabase.com) database. **This site uses the same Supabase project as
+the first version of the site** (`.env.production` is the same), so the two share one
+guestbook, one like count and one set of high scores: a note left on either shows on both.
+To give this site a database of its own, make a new Supabase project, run the SQL files
+in `supabase/` there and put its URL and key in `.env.production`.
 
-**When a SQL file changes, run it again** in Supabase → SQL Editor (paste the whole file →
-Run). It's safe to run again: likes, scores and notes stay. Right now
-`supabase/likes-arcade.sql` needs one more run for the new Hoops rules; until then,
-Hoops scores from rounds shorter than 40 seconds or over 520 points are refused.
+A part whose tables aren't there (or a visit with no connection) keeps to each visitor's
+own device instead: notes they write stay in their browser, the like button only remembers
+their own like, and the games keep their own scores. The site never breaks either way.
 
-👉 **[docs/GUESTBOOK.md](docs/GUESTBOOK.md)** covers creating the project and the tables
-(the SQL files), taking notes down, looking after the leaderboards, the settings and what
-visitors are told.
+👉 **[docs/GUESTBOOK.md](docs/GUESTBOOK.md)** covers the project and its tables (the SQL
+files), taking notes down, looking after the leaderboards, the settings and what visitors
+are told.
 
 ## 💬 The chat's AI
 
-Typed messages in the Chat app get a reply from an AI version of Nina: a small Vercel Function
-(`api/chat.js`) asks Anthropic's Claude to answer in Nina's voice (her personality prompt,
-`api/_persona.js`) from what the site itself says (`api/_facts.js`, made from `src/content/`
-by `npm run build`, with campus clues taken out). The API key lives only in Vercel. Without
-it, the chat keeps to Nina's pre-written answers. Flood guards and, once
-`supabase/chat.sql` has been run, a daily cap for the whole site (200 replies) keep
-the cost small; the spend limit on the Anthropic account is the hard ceiling.
+Typed messages on the Ask page get a reply from an AI version of Nina: a small Vercel
+Function (`api/chat.js`) asks Anthropic's Claude to answer in Nina's voice (her
+personality prompt, `api/_persona.js`) from what the site itself says (`api/_facts.js`,
+made from `src/content/` by `npm run build`, with campus clues taken out). The API key
+lives only in Vercel. Without it, the chat keeps to Nina's pre-written answers. Flood
+guards and, once `supabase/chat.sql` has been run, a daily cap for the whole site (200
+replies) keep the cost small; the spend limit on the Anthropic account is the hard ceiling.
 
 👉 **[docs/CHAT.md](docs/CHAT.md)** covers the key, the spend limit, the daily cap, what it
 costs, editing the personality and turning it off.
@@ -154,28 +154,28 @@ costs, editing the personality and turning it off.
 ## 🔒 Privacy
 
 The site is static and keeps visitors' data to a minimum. The same note is on the site
-itself: **NinaOS → Privacy** in the desktop menu bar, or **about & privacy** at the bottom
-of the phone home screen (both open About NinaOS at its privacy section).
+itself: **Privacy** on the last page (`/#/privacy`).
 
 - Hosted on **Vercel**, which keeps standard server logs.
-- No ads, analytics or tracking cookies. Settings (mood, sound, icon spots), the
-  guestbook's "you just signed" timer and the games' personal bests are saved in the visitor's
-  own browser (`localStorage`) and never sent anywhere.
-- **Supabase**: once it's connected, the site asks it for the like count and the games' high
-  scores in one small request after it opens. Otherwise only when the Guestbook or a game
-  opens, a round starts, or a like, a score or a note is sent. Notes are public as soon
-  as they're sent; a like is counted with a random id the visitor's browser keeps; scores show
-  only the name people type with them.
-- **Chat**: the question chips are answered with Nina's pre-written words. A typed message is
-  sent, with the conversation so far, to **Anthropic** (Claude) for the AI reply, through the
-  site's own Vercel Function; the site doesn't store or log it. The only thing kept is how
-  many AI replies were asked for each day (a number in Supabase, nothing about visitors).
-- **Spotify** and **YouTube** players load only when someone presses play. Project windows
-  with videos show thumbnails from YouTube's image server.
+- No ads, analytics or tracking cookies. Whether sound is on, which pages a visitor has
+  lit up, the guestbook's "you just signed" timer and the games' personal bests are saved
+  in the visitor's own browser (`localStorage`) and never sent anywhere.
+- **Supabase**: the site asks it for the like count and the games' high scores in one
+  small request once the door is open. Otherwise only when the guestbook page or a game
+  comes up, a round starts, or a like, a score or a note is sent. Notes are public as soon
+  as they're sent; a like is counted with a random id the visitor's browser keeps; scores
+  show only the name people type with them.
+- **Ask**: the question chips are answered with Nina's pre-written words. A typed message
+  is sent, with the conversation so far, to **Anthropic** (Claude) for the AI reply,
+  through the site's own Vercel Function; the site doesn't store or log it. The only thing
+  kept is how many AI replies were asked for each day (a number in Supabase, nothing
+  about visitors).
+- **Spotify** and **YouTube** players load only when someone presses play. Projects with
+  videos show thumbnails from YouTube's image server.
 - Fonts are self-hosted, so no font service sees visitors.
 - Photos: run `python3 scripts/resize-photos.py` before committing new ones. It removes
   hidden metadata (GPS position, device, dates) without touching the picture, and the
-  deploy strips anything that slips through from the live site too.
+  build strips anything that slips through from the live site too.
 
 To change the contact details, edit `src/content/links.ts`.
 
@@ -183,26 +183,25 @@ To change the contact details, edit `src/content/links.ts`.
 
 ```
 src/
-  content/      ✏️ all personal content (profile, projects, chat, music, links)
-  styles/       design tokens (colors, moods, fonts) + global styles
-  os/           the "operating system": window manager, settings, app registry, secrets
-  shell/        desktop shell (menu bar, windows, dock), mobile shell, boot screen
-  apps/         one folder per app (projects, about, chat, music, guestbook, …)
-  fx/           wallpaper, cursor, click bursts, easter eggs, toasts
-  components/   shared bits (icons, logo, cover art, scroll reveal, count-up)
-  lib/          non-UI helpers (the Supabase client: guestbook, likes, leaderboards; the chat's AI)
+  content/      ✏️ all personal content (the pages, profile, projects, places, chat, music, links)
+  sky/          the site itself: the door, the particle sky, the scrolling pages, the overlays
+    chapters/   what stands in the middle of each page (one file per page)
+  games/        Hoops, Flags and the leaderboard they share
+  geo/          the world's coastlines and the globe's maths
+  lib/          non-UI helpers (Supabase: guestbook, likes, scores; the chat's AI; Spotify; sound)
+  styles/       fonts, resets and the games' design tokens
 api/            the chat's AI, a Vercel Function (chat.js), Nina's personality prompt, the site's facts
 public/media/   photos (WebP), one folder per project
-public/flags/   the flags for the Flags quiz (flag-icons, MIT)
+public/flags/   the flags for the Flags quiz and the globe (flag-icons, MIT)
 scripts/        photo prep (metadata + small copies), world-map generator, screenshots
 supabase/       guestbook, likes-arcade and chat (its daily cap) SQL: the tables + their security rules
 docs/           how it's built, how it looks, how to edit it
 ```
 
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: how the pieces fit together (window
-  manager, app contract, cursor, layers, content model).
-- **[docs/DESIGN.md](docs/DESIGN.md)**: the design brief (vibe, palette, moods, type,
-  motion, accessibility).
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: how the pieces fit together (the sky's
+  engine, the pages, the overlays, the content model).
+- **[docs/DESIGN.md](docs/DESIGN.md)**: the design brief (the form, colour, type, motion,
+  accessibility).
 
 ## 🧰 Scripts
 
@@ -214,19 +213,24 @@ docs/           how it's built, how it looks, how to edit it
 | `npm run lint` | Lints the code with [oxlint](https://oxc.rs) |
 | `node scripts/screenshot.mjs <url> <out.png>` | Takes a screenshot with Playwright (see the file header for options like `--mobile`) |
 
-Built with [Vite](https://vite.dev), [React 19](https://react.dev), TypeScript,
-[Motion](https://motion.dev) and [Zustand](https://zustand.docs.pmnd.rs). Apart from Supabase
-(guestbook, likes, scores) and the chat's one Vercel Function, it's a static site.
+Built with [Vite](https://vite.dev), [React 19](https://react.dev), TypeScript and
+[Zustand](https://zustand.docs.pmnd.rs); the sky is plain WebGL and canvas, no 3D library.
+Apart from Supabase (guestbook, likes, scores) and the chat's one Vercel Function, it's a
+static site.
 
 ## 💐 Credits
 
+- **The form** (a door, then a scrolling particle sky with one verb per page) is after
+  [Brandon's site](https://aura.my/brandon), with thanks. Nothing of it is copied: the
+  code, the shapes and the drawings were made for this site.
 - **Fonts** (self-hosted through [Fontsource](https://fontsource.org), SIL Open Font License):
-  [Fraunces](https://fontsource.org/fonts/fraunces) for display,
-  [DM Sans](https://fontsource.org/fonts/dm-sans) for UI and body text,
-  [Caveat](https://fontsource.org/fonts/caveat) for handwritten notes and
-  [DM Mono](https://fontsource.org/fonts/dm-mono) for OS details.
-- **Map** coastlines from [Natural Earth](https://www.naturalearthdata.com) (public domain),
+  [DM Sans](https://fontsource.org/fonts/dm-sans) for text,
+  [Caveat](https://fontsource.org/fonts/caveat) for handwriting,
+  [DM Mono](https://fontsource.org/fonts/dm-mono) for the monitor and, in the games,
+  [Fraunces](https://fontsource.org/fonts/fraunces). The big italic words are set in the
+  visitor's own serif (Georgia and friends).
+- **Coastlines** from [Natural Earth](https://www.naturalearthdata.com) (public domain),
   via [world-atlas](https://github.com/topojson/world-atlas).
-- **Flags** in the quiz from [flag-icons](https://github.com/lipis/flag-icons) by Panayiotis
+- **Flags** from [flag-icons](https://github.com/lipis/flag-icons) by Panayiotis
   Lipiridis (MIT License, see `public/flags/LICENSE`).
 - **Words and photos** © Nina. Please ask before reusing them. 🔗

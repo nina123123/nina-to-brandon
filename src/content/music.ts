@@ -1,11 +1,11 @@
 import type { Playlist } from './types'
 
 /*
- * ✏️ Nina — the Music app. Every song plays for real through Spotify: add the
+ * ✏️ Nina — the songs on the Listen page. Every song plays for real through Spotify: add the
  * Spotify track id (the part after /track/ in a share link, Share → Copy Song
- * Link) and the record player starts it, and it keeps playing while visitors
- * browse. Visitors logged into Spotify hear the full song, everyone else a 30s
- * preview. Add a `note` to say why you love a song (shown under the player).
+ * Link) and the page plays it, and it keeps playing while visitors
+ * scroll on. Visitors logged into Spotify hear the full song, everyone else a 30s
+ * preview. Add a `note` to say why you love a song (shown under it while it's on).
  */
 
 const spotify = (id: string) => `https://open.spotify.com/track/${id}`

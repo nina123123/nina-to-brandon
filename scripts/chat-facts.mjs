@@ -27,14 +27,14 @@ const { links } = await load('./src/content/links.ts')
 const lines = []
 const say = (...l) => lines.push(...l)
 
-say('## About Nina (the About Me app)')
+say('## About Nina (the Connect page → About me)')
 say(`Name on the site: ${profile.name}. Tagline: ${profile.tagline}. From: ${profile.origin}.`)
 say(`Superpower: ${profile.superpower}.`)
 say(`Described as: ${profile.describedAs.join(', ')}.`)
 say(...profile.intro, '', ...profile.bio, '')
 say('Fun facts:', ...profile.funFacts.map((f) => `- ${f.back}`), '')
 
-say('## Projects (the Projects app)')
+say('## Projects (the Explore, Build, Lead and Keep pages)')
 for (const p of projects) {
   if (p.placeholder) continue
   const cat = categories.find((c) => c.id === p.categoryId)
@@ -51,7 +51,7 @@ say('## Chat answers Nina wrote herself (the question chips)')
 for (const q of chat.questions) say(`Q: ${q.q}`, `A: ${q.a.join(' ')}`)
 say('')
 
-say('## Places on the Map app')
+say('## Places on the globe (the Go page)')
 const byKind = (kind) => places.filter((p) => p.kind === kind)
 say(`Hearts (where she comes from / home): ${byKind('heart').map((p) => `${p.name}, ${p.country}`).join('; ')}`)
 say(`Places she has been: ${byKind('visited').map((p) => `${p.name}, ${p.country}`).join('; ')}`)
@@ -59,14 +59,14 @@ const notes = places.filter((p) => p.note)
 if (notes.length) say('Her postcard notes:', ...notes.map((p) => `- ${p.name}: ${p.note}`))
 say('')
 
-say('## Music app (songs from her dance journey)')
+say('## Songs (the Listen page; songs from her dance journey)')
 say(`${playlist.name}: ${playlist.description}`)
 say(...playlist.tracks.filter((t) => !t.placeholder).map((t) => `- ${t.title} by ${t.artist}${t.note ? ` (${t.note})` : ''}`))
 say('')
 
 say('## Contact')
 const ready = links.filter((l) => !l.placeholder && l.href)
-say(ready.length ? ready.map((l) => `${l.label}: ${l.handle}`).join('; ') : 'Contact details are not public yet ("coming soon"). People can leave a note in the Guestbook.')
+say(ready.length ? ready.map((l) => `${l.label}: ${l.handle}`).join('; ') : 'Contact details are not public yet ("coming soon"). People can leave a note on the Leave page (the guestbook).')
 
 // Clues about which campus Nina goes to, taken out of what the AI is told. They are still in the
 // site's own words (src/content/), which is hers to decide; the chat gets the neutral version, so

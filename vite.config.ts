@@ -4,11 +4,11 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 /**
  * `npm run dev` serves the chat's AI (api/chat.js, a Vercel Function on the live site) at
  * /api/chat too. It answers only with an ANTHROPIC_API_KEY in .env.local (never committed);
- * without one, the Chat app keeps to Nina's pre-written answers, as it would live.
+ * without one, the Ask page keeps to Nina's pre-written answers, as it would live.
  */
 function devApi(): Plugin {
   return {
-    name: 'ninaos-dev-api',
+    name: 'dev-api',
     apply: 'serve',
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '')
@@ -59,11 +59,27 @@ function devApi(): Plugin {
   }
 }
 
+/**
+ * Link previews (og:image, og:url in index.html) need the site's full address. On Vercel the
+ * build knows it (VERCEL_PROJECT_PRODUCTION_URL); anywhere else set VITE_SITE_URL, e.g.
+ * https://example.com. With neither, the addresses stay relative.
+ */
+function siteUrl(): Plugin {
+  return {
+    name: 'site-url',
+    transformIndexHtml(html) {
+      const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
+      const url = (process.env.VITE_SITE_URL || (vercel ? `https://${vercel}` : '')).replace(/\/+$/, '')
+      return html.replaceAll('%SITE_URL%', url)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   // Relative base so the build works at any path: the top of a domain (Vercel) or a sub-folder.
   base: './',
   // Lets several dev servers run side by side without fighting over the dep-optimizer cache.
   cacheDir: process.env.VITE_CACHE_DIR || 'node_modules/.vite',
-  plugins: [react(), devApi()],
+  plugins: [react(), devApi(), siteUrl()],
 })

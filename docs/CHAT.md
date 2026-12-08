@@ -1,12 +1,13 @@
 # 💬 The chat's AI
 
-The Chat app has two kinds of answers:
+The Ask page has two kinds of answers:
 
 - **The question chips** (and typed text that matches one) get Nina's own pre-written answers
   from `src/content/chat.ts`, exactly as before.
-- **Anything else a visitor types** gets a reply from an **AI version of Nina**. The chat says
-  so in a small note at the top ("anything you type gets a reply from an AI version of me"),
-  and the input reads "ask me anything…".
+- **Anything else a visitor types** gets a reply from an **AI version of Nina**. The page says
+  so in a small note under the input ("The questions are answered in Nina's own words.
+  Anything you type is answered by an AI version of her."), and the input reads "Ask Nina
+  anything…".
 
 The AI is Anthropic's Claude, asked by a small server function on Vercel. It answers in Nina's
 voice, following her own personality prompt, and it knows only what the site itself says.
@@ -53,7 +54,7 @@ typed messages get real replies.
 ## How it works
 
 ```
-Chat app (src/apps/chat)  ──typed message + the chat so far──▶  /api/chat (api/chat.js, on Vercel)
+Ask page (src/sky/chapters/Ask.tsx)  ──typed message + the chat so far──▶  /api/chat (api/chat.js, on Vercel)
                                                                      │  + Nina's personality (api/_persona.js)
                                                                      │  + what the site says (api/_facts.js)
                                                                      │  + one tick on today's count (Supabase)
@@ -66,7 +67,7 @@ Chat app (src/apps/chat)  ──typed message + the chat so far──▶  /api/c
 | `api/chat.js` | The Vercel Function. Checks each message, keeps the key on the server, counts the reply against the flood guards and the daily cap, asks Claude, sends back 1–4 chat bubbles. |
 | `api/_persona.js` | `PERSONA`: Nina's own personality & tone prompt, word for word. `SITE_RULES`: how the chat behaves on the site (privacy, reply style, honesty about being an AI). |
 | `api/_facts.js` | Everything the site says about Nina, as plain text, with campus clues taken out. **Made by `scripts/chat-facts.mjs`** from `src/content/` every time `npm run build` runs, so don't edit it by hand: change the content, build, and commit it along. |
-| `src/lib/ninaChat.ts` | The Chat app's side: asks whether the AI is on, sends a message, reads the reply. |
+| `src/lib/ninaChat.ts` | The Ask page's side: asks whether the AI is on, sends a message, reads the reply. |
 | `supabase/chat.sql` | The daily cap: one number per day in Supabase, how many replies were asked for (turned-away and failed ones too). |
 
 What it may and may not say lives in `SITE_RULES`:
@@ -170,30 +171,31 @@ words (`CHAT_PRIVATE_WORDS`, [step 2](#switch-it-on-once-about-5-minutes)). If a
 names one, the function withholds it and the visitor gets "hmm i'd rather keep that part
 private 🙈" instead.
 
-The site's privacy note (NinaOS → Privacy) and the README say this too.
+The site's privacy note (**Privacy** on the last page) and the README say this too.
 
 ## Turn it off
 
 On Vercel → **Settings → Environment Variables**, delete `ANTHROPIC_API_KEY`, then redeploy.
-The chat goes back to the pre-written answers only (typed messages get "i'm a pre-written nina
-🙈 pick a question below!"), and the AI note disappears. You can also delete the key in the
+The chat goes back to the pre-written answers only (a typed message gets the written answer
+closest to it, or "i don't have a written answer for that one yet"), and the note under the
+input changes to "Answered in Nina's own words.". You can also delete the key in the
 Anthropic console.
 
 ## Something's wrong? 🩹
 
 Most answers are in Vercel → the project → **Logs**: look for lines starting `chat:`.
 
-- **No AI note in the chat:** the key isn't set, or the site hasn't been redeployed since you
+- **The note under the input only says "Answered in Nina's own words.":** the key isn't set, or the site hasn't been redeployed since you
   added it (step 3). Check Vercel → Settings → Environment Variables, then redeploy.
-- **The AI note goes away mid-chat and typed messages get the pre-written reply:** the log
+- **Typed messages suddenly get pre-written replies:** the log
   says `chat: Anthropic API error <status> … (key, credit, spend limit or CHAT_MODEL?)`.
   That's something only you can fix: a wrong or deleted key (401 / 403), no credit left or the
   spend limit reached, or a `CHAT_MODEL` Anthropic doesn't know (404). The chat switches back to
   the pre-written answers for that visitor until it's fixed.
-- **"my brain glitched" replies:** the log says `chat: no reply from Anthropic: …`. A 5xx or
+- **"hmm, i lost my words for a second" replies:** the log says `chat: no reply from Anthropic: …`. A 5xx or
   529 means Anthropic is having a moment (status.claude.com); `no status (timeout or network)`
   means no answer in time, or no connection. Trying again usually works.
-- **"lots of people texting me right now":** a flood guard or Anthropic's rate limit, which
+- **"so many messages right now! give me a minute":** a flood guard or Anthropic's rate limit, which
   usually clears within a minute (the hourly guards within the hour), or today's cap, which
   starts over at midnight UTC. If the cap ran out on a quiet day (Anthropic's **Usage** shows
   little use today), someone ran the count up: give the chat a fresh start

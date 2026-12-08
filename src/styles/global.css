@@ -40,7 +40,7 @@ body {
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow: hidden; /* NinaOS is a full-viewport app; scrolling happens inside windows/sheets */
+  overflow: hidden; /* the site fills the viewport; scrolling happens inside it (sky/sky.css) */
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -139,20 +139,6 @@ p {
 
 /* ── utilities shared by every module ──────────────────────────── */
 
-/* Frosted glass panel. Pair with a radius. */
-.glass {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
-    background: var(--surface-solid);
-  }
-}
-
 .sr-only {
   position: absolute !important;
   width: 1px;
@@ -165,32 +151,7 @@ p {
   border: 0;
 }
 
-/* Scroll reveal — driven by <Reveal> (src/components/Reveal.tsx) */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, var(--reveal-y, 18px), 0) scale(var(--reveal-scale, 1));
-  filter: blur(var(--reveal-blur, 6px));
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 800ms var(--ease-out),
-    filter 700ms var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-.reveal[data-revealed='true'] {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transform: none;
-    filter: none;
-    transition: opacity 200ms linear;
-  }
-
   *,
   *::before,
   *::after {
@@ -200,7 +161,7 @@ p {
   }
 }
 
-/* Generic pill button in the NinaOS style. Variants: .btn--accent, .btn--ghost */
+/* Generic pill button (the games use it). Variants: .btn--accent, .btn--ghost */
 .btn {
   display: inline-flex;
   align-items: center;

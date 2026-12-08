@@ -19,9 +19,9 @@ Get the photos in public/ ready to publish.
 2. Small copies. For every public/media/**/<name>.webp it writes
    <name>-640.webp next to it: 640px wide, WebP quality 75 (a straight copy
    when the photo is already 640px wide or less, so the small copy always
-   exists). Grid tiles, timeline cards, gallery thumbnails and the dock pick
+   exists). Film-strip frames, book covers, polaroids and gallery thumbnails pick
    the small copy through srcset; project heroes and the lightbox keep the
-   full photo. It also writes src/components/photoWidths.ts, the list of
+   full photo. It also writes src/lib/photoWidths.ts, the list of
    photos that have a small copy (with their real widths). Photos missing
    from that list simply use the full file, so a photo uploaded without
    running this script still works.
@@ -48,7 +48,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 MEDIA = PUBLIC / "media"
-MANIFEST = ROOT / "src" / "components" / "photoWidths.ts"
+MANIFEST = ROOT / "src" / "lib" / "photoWidths.ts"
 
 SMALL = 640
 SUFFIX = f"-{SMALL}"

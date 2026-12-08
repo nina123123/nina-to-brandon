@@ -23,7 +23,7 @@ export const profile: Profile = {
     'Outside of all that, I\'m happiest dancing: K-pop, Chinese traditional, hip hop and more. I also play point guard on the basketball court, write Chinese traditional poetry, and have my own self-created band. With my mom, I\'ve run Positive Life Experience Workshops at her factory since 2020, because whatever we learned that could be helpful, we wanted to share with the community around us.',
   ],
   currently: [
-    { label: 'building', value: 'NinaOS (you are here!)' },
+    { label: 'building', value: 'this little sky (you are here!)' },
     { label: 'superpower', value: 'connecting people 🔗' },
     { label: 'from', value: 'South Korea & China 🇰🇷🇨🇳' },
   ],

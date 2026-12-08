@@ -26,7 +26,3 @@ dist-ssr
 # local screenshots / test output
 /screens
 /test-results
-
-# promo video renders and captures (regenerate with promo/ scripts)
-promo/.cache/
-promo/out/

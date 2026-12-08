@@ -2,9 +2,10 @@ import type { Project, ProjectCategory } from './types'
 
 /*
  * ✏️ Nina — your projects, imported from your old Google Site.
- * Each one is a file in the Projects app and opens into its own window
- * with the story, stats, photos and videos. Photos live in /public/media/<id>/.
- * Order here = order in the app.
+ * Each one stands on the page of its category (a strip of film on Explore, a
+ * program on Build, a book on Lead, a polaroid on Keep) and opens to read, with
+ * the story, stats, photos and videos. Photos live in /public/media/<id>/.
+ * Order here = order on its page.
  */
 
 /** Your four ways to 🔗 connect, from your About Me page */

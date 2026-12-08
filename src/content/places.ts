@@ -1,10 +1,10 @@
 import type { Greeting, Place, PlaceCountry, PlaceCountryInfo } from './types'
 
 /*
- * ✏️ Nina — every place on your travel map 🗺️
+ * ✏️ Nina — every place on your globe (the Go page) 🗺️
  *
- * Your two homes glow as hearts ♥, every other place twinkles as a star ✦,
- * and a flight arc links each one back home 🔗.
+ * Your two homes glow as hearts ♥, every other place is a small light ✦.
+ * Picking a pin, or a country's flag, turns the globe to it and shows its card.
  *
  * To add a place, copy any block below and change:
  *   id        a short unique name, lowercase with dashes ("kyoto", "new-york")
@@ -16,11 +16,11 @@ import type { Greeting, Place, PlaceCountry, PlaceCountryInfo } from './types'
  *   lat, lon  right-click the spot in Google Maps and copy the two numbers it shows
  *             (latitude first; west and south are negative)
  *   greetings how people say hello there: one of HELLO below, or a new one
- *   note      your postcard note! a line or two about the place, in your words
- *   noFlag    true: no flag on its tooltip and postcard (it still counts towards its country)
+ *   note      your note! a line or two about the place, in your words (on its card)
+ *   noFlag    true: no flag for it (it still counts towards its country)
  * The stats ("16 countries · 45 places") count themselves.
  *
- * Postcard notes are empty on purpose: they're yours to write. A place may also
+ * The notes are empty on purpose: they're yours to write. A place may also
  * link projects (relatedProjects) and a photo, but only ones that really
  * happened there; each link below says where in your content it comes from.
  */

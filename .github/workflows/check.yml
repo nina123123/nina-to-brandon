@@ -1,11 +1,11 @@
-# ☀️ NinaOS: checks on every push
+# Checks on every push
 #
-# The live site is on Vercel (https://jainwonpersonalwebsite.vercel.app/), which builds and
-# deploys every push to this repo's default branch by itself. This workflow deploys nothing:
+# The site is meant for Vercel, which builds and deploys every push to the repo's default
+# branch by itself once the repo is imported there. This workflow deploys nothing:
 # it runs the same lint and build on every push and pull request as a safety check, and warns
 # about photos in the repo that still carry hidden metadata (EXIF / GPS / XMP).
 
-name: Check NinaOS
+name: Check the site
 
 on:
   push:

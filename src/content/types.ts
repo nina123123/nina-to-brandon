@@ -6,7 +6,7 @@
 export type Profile = {
   /** Short name used in greetings: "hi, i'm {name}" */
   name: string
-  /** Full name for About / Contact */
+  /** Full name, on About me and the last page */
   fullName: string
   age: number
   /** One-liner under the greeting, e.g. "19 · builder · dreamer" */
@@ -31,7 +31,7 @@ export type Profile = {
   superpower?: string
   /** Short intro lines from her About Me, first person */
   intro?: string[]
-  /** Photos of Nina for the About app */
+  /** Photos of Nina (the prints on the Connect page, and About me) */
   /** `focus` is a CSS object-position for square crops (e.g. "50% 6%" keeps a face near the top) */
   photos?: { src: string; alt: string; caption?: string; focus?: string }[]
   languages?: string[]
@@ -43,9 +43,9 @@ export type ProjectCategory = {
   id: string
   label: string
   emoji: string
-  /** CSS color for chips / folder tint */
+  /** A CSS colour for the group (the first site's tint; the sky doesn't use it) */
   color: string
-  /** One line about this group, in Nina's words (sidebar / folder header) */
+  /** One line about this group, in Nina's words */
   blurb?: string
 }
 
@@ -90,7 +90,7 @@ export type ProjectVideo = {
 }
 
 export type Project = {
-  /** URL-safe id, also used as window id suffix */
+  /** URL-safe id: the project's address is #/project/<id> */
   id: string
   title: string
   /** Short clarifier under the title, e.g. "H2OPE for Kachorwa · NGO co-founder" */
@@ -119,7 +119,7 @@ export type Project = {
   videos?: ProjectVideo[]
   links?: ProjectLink[]
   tags: string[]
-  /** Pinned projects get a big tile and appear first */
+  /** Pinned projects (the first site's big tiles; the sky doesn't use it) */
   featured?: boolean
   /** True while this is still placeholder copy */
   placeholder?: boolean
@@ -131,9 +131,9 @@ export type ChatQuestion = {
   q: string
   /** Nina's reply, one chat bubble per string */
   a: string[]
-  /** Optional app to offer opening after the answer, e.g. "projects" */
+  /** Optional place to offer after the answer: 'about' (About me), 'projects' (the Explore page) or 'contact' (the letter) */
   openApp?: string
-  /** Optional project to offer opening (opens its project window); wins over openApp */
+  /** Optional project to offer opening (to read); wins over openApp */
   openProjectId?: string
   /** Label for that offer button */
   openLabel?: string
@@ -148,13 +148,13 @@ export type ChatScript = {
 export type Track = {
   title: string
   artist: string
-  /** Why Nina loves it — shown under the player */
+  /** Why Nina loves it — shown under the song while it's on */
   note?: string
   /** Link to the song (Spotify / Apple Music / YouTube) */
   url?: string
-  /** Spotify track id; when present, the player shows Spotify's embed */
+  /** Spotify track id: the song plays through Spotify's embed. Songs without one aren't listed */
   spotifyId?: string
-  /** Cover image under /public, else a generated gradient vinyl label */
+  /** Cover image under /public (optional) */
   cover?: string
   colors: [string, string]
   placeholder?: boolean
@@ -221,15 +221,15 @@ export type Place = {
   /** A photo of this place, under /public (e.g. "media/sikao/g1.webp") */
   photo?: string
   photoAlt?: string
-  /** Focal point of the photo when the postcard crops it, as a CSS object-position (e.g. "50% 75%") */
+  /** Focal point of the photo when its card crops it, as a CSS object-position (e.g. "50% 75%") */
   photoFocus?: string
-  /** Nina's own postcard note. Empty until she writes one */
+  /** Nina's own note about the place. Empty until she writes one */
   note?: string
   /** No flag on this place's tooltip and postcard (it still counts towards its country) */
   noFlag?: boolean
 }
 
-/** A country on the travel map (for flags, filter chips and stats) */
+/** A country on the globe (for the flags and the stats) */
 export type PlaceCountryInfo = {
   /** ISO 3166-1 alpha-2, e.g. "KR" */
   code: string

@@ -2,7 +2,7 @@
  * The Chat app's line to the chat's AI (api/chat.js, a Vercel Function): typed messages that
  * aren't one of the question chips get a reply from an AI version of Nina. Where there's no AI
  * (no API key on Vercel yet, the dev server without one, or any other host), `aiOn()` says no
- * and the Chat app keeps to Nina's pre-written answers. See docs/CHAT.md.
+ * and the Ask page keeps to Nina's pre-written answers. See docs/CHAT.md.
  */
 
 /** One chat bubble (the server joins a run of them into one turn). */
@@ -19,7 +19,7 @@ const MAX_SENT_CHARS = 8000
 let probe: Promise<boolean> | null = null
 let said: boolean | null = null
 
-/** Whether the AI answers here. Asked when the Chat app first opens, and remembered once the
+/** Whether the AI answers here. Asked when the Ask page first comes on screen, and remembered once the
  *  site has said; a hiccup (offline, a server error) is asked again on the next call. */
 export function aiOn(): Promise<boolean> {
   if (probe) return probe

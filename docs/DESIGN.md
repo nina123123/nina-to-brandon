@@ -1,135 +1,135 @@
-# NinaOS — design brief
+# Design brief
 
 ## Who this is for
 
-**Nina (Ja In / Ziyin Yuan)**, 19, a builder from South Korea & China 🇰🇷🇨🇳. People describe her as **bright, talkative, brave,
-extroverted and thoughtful**. In her own words, her superpower is to **🔗 connect**, with her passion
-for change and her genuineness towards the people around her. She connects through
-explorations, initiatives, leadership and long-term pursuits (dance, basketball, robotics,
-poetry, her band). "Connect" is the emotional thread of NinaOS: things linking, people
-meeting, little 🔗 motifs. The site is for **friends and classmates**, so most visits
-happen **on a phone** after someone taps a link in a group chat. It has to feel
-personal, beautiful and fun to poke around in, and nobody should get lost.
+**Nina (Ja In / Ziyin Yuan)**, a builder from South Korea & China 🇰🇷🇨🇳. People describe
+her as **bright, talkative, brave, extroverted and thoughtful**. In her own words, her
+superpower is to **🔗 connect**, with her passion for change and her genuineness towards
+the people around her. She connects through explorations, initiatives, leadership and
+long-term pursuits (dance, basketball, robotics, poetry, her band). The site is for
+**friends and classmates**, so most visits happen **on a phone** after someone taps a link
+in a group chat. It has to feel personal and beautiful, be fun to poke at, and nobody
+should get lost.
 
-## Concept: NinaOS
+## Concept: a door, and a sky behind it
 
-The website is a tiny invented operating system called **NinaOS**. Visitors explore
-Nina's life the way they'd explore a friend's laptop:
+The form is after [Brandon's site](https://aura.my/brandon): a quiet door on a black
+page, and behind it one long scroll through a sky of small lights.
 
-- **Desktop (≥ 768px, mouse):** a menu bar (`NinaOS  File  Edit  Vibes  ☀ 12:04`), desktop
-  icons, frosted-glass windows you can drag, resize, minimize and maximize, and a bouncy dock.
-  After boot the welcome card has the desktop to itself (just it, the menu bar and the
-  wallpaper); the icons, the globe, the arcade beside it and the dock come in once it's closed,
-  another window opens, or a few seconds go by. The desktop keeps to those two widgets (the globe
-  and Nina's arcade), and its icons and the dock's rest in one calm colour that follows the mood
-  (lavender, peach, plum); pointed at, focused or open, an icon shows its own colours.
-- **Phone:** the same OS as a phone home screen. One focus on the first screen: Nina (a big round
-  photo, her name, who she is, "people say i'm …" and two buttons, from the status bar down to the
-  dock). The games, the widgets and the app-icon grid wait below and come in as they're scrolled
-  to; a dock row stays at the bottom, and apps open as full-screen sheets.
+- **The door.** The first thing anyone sees: a green door, a brass plate with her name, a
+  mailbox. Nothing else on the page but "Open the door". It is the only decision a visitor
+  has to make, and every way of saying yes works: click, scroll, swipe, a key.
+- **One verb per page.** Connect, Explore, Build, Lead, Keep, Go, Listen, Play, Ask, Leave.
+  A page is a big italic word, one line under it, and **one thing in the middle to play
+  with**. Never two things. The words are what Nina does, so the site reads as a sentence
+  about her rather than a menu.
+- **The sky is the transition.** There are no page changes: the same particles that were a
+  record become a hoop as you scroll. The thing in the middle fades in over the shape the
+  particles made for it.
+- **Real objects, drawn simply.** Prints, film, a monitor, books, polaroids, a globe, a
+  record, game boxes, a note. Each is the object a friend would hand you ("here, look at
+  this"), and each does the one thing that object does: prints shuffle, film runs, a
+  program runs, books come off the shelf.
+- **Depth is one click away, never required.** The pages can be scrolled through in a
+  minute. A story, the games and About open over the sky and close back to the same spot.
 
-Apps: **Projects** (centerpiece), **About Me**, **Map** (every place Nina has been, on a
-dreamy pastel world map with postcards; also a see-through glass globe turning slowly in the middle
-of the desktop), **Chat**
-(chat with Nina: the question chips get her own answers, anything typed a reply from an AI version
-of her, and the chat says so), **Music**, **Guestbook**, **Contact**,
-**Trash** (hides a secret), plus a **Hello** welcome card that opens after boot on desktop.
-**About NinaOS** (the menu bar on desktop, "about & privacy" at the end of the phone home
-screen) holds the secrets tracker and a short privacy note in plain words.
+## Vibe: dark, warm, hand-held
 
-## Vibe: dreamy & soft, with a brave pop
-
-- Pastel gradients from lavender to peach to butter, frosted glass, soft deep shadows, and
-  slow floating 3D blobs in the wallpaper. The desktop's travel globe is made of the same pearly
-  glass as those blobs (same light, rim and shimmer), see-through so the wallpaper shows through
-  it, so it reads as one of them that happens to be a little Earth (with "my homes ♥" scribbled
-  beside the hearts). It floats on its own, with no title or numbers over it: the Map app has those.
-- **Coral** (`--accent`) is the brave pop. Use it for the primary action, highlights, the
-  cursor's hover state, and small delights. Keep it sparing; coral everywhere stops being brave.
-- It should feel **handmade and personal**, like a scrapbook energy living inside a sleek
-  OS. Handwritten annotations, little stickers and doodles are welcome when used sparingly.
-- Avoid anything that looks like a generic template, generic SaaS styling, or Mac/Windows
-  clones. NinaOS has its own shapes: round control dots (coral / butter / mint), a
-  rising-sun logo, and squircle icons with soft gradients, each app in its own colours.
-
-## Moods (themes)
-
-`<html data-mood>` is `sunrise` (default), `sunset` or `night` (dark). Only use the
-**semantic tokens** in `src/styles/tokens.css` (`--ink`, `--ink-2`, `--surface`,
-`--accent` …) so every mood works. Use raw palette tokens (`--lavender-300` …) only
-for illustration where a fixed color is intended. `data-party="true"` marks party mode.
+- **Black** (`#000`) page; the light comes from the particles and the photographs.
+- **White** text at four strengths (`--fg`, `--soft`, `--dim`, `--faint`), hairlines
+  (`--hair`).
+- **Gold** (`--gold`, `--gold-deep`) is the one accent: the firefly, a lit tick, the
+  thing you can press, a link's underline. Keep it sparing; if everything is gold nothing
+  is lit.
+- The objects carry their own colours (the door's green, a book's cloth, paper, film), and
+  the guestbook's fireworks take the six inks a visitor can pick.
+- It should feel **made by a person**: slightly rotated prints, handwriting on tape and
+  sticky notes, a door that isn't perfectly symmetrical. No glassmorphism, no gradients as
+  decoration, no cards with shadows floating on black.
 
 ## Typography
 
 | Role | Font | Notes |
 | --- | --- | --- |
-| Display / headings / big moments | `var(--font-display)` Fraunces | Always add `font-variation-settings: var(--display-axes)` (soft + wonky = dreamy). Weight 500–650. Italics are lovely for emphasis. |
-| UI & body | `var(--font-body)` DM Sans | 15px base, 600 for UI labels. |
-| Handwritten annotations, sticky notes | `var(--font-hand)` Caveat | Use `.hand`. Short phrases only. |
-| OS metadata, kickers, timestamps | `var(--font-mono)` DM Mono | Use `.kicker` for uppercase labels. |
+| The verbs, titles in the reader, the door's plate | `var(--serif)` Georgia | Italic, weight 400, tight. The verb is `clamp(44px, 12.5vw, 80px)`. |
+| Lines, labels, body | `var(--sans)` DM Sans | 15–16px; never bold for emphasis, use strength of white. |
+| Handwriting (captions, sticky notes, the letter's signature) | `var(--hand)` Caveat | Short phrases only. |
+| The monitor | DM Mono | Only on the CRT's screen. |
 
-Voice is **lowercase-friendly, warm and short**, like Nina texting a friend:
-"hi, i'm nina", "see what i made →". Use at most one emoji per line. Write **"Nina"** in
-greetings. The full name *Nina (Ja In Won)* appears only on About and Contact.
+The games keep the type they were made with (Fraunces, DM Sans; `styles/tokens.css`).
 
-## Shape, space & depth
+Voice: the pages speak in **short, plain sentences with capitals** ("Ideas I turned into
+action."); the chat keeps Nina's texting voice (lowercase, an emoji now and then). Buttons
+say what they do ("Read the story →", "Launch").
 
-- Radii: windows `--r-window` (22px), cards `--r-lg`, small controls `--r-sm`, buttons and chips `--r-pill`.
-- Spacing is on a 4px grid (`--s-*`). Be generous with whitespace; dreamy needs air.
-- Depth: `.glass` for windows and panels, `--shadow-window` / `--shadow-window-focus`; focused windows
-  lift. Cards on glass use `--surface-strong`.
+## Layout
+
+- Everything hangs off the **stage** (`measureStage()` → `--stage-top`, `--stage-height`,
+  `--unit`): the band between the header and the words where the centrepiece stands. Size a
+  centrepiece in `--unit`, never in viewport units, so it stays in step with the particles.
+- The words sit bottom-left with a `--pad` margin (24px, 56px from 900px up); the ticks
+  under them; the header mark top-left, the sound toggle top-right.
+- Phone first: 390×844 must show the whole centrepiece and both lines of text without
+  scrolling inside the page. A centrepiece may rearrange (two rows of polaroids, a
+  narrower shelf) but never needs a sideways scroll.
 
 ## Motion
 
-- Springy but soft. Windows **open from the icon you clicked** (`origin` rect) and
-  **minimize into their dock icon** (`getAnchor`). Hovered things lift 1–3px. Pressed
-  things squish to 0.97.
-- Use `motion/react` springs (≈ stiffness 380, damping 30 for windows; bouncier for icons).
-- Scroll reveals inside windows use `<Reveal>`, and numbers use `<CountUp>`.
-- Ambient loops (wallpaper blobs, the desktop globe's turn, sparkles) are slow and calm and never
-  distract from reading. The globe stops turning while you point at it.
-- **Respect `prefers-reduced-motion`**: no parallax, trails or big transforms, only quick fades.
+- Slow and soft: `--ease` (`cubic-bezier(0.2, 0.7, 0.2, 1)`), 0.4–0.9 s. The particles
+  take about a second to resettle; the centrepiece follows them, it doesn't race them.
+- Things respond to the hand: the sky leans with the pointer, the firefly follows it, the
+  globe keeps the spin you gave it, a print flies to the back of the pile.
+- Ambient movement (the film, the record, the globe's turn, a meteor now and then) is slow
+  and stops when its page is off screen.
+- **`prefers-reduced-motion`**: the door fades instead of swinging, the sky jumps between
+  shapes and holds still, no firefly, meteors or sparks, and a guestbook note's words
+  simply appear. Everything stays usable.
 
 ## Signature interactions
 
-- **Cursor:** a soft glowing orb that lazily follows the mouse with a tiny exact dot,
-  leaves fading sparkles, swells and turns coral over clickable things, and can show a
-  little label pill (`data-cursor-label`). A click makes a burst of little stars.
-- **Easter eggs** (`src/os/secrets.ts`): konami code → party mode, typing "nina", night
-  mood, clicking the logo 5×, the secret in the Trash, asking every chat question and signing
-  the guestbook. Finding one triggers a "secret found! n/7" notification.
-- Soft synthesized UI sounds, on by default (they start after the first tap/click). Toggle them in the Vibes menu on desktop or with the 🔊 chip in the phone status bar.
+- **The firefly**: a small gold light that trails the pointer, and wanders by itself on a
+  touch screen.
+- **The ticks**: one per page, bottom-left. Click one to go there. A tick turns gold once
+  you've really done something on its page, and stays gold on the next visit.
+- **A line beside the pointer** names what you're over (a project's title, a book's
+  subtitle). Mouse only; touch never needs it.
+- **Fireworks for notes**: the guestbook has no wall. Every note goes up, bursts, and its
+  words hang in the sky for a moment.
+- **Two secrets**: the old cheat code brings a meteor shower; every tick gold brings a wish.
+- Soft synthesized sounds, on by default after the first tap; the ♪ in the header turns
+  them off.
 
 ## Accessibility (non-negotiable)
 
-- Every interactive thing is a real `<button>`/`<a>`/input, reachable by keyboard, with a
-  visible focus ring (`:focus-visible` uses `--focus-ring`) and an accessible name.
-- Something that shows no words still has a name and a keyboard way in: the desktop globe has a
-  visually hidden heading (`.sr-only`) and an "open map" button that stays out of sight until it
-  gets keyboard focus, then appears as a small solid pill with the focus ring (the skip-link pattern).
-- Text contrast meets WCAG AA. Body text uses `--ink` / `--ink-2`; `--ink-3` is only for
-  non-essential captions.
-- Touch targets are at least 44×44px on mobile.
-- Windows are `role="dialog"` with `aria-labelledby` pointing at their title. Menus use
-  menu/menuitem roles with arrow-key support.
-- Everything works without the custom cursor, without WebGL, and with reduced motion.
+- Every interactive thing is a real `<button>` / `<a>` / input, reachable by keyboard, with
+  a visible focus ring (gold) and an accessible name.
+- The pages can be paged with the keyboard (↑ ↓, Page Up / Down, Space, Home, End), and a
+  page that isn't on screen is `inert`, so Tab never lands on something out of sight.
+- White on black, and gold on black, pass WCAG AA for text; `--faint` is only for things
+  that aren't needed to understand the page.
+- Aim for touch targets of at least 44px. The ticks are thin on purpose (12px wide, 40px
+  tall to press): they're a shortcut for what scrolling already does.
+- Overlays are dialogs with a name, close on Escape and give focus back.
+- Photos have real alt text. The canvases are decoration (`aria-hidden`); nothing is said
+  only by the particles.
+- Everything works without WebGL and with reduced motion.
 
 ## Privacy (non-negotiable too)
 
 - No analytics, ads or tracking cookies. Visitor settings live in `localStorage` only.
 - Third parties load only when a visitor asks for them: Spotify and YouTube players on play
-  (YouTube thumbnails when a project window with videos opens), Supabase when the Guestbook or
-  a game (Hoops, Flags) opens, a round starts, or a like or note is sent. The one exception, so
-  everyone sees them: once Supabase is connected, the site asks it for the like count and the
-  games' high scores in one small request after boot. Fonts and the quiz's flags are
-  self-hosted.
-- A message typed into Chat goes, with the chat so far, through the site's own Vercel Function to
-  Anthropic (Claude) for the AI reply; nothing of it is stored or logged, and the question chips
-  stay pre-written. The AI is told only what the site says, without campus clues (`docs/CHAT.md`).
-- Other people stay private. Use roles ("my co-founder", "a friend") instead of names, and no
-  recognisable faces of friends, family, classmates or children without their OK.
-- No private contact details (personal email, phone, home address, personal social accounts):
-  her contact links.
-- Photos lose their hidden metadata before they're committed (`python3 scripts/resize-photos.py`).
-- Whenever any of this changes, update the privacy note in About NinaOS
-  (`src/shell/desktop/AboutDialog.tsx`) so it stays true.
+  (YouTube thumbnails when a project with videos is opened), Supabase when the guestbook
+  page or a game comes up, a round starts, or a like or note is sent. The one exception, so
+  everyone sees them: the site asks Supabase for the like count and the games' high scores
+  in one small request once the door is open. Fonts and flags are self-hosted.
+- A message typed on the Ask page goes, with the chat so far, through the site's own Vercel
+  Function to Anthropic (Claude) for the AI reply; nothing of it is stored or logged, and
+  the question chips stay pre-written. The AI is told only what the site says, without
+  campus clues (`docs/CHAT.md`). The page says which answers are the AI's.
+- Other people stay private. Use roles ("my co-founder", "a friend") instead of names, and
+  no recognisable faces of friends, family, classmates or children without their OK.
+- No private contact details (personal email, phone, home address).
+- Photos lose their hidden metadata before they're committed
+  (`python3 scripts/resize-photos.py`).
+- Whenever any of this changes, update the privacy note on the site (`PrivacyPage` in
+  `src/sky/Over.tsx`) so it stays true.

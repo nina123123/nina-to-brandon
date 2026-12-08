@@ -84,7 +84,7 @@ const shift = (by: number) => {
 
 let started = false
 
-/** After the boot screen (once per visit): fetch the numbers (stats.ts). */
+/** Once the door is open (once per visit): fetch the numbers (stats.ts). */
 export async function initLikes(): Promise<void> {
   if (started) return
   started = true

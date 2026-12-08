@@ -1,10 +1,10 @@
 // @ts-check
 /*
- * The chat's AI: a Vercel Function at /api/chat. The Chat app (src/apps/chat) sends it the
+ * The chat's AI: a Vercel Function at /api/chat. The Ask page (src/sky/chapters/Ask.tsx) sends it the
  * conversation so far; it asks Claude to reply as Nina's digital twin (api/_persona.js) from the
  * site's own content (api/_facts.js) and sends back a few chat bubbles.
  *
- *   GET  /api/chat   → { on: true } once the API key is set (the Chat app asks when it opens)
+ *   GET  /api/chat   → { on: true } once the API key is set (the Ask page asks when it comes on screen)
  *   POST /api/chat   { messages: [{ role: 'user' | 'assistant', text }] } → { bubbles: string[] }
  *
  * The key lives only in Vercel (Settings → Environment Variables → ANTHROPIC_API_KEY): never in
@@ -188,7 +188,7 @@ function fromOtherSite(/** @type {Request} */ request) {
 }
 
 /**
- * The conversation from the Chat app, checked and trimmed: alternating turns (Nina's bubbles in
+ * The conversation from the Ask page, checked and trimmed: alternating turns (Nina's bubbles in
  * a row become one turn), starting and ending with the visitor. Null when it doesn't add up.
  * @param {unknown} raw
  * @returns {Anthropic.Beta.BetaMessageParam[] | null}

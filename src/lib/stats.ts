@@ -6,7 +6,7 @@ import { rpc, SupabaseError, isConfigured } from './supabase'
  * The live numbers the site shows from the start: how many times it has been
  * liked, and the high score of each arcade game (Hoops, Flags). One small
  * request (ninaos_stats, see supabase/likes-arcade.sql) once per visit,
- * after the boot screen.
+ * once the door is open.
  *
  * Not connected (no Supabase env), or the SQL hasn't been run yet (the first
  * request finds no function): nothing more is asked this visit and the numbers
