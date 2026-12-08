@@ -138,7 +138,7 @@ function globeArc(arc: Arc, order: number, link = false): GlobeArc {
   return { id: arc.id, from: arc.from.id, link, order, ...lifted(a, b, link ? 0.07 : liftFor(a, b)) }
 }
 
-/** Nina's flights (one per visited place, from the nearer home) and, first, the 🔗 between her homes */
+/** Flights (one per visited place, from the nearer home) and, first, the 🔗 between two homes; none when places.ts marks no home */
 export const GLOBE_ARCS: GlobeArc[] = [
   ...(HOME_LINK ? [globeArc(HOME_LINK, 0, true)] : []),
   ...ARCS.map((arc, i) => globeArc(arc, i)),

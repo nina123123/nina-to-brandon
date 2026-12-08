@@ -1,14 +1,21 @@
 import { chapters } from '../../content/chapters'
-import { openProject, projectsOf, shotsOf, tip, vars } from '../bits'
-import { Pic } from '../Pic'
+import { openProject, projectsOf, tip, vars } from '../bits'
+import { Drawn } from '../Drawn'
 import type { ChapterProps } from '../Shell'
 
 /*
- * Explore: a strip of film for each exploration, its frames the photos of that
- * project, drifting past. A frame opens the project.
+ * Explore: a strip of film for each exploration, drifting past. Its frames are
+ * title cards, one for each part of that project's story, in the project's
+ * colours (this site carries no photos). A frame opens the project.
  */
 
-const REELS = projectsOf(chapters.find((c) => c.id === 'explore')?.category).map((p) => ({ project: p, shots: shotsOf(p) }))
+/** frames in one length of film: enough that a length is wider than any screen */
+const LENGTH = 12
+
+const REELS = projectsOf(chapters.find((c) => c.id === 'explore')?.category).map((p) => {
+  const cards = p.story.length ? p.story.map((s) => s.heading) : [p.title]
+  return { project: p, shots: Array.from({ length: Math.max(LENGTH, cards.length) }, (_, i) => cards[i % cards.length]) }
+})
 
 function Holes() {
   return <span className="film__holes" aria-hidden="true" />
@@ -26,7 +33,7 @@ export function Explore({ on }: ChapterProps) {
                 <div key={copy} className="film__half" aria-hidden={copy === 1 || undefined}>
                   {shots.map((s, i) => (
                     <button
-                      key={s.src}
+                      key={i}
                       type="button"
                       className="film__frame"
                       onClick={() => openProject(project.id, 'explore')}
@@ -36,7 +43,7 @@ export function Explore({ on }: ChapterProps) {
                     >
                       <Holes />
                       <span className="film__photo">
-                        <Pic src={s.src} alt={copy === 0 ? s.alt : ''} sizes="240px" focus={s.focus} />
+                        <Drawn colors={project.colors} sign={project.emoji} words={s} />
                       </span>
                       <Holes />
                     </button>

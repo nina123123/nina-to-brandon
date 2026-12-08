@@ -1,12 +1,15 @@
 # ✏️ Editing your site
 
-Hi Nina! 👋 This is your guide to changing anything on your site: words, photos, projects,
-chat answers, songs, places and links. Everything personal lives in
-**`src/content/`**, so you never need to touch the page code. Edit a file, save it, and
-the site updates.
+Hi Nina! 👋 This is your guide to changing anything on your site: words, projects, chat
+answers, songs and places. Everything lives in **`src/content/`**, so you never need to
+touch the page code. Edit a file, save it, and the site updates.
+
+The site is **anonymous on purpose**: read [Keeping it anonymous](#keeping-it-anonymous)
+once before you add anything.
 
 **Contents**
 
+0. [Keeping it anonymous](#keeping-it-anonymous)
 1. [The editing loop (preview as you go)](#1-the-editing-loop)
 2. [A tiny TypeScript survival kit](#2-a-tiny-typescript-survival-kit)
 3. [Which file controls what](#3-which-file-controls-what)
@@ -20,6 +23,41 @@ the site updates.
 11. [🚪 `chapters.ts`: the pages, their words and the door](#11--chaptersts-the-pages-their-words-and-the-door)
 12. [🌍 Publishing your changes](#12--publishing-your-changes)
 13. [🩹 When something breaks](#13--when-something-breaks)
+
+---
+
+## Keeping it anonymous
+
+This site gives a first name and nothing else that could lead a stranger to you. Before
+you save an edit, check it against this list:
+
+| Leave out | Write instead |
+| --- | --- |
+| your surname and other names | `Nina` |
+| your age, birthday, height, school year | nothing, or "at school", "a few years ago" |
+| where you're from, where you live or study | nothing (and no place on the globe marked `kind: 'home'`) |
+| names of schools, campuses, buildings, towns | "my school", "a rural town", "a weekend school" |
+| names of organisations, companies, competitions, awards, teams | "a non-profit", "a student-led startup", "a pitch competition" |
+| other people's names (friends, teachers, family, co-founders) | "my co-founder", "a friend", "a speaker" |
+| exact dates and amounts of money | a year (`'2024'`), "an award grant" |
+| links and account names (Instagram, LinkedIn, GitHub, YouTube, Drive, email) | nothing: `links.ts` stays empty and projects have no `links` or `videos` |
+| photos, of you or anyone or anywhere | nothing: each page draws a card in the project's `colors` with its `emoji` |
+
+Two details together can identify a person even when each one alone can't (a rare
+project + a town, a sport + a team name + a year), so when in doubt, write the more general
+word.
+
+Three more things keep it that way:
+
+- **No shared database.** `.env.production` is empty, so guestbook notes, likes and scores
+  stay in each visitor's browser ([GUESTBOOK.md](GUESTBOOK.md)).
+- **The chat's AI** is told only what the site says, and its rules forbid guessing the
+  rest. `CHAT_PRIVATE_WORDS` (in Vercel, never in the repo) is a last filter for words it
+  must never say ([CHAT.md](CHAT.md)).
+- **Old versions stay in the repo's history.** Deleting a photo or a name in a new commit
+  takes it off the site, but anyone can still open the earlier commit on GitHub. Something
+  that should never have been public needs the history rewritten (or a fresh repo), not
+  just a new commit.
 
 ---
 
@@ -54,7 +92,7 @@ great for checking your edits quickly (they work on the live site too).
 | URL (after `http://localhost:5173`) | Shows |
 | --- | --- |
 | `/?inside` | the pages, without the door |
-| `/#/project/sikao` | one project to read (swap `sikao` for any project id) |
+| `/#/project/water-pumps` | one project to read (swap `water-pumps` for any project id) |
 | `/#/about` | About me |
 | `/#/letter` | the letter in the door's mailbox |
 | `/#/play/hoops` · `/#/play/flags` | a game |
@@ -72,12 +110,12 @@ nothing you try there reaches the real site.
 The content files are TypeScript, but you only need a few rules:
 
 - **Text goes inside quotes:** `'like this'`.
-- **Apostrophes inside text need a backslash:** `'I\'m Ja In'`. Without it, the `'` in
+- **Apostrophes inside text need a backslash:** `'I\'m Nina'`. Without it, the `'` in
   `I'm` ends the text early and the file breaks. You can also wrap the text in double
-  quotes instead: `"I'm Ja In"`.
+  quotes instead: `"I'm Nina"`.
 - **Every item in a list ends with a comma,** including the last one (that's allowed and
   makes adding the next one easier).
-- **`[ ]` is a list** and **`{ }` is one thing with named fields** (`title: 'SIKAO'`).
+- **`[ ]` is a list** and **`{ }` is one thing with named fields** (`title: 'Dance'`).
 - **Numbers have no quotes:** `value: 4`, not `value: '4'`.
 - **A `?` in `types.ts` means the field is optional.** Leave it out if you don't need it.
 - **Emoji work everywhere.** 🔗
@@ -93,13 +131,13 @@ Every field is described in **`src/content/types.ts`** if you ever want the full
 | File | What's in it | Where it shows up |
 | --- | --- | --- |
 | `src/content/chapters.ts` | the pages in order: each one's big word and its line; what the door says ([section 11](#11--chaptersts-the-pages-their-words-and-the-door)) | every page, the door |
-| `src/content/profile.ts` | your name, bio, intro, photos, fun facts, languages | the Connect page (your prints and its line), About me, the letter |
+| `src/content/profile.ts` | your first name, bio, intro, the drawn cards (`moments`), fun facts, languages | the Connect page (the pile of cards and its line), About me, the letter |
 | `src/content/projects.ts` | your 4 categories and all your projects | Explore, Build, Lead, Keep; each project's story |
 | `src/content/chat.ts` | the chat greeting, questions and your answers | Ask |
 | `src/content/music.ts` | your songs | Listen |
-| `src/content/links.ts` | Instagram, GitHub and other links | the last page, the letter, the privacy note |
-| `src/content/places.ts` | your homes and the places you've been, with a note for each ([section 9](#9--placests-your-travel-map)) | Go (the globe) |
-| `public/media/` | all photos | everywhere |
+| `src/content/links.ts` | contact links: none, empty on purpose | the last page, the letter, the privacy note |
+| `src/content/places.ts` | the places you've been, with a note for each ([section 9](#9--placests-your-travel-map)) | Go (the globe) |
+| `public/media/` | where photos would go: there are none | nowhere right now |
 | `src/games/hoops/engine.ts` (top of the file) | Hoops' rules: the misses a round allows (`MISSES`) and the levels (`LEVELS`: after how many baskets each starts, and how the hoop moves in it). The Hoops check in `supabase/likes-arcade.sql` allows up to 16 points a second: keep it above what the game can make | Hoops |
 | `src/games/flags/countries.ts` | the countries in the flag quiz: each one's English name and how well known its flag is (`tier` 1–3: a round starts with tier 1), the look-alike flags that make the later questions tricky, and the near-identical pairs never offered together. The flags themselves are `public/flags/<code>.svg` | Flags |
 | `src/games/flags/quiz.ts` (top of the file) | Flags' rules: the seconds of thinking time (`ROUND`), the seconds a wrong guess costs (`PENALTY`) and how many in a row make you "on fire" (`FIRE_AT`). Keep the Flags checks in `supabase/likes-arcade.sql` in step | Flags |
@@ -113,34 +151,26 @@ This is one `profile` object. Here is every field:
 | Field | What it is | Example from your file |
 | --- | --- | --- |
 | `name` | your short name: the door's brass plate, the corner of every page, the letter's signature | `'Nina'` |
-| `fullName` | your full name, only on About me and the last page | `'Nina (Ja In Won)'` |
-| `aka` | your other names (optional) | `'Ja In, Ziyin or Nina'` |
-| `age` | a **number**, no quotes (not shown on this site) | `19` |
-| `tagline` | a one-liner about you (not shown on the pages; the chat's AI knows it) | `'19 · builder · dreamer'` |
-| `origin` | where you're from (optional) | `'South Korea & China 🇰🇷🇨🇳'` |
+| `fullName` | the name on About me and the last page: keep it the same as `name` | `'Nina'` |
+| `tagline` | a one-liner about you (not shown on the pages; the chat's AI knows it) | `'builder · connector 🔗'` |
 | `superpower` | your signature line: big on About me, and in the letter (optional) | `'to 🔗 connect, with my passion for change…'` |
-| `intro` | short first-person intro lines, one string per line. **The first one is the line on the Connect page**; all of them open the letter (optional) | `['Hello! I\'m Ja In…', …]` |
+| `intro` | short first-person intro lines, one string per line. **The first one is the line on the Connect page**; all of them open the letter (optional) | `['Hello! I\'m Nina.', …]` |
 | `describedAs` | words people use to describe you | `['bright', 'talkative', 'brave', …]` |
 | `bio` | your About Me paragraphs, **one string per paragraph** | |
 | `currently` | little "currently" facts, each `{ label, value }` (the chat's AI knows them) | `{ label: 'building', value: 'this little sky (you are here!)' }` |
 | `funFacts` | one string per fun fact | |
-| `avatar` / `avatarAlt` | your round profile photo and its description (optional) | `'media/about/avatar.webp'` |
-| `photos` | your photos, each `{ src, alt, caption? }`: **the pile of prints on the Connect page**, and About me (optional) | see below |
+| `moments` | **the pile of cards on the Connect page**, each `{ emoji, caption, colors }`: drawn, not photographed | see below |
 | `languages` | languages you speak (optional) | `['Korean', 'Chinese (Mandarin)', 'English']` |
-| `location` | where you are now (optional, not set right now) | |
 | `placeholder` | `true` while it's still draft copy (optional) | |
 
-🎂 **On your birthday:** update `age` *and* the number in `tagline`. They're separate.
+There is no field for your age, your other names or where you're from, on purpose
+([Keeping it anonymous](#keeping-it-anonymous)).
 
-**Adding a photo of you:** put the file in `public/media/about/`, then add one item to
-`photos` (the first one is on top of the pile; the caption is the handwriting under a print):
+**Adding a card to the pile:** add one item to `moments` (the first one is on top; the
+caption is the handwriting under the card, the two colours are what it's painted in):
 
 ```ts
-    {
-      src: 'media/about/h7.webp',
-      alt: 'Describe what is in the photo for someone who cannot see it',
-      caption: 'a short caption 💫',
-    },
+    { emoji: '🎨', caption: 'a short caption', colors: ['#F6CDBE', '#CBD5E6'] },
 ```
 
 ---
@@ -153,10 +183,10 @@ This file has two lists: `categories` (your four ways to 🔗 connect) and `proj
 
 | `categoryId` | Page | Each project is… |
 | --- | --- | --- |
-| `explorations` | **Explore** | a strip of film made of every photo it has (cover, story photos, gallery) |
-| `initiatives` | **Build** | a program on the old monitor: run it and the screen shows its cover, `role`, `year` and first three `stats` |
+| `explorations` | **Explore** | a strip of film: one title card per section of its `story` (the section's `heading`), in its `colors` with its `emoji` |
+| `initiatives` | **Build** | a program on the old monitor: run it and the screen glows in its `colors` and shows its `emoji`, `role`, `year` and first three `stats` |
 | `leadership` | **Lead** | a book on the shelf (its `colors` are the cloth; its `title` and `emoji` are on the spine) |
-| `pursuits` | **Keep** | a polaroid of its cover on the string |
+| `pursuits` | **Keep** | a polaroid on the string, drawn in its `colors` with its `emoji` |
 
 Whatever it looks like on its page, clicking it opens the same thing: the project to read.
 
@@ -184,14 +214,16 @@ The four ids are **`explorations`**, **`initiatives`**, **`leadership`** and **`
 ### 5.2 Anatomy of a project
 
 Here is a complete project with every field. Copy it as a starting point. The `//`
-comments are notes for you, and you can delete them.
+comments are notes for you, and you can delete them. The fields for photos, videos and
+links still work, but this site uses none of them
+([Keeping it anonymous](#keeping-it-anonymous)): leave them out.
 
 ```ts
   {
     id: 'my-new-project',          // lowercase-with-dashes, unique. Also the photo folder name.
     title: 'My New Project',
     subtitle: 'what it is · my role', // optional small line under the title
-    year: '2026',                  // what people see: '2026', '2025 – 2026', 'Since Grade 6', or ''
+    year: '2026',                  // what people see: '2026', '2025 – 2026', or ''
     sortDate: 202603,              // YYYYMM as a number, only used for ordering. 0 = undated.
     categoryId: 'initiatives',     // explorations | initiatives | leadership | pursuits
     emoji: '🌱',
@@ -234,11 +266,12 @@ optional.
 
 1. **Pick an id.** Use lowercase words joined by dashes, like `water-hub-2026`. It must be
    different from every other project id.
-2. **Add photos.** Make a folder `public/media/<your-id>/` and put your photos in it, for
-   example `cover.webp`, `g1.webp` and `g2.webp`. See [Photos](#10--photos-in-publicmedia).
+2. **Pick an emoji and two colours.** They are the project's picture everywhere: its film
+   frames, its screen, its book, its polaroid.
 3. **Copy the template** above into the `projects` list, between two existing projects
    (after one project's closing `},`). The order in the file is the order on its page.
-4. **Fill it in**, then delete the fields you don't need.
+4. **Fill it in**, then delete the fields you don't need, and read it once more against
+   [Keeping it anonymous](#keeping-it-anonymous).
 5. **Check it:** open `/?inside`, scroll to its page and open it. You can also go
    straight to `/#/project/<your-id>`. Check it at phone size too.
 
@@ -266,16 +299,16 @@ is the same size, so the line does nothing: leave it or delete it.
 
 ```ts
     stats: [
-      { label: 'water pumps for Kachorwa', value: 4 },
-      { label: 'won at the Lighthouse Pitch', value: 10000, prefix: '£' },
-      { label: 'documentary workshop in rural China', value: 2, suffix: ' days' },
+      { label: 'water pumps for the town', value: 4 },
+      { label: 'of the workshop places filled', value: 100, suffix: '%' },
+      { label: 'documentary workshop', value: 2, suffix: ' days' },
     ],
 ```
 
 - `value` must be a plain number with no commas or quotes. `10000` shows up as **10,000**.
-- `prefix` goes before the number (`'£'`, `'$'`, `'#'`) and `suffix` goes after it
+- `prefix` goes before the number (`'#'`, `'~'`) and `suffix` goes after it
   (`'+'`, `'%'`, `' days'`; note the space in `' days'`).
-- The `label` is read right after the number ("4 water pumps for Kachorwa"), so write it
+- The `label` is read right after the number ("4 water pumps for the town"), so write it
   as the rest of the sentence.
 - Two to four stats look best. The monitor on the Build page shows the first three; the
   story shows them all.
@@ -286,7 +319,7 @@ Each section is `{ heading, body, image?, imageAlt? }`, shown top to bottom.
 
 - Separate paragraphs inside `body` with **`\n\n`**:
   ```ts
-  body: 'Roots is a documentary I self-directed and edited.\n\nI went all the way back to Zibo…',
+  body: 'Roots is a documentary I self-directed and edited.\n\nI went all the way back to my hometown…',
   ```
 - A section's `image` is optional. When you add one, always add `imageAlt` too.
 
@@ -300,7 +333,7 @@ little comment underneath.
 
 ```ts
     videos: [
-      { youtubeId: 'KWCPm5Gl9iE', title: 'Current situation in Kachorwa (filmed by Aman\'s parents)' },
+      { youtubeId: 'abcDEF12345', title: 'Recap video' },
     ],
 ```
 
@@ -308,12 +341,15 @@ little comment underneath.
 
 | Link | id |
 | --- | --- |
-| `https://www.youtube.com/watch?v=KWCPm5Gl9iE` | `KWCPm5Gl9iE` |
-| `https://youtu.be/KWCPm5Gl9iE?si=xyz` | `KWCPm5Gl9iE` (stop before the `?`) |
-| `https://www.youtube.com/shorts/KWCPm5Gl9iE` | `KWCPm5Gl9iE` |
+| `https://www.youtube.com/watch?v=abcDEF12345` | `abcDEF12345` |
+| `https://youtu.be/abcDEF12345?si=xyz` | `abcDEF12345` (stop before the `?`) |
+| `https://www.youtube.com/shorts/abcDEF12345` | `abcDEF12345` |
 
 The site shows a thumbnail first and only loads YouTube's player when someone taps it, so
 pages stay fast and private.
+
+🔒 A video leads to the channel it's on, and from there to whoever runs it. That is why no
+project has one right now.
 
 **Google Drive videos aren't YouTube**, so they go in `links` instead. Make sure the Drive
 file is shared as **"Anyone with the link → Viewer"**, or your friends will hit a
@@ -323,12 +359,15 @@ file is shared as **"Anyone with the link → Viewer"**, or your friends will hi
 
 ```ts
     links: [
-      { label: 'GoMakeADifference project page', href: 'https://www.gomakeadifference.global/…' },
+      { label: 'Read the final report', href: 'https://example.com/report' },
     ],
 ```
 
 Always use the full address, starting with `https://`. The same Drive sharing rule from
 above applies to Google Docs and PDFs.
+
+🔒 A linked page usually names the people, the school or the organisation behind it, and
+a shared Drive file shows its owner's account. That is why no project has links right now.
 
 ### 5.11 The `placeholder` flag
 
@@ -346,8 +385,8 @@ delete the line. Profiles, songs and contact links have the same flag.
 - **Hide for now:** there's no hide switch, but you can move the block into a comment
   (`/* … */`) so it's easy to bring back.
 
-**Project ids right now:** `cross-generational-connection`, `amnesty-headshave`, `sikao`,
-`set-up-sensei`, `human-libraries`, `anti-racism-council`, `east-asia-regional-leader`,
+**Project ids right now:** `cross-generational-connection`, `headshave`, `water-pumps`,
+`martial-arts-ai`, `human-libraries`, `anti-racism-council`, `east-asia-regional-leader`,
 `symposium`, `korean-language-teaching`, `student-disciplinary-board`, `dance`,
 `basketball`, `rural-factory-workshops`, `robotics`, `chinese-poetry` and `band`.
 
@@ -376,11 +415,11 @@ export const chat: ChatScript = {
       id: 'proudest',                 // unique, lowercase-with-dashes
       q: 'what are you proudest of?', // what the visitor taps
       a: [                            // your reply: one string = one chat bubble
-        'ooh hard to pick one, but sikao is way up there 💧',
-        'aman jayswal and i co-founded it to fight water poverty…',
+        'ooh hard to pick one, but the water pumps are way up there 💧',
+        'my co-founder and i started a small non-profit to fight water poverty…',
       ],
-      openProjectId: 'sikao',         // optional: offers a button that opens this project
-      openLabel: 'open sikao',        // the text on that button
+      openProjectId: 'water-pumps',   // optional: offers a button that opens this project
+      openLabel: 'open the water pumps', // the text on that button
     },
 ```
 
@@ -412,8 +451,8 @@ question in the chat gives the first one away, so keep the two in step if you ch
 
 ```ts
 export const playlist: Playlist = {
-  name: "nina's dance floor",
-  description: "songs i've taught, choreographed & performed 💃",
+  name: "nina's playlist",
+  description: 'songs i love 🎧',
   url: 'https://open.spotify.com/playlist/…', // optional: link to a full playlist
   tracks: [ … ],
 }
@@ -425,7 +464,7 @@ Each song in `tracks`:
     {
       title: 'Lovesick Girls',
       artist: 'BLACKPINK',
-      note: 'the song i taught my very first k-pop dance club, in 9th grade in qingdao', // optional
+      note: 'the song i taught my very first k-pop dance club', // optional
       url: listen('Lovesick Girls BLACKPINK'), // optional "listen" link
       spotifyId: '0abcDEFghiJKLmnoPQRst1',      // (example id) plays the song through Spotify. No id = not on the page
       cover: 'media/music/lovesick-girls.webp', // optional (example path)
@@ -459,35 +498,41 @@ Friends who aren't logged in to Spotify usually hear a 30-second preview in the 
 
 ## 8. 📬 `links.ts`: contact links
 
+The list is **empty on purpose**: an account name is the fastest way to find a person, so
+this site has no contact links, and the letter and the last page simply don't show any.
+Visitors can still leave a note on the Leave page.
+
+If you ever want one, a link looks like this:
+
 ```ts
   {
-    id: 'instagram',      // unique
-    label: 'Instagram',
-    handle: '@ninaa123942', // shown beside the label in the letter
-    href: 'https://www.instagram.com/ninaa123942/',
-    emoji: '📸',
+    id: 'email',          // unique
+    label: 'Email',
+    handle: 'hello@example.com', // shown beside the label in the letter
+    href: 'mailto:hello@example.com',
+    emoji: '✉️',
   },
 ```
 
-- **Add a link:** copy one block and change it. Some examples:
-  - LinkedIn: `href: 'https://www.linkedin.com/in/<you>/'`
-  - Email: `href: 'mailto:you@example.com'` with `handle: 'you@example.com'`
-- **Remove a link:** delete its block.
-- They show on the last page, in the letter (the door's mailbox) and at the end of the
+- Links show on the last page, in the letter (the door's mailbox) and at the end of the
   privacy note.
-- 🔒 **Think before adding an email or phone number.** Anything on the site is public, and
-  bots collect email addresses. Your old site's email and phone were left out on purpose.
-  The guestbook and Instagram are friendlier ways for people to say hi.
+- 🔒 **Think before adding one.** Anything on the site is public, bots collect email
+  addresses, and a social account shows your friends, your photos and your school. An
+  address made just for this site is the safest kind.
 
 ---
 
 ## 9. 📍 `places.ts`: your travel map
 
-Your places are the lights on the glass globe on the **Go** page. Your two homes are
-glowing hearts ♥, everywhere else is a small light ✦. Visitors can drag the globe, or pick
-a country's flag under it: the globe turns to that place and its card comes up, with hello
-in the local language, your note, a photo if there is one, and the projects that happened
-there. The line on the page ("16 countries, 47 places so far.") counts itself.
+Your places are the lights on the glass globe on the **Go** page, each a small light ✦.
+Visitors can drag the globe, or pick a country's flag under it: the globe turns to that
+place and its card comes up, with hello in the local language and your note. The line on
+the page ("16 countries, 42 places so far.") counts itself.
+
+🔒 No place is marked as a home, and the places where you live, study or ran a project
+aren't on the map at all: a pin is a location. Keep notes free of anything that says
+where you live or study, and don't add `relatedProjects` (it would tie a project to a
+town).
 
 ### Adding a place to your map
 
@@ -502,7 +547,7 @@ there. The line on the page ("16 countries, 47 places so far.") counts itself.
        local: '京都',             // in the local script (leave the line out if it's the same)
        country: 'Japan',
        countryCodes: ['JP'],     // the two-letter code (see COUNTRIES near the top)
-       kind: 'visited',          // or 'home' for a heart ♥
+       kind: 'visited',          // ('home' would draw a heart ♥: not used, on purpose)
        lat: 35.01,               // right-click the spot in Google Maps and copy the
        lon: 135.77,              // two numbers (latitude first; west and south are negative)
        emoji: '⛩️',              // shown before the name on its card
@@ -531,19 +576,12 @@ Every place has `note: ''`, empty on purpose: the notes are yours to write. Put 
 two between the quotes and it appears on the place's card. Until you do, the card simply
 has no note, so it never looks unfinished.
 
-- **A photo:** put it in `public/media/` (for example `public/media/places/kyoto.webp`, see
-  [Photos](#10--photos-in-publicmedia)) and add `photo: 'media/places/kyoto.webp'` plus a
-  `photoAlt` describing it. It goes at the top of the place's card (if the crop cuts off
-  a face, `photoFocus: '50% 75%'` moves it: across, then down). Without a photo the card
-  is just words.
-- **Projects that happened there:** `relatedProjects: ['dance', 'basketball']` (project ids
-  from `projects.ts`) adds links to the card that open those projects. Only add a project
-  to the place where it really happened.
+A card can also carry a photo (`photo`, `photoAlt`) and links to projects
+(`relatedProjects`); this site uses neither.
 
 ### Good to know
 
-- The globe starts out facing your homes and turns slowly by itself whenever nobody is
-  touching it.
+- The globe turns slowly by itself whenever nobody is touching it.
 - A country with several places shows "2 of 5 in Japan" on the card, with arrows to step
   through them.
 - Don't edit `src/geo/world.ts` by hand: it's the world's coastlines, generated by a
@@ -553,12 +591,16 @@ has no note, so it never looks unfinished.
 
 ## 10. 📸 Photos in `public/media/`
 
+**This site carries no photos, on purpose** ([Keeping it anonymous](#keeping-it-anonymous)):
+a face, a uniform, a building or a poster in the background can be searched for. The
+folder is empty and every page draws its own pictures. The rest of this section is how
+photos work, should you ever decide to add one that shows nothing identifying.
+
 ### Where they go
 
 ```
 public/media/
-  about/                  ← About Me photos + avatar
-  sikao/                  ← one folder per project, named exactly like the project id
+  my-new-project/         ← one folder per project, named exactly like the project id
     cover.webp
     g1.webp
     g2.webp
@@ -569,9 +611,9 @@ public/media/
 Write the path **starting at `media/`**: no `public/` and **no slash at the start**.
 
 ```ts
-cover: 'media/sikao/cover.webp',   // ✅
-cover: '/media/sikao/cover.webp',  // ❌ the leading slash breaks in a sub-folder
-cover: 'public/media/sikao/cover.webp', // ❌
+cover: 'media/my-new-project/cover.webp',   // ✅
+cover: '/media/my-new-project/cover.webp',  // ❌ the leading slash breaks in a sub-folder
+cover: 'public/media/my-new-project/cover.webp', // ❌
 ```
 
 Why: paths stay relative to wherever the site lives, so it keeps working if it ever moves
@@ -607,16 +649,16 @@ old small copy in thumbnails until you run the script.
 
 ### Alt text (always!)
 
-Every photo needs an `alt` (or `coverAlt` / `imageAlt` / `avatarAlt`) that describes what's
-in it for people using screen readers, for example *"Nina handing out paper surveys to
-young women seated at desks in a crowded yellow classroom"*. Say what's in the picture.
-Don't start with "image of".
+Every photo needs an `alt` (or `coverAlt` / `imageAlt`) that describes what's in it for
+people using screen readers, for example *"Paper surveys being handed out at desks in a
+crowded yellow classroom"*. Say what's in the picture. Don't start with "image of".
 
 ### Privacy check before you upload
 
-Look for phone numbers, emails, addresses, license plates, other people's private messages
-and close-ups of kids' faces. The import of your old site skipped photos like these on
-purpose, and it's a good habit to keep. 💛
+Look for faces (yours and other people's), school uniforms and logos, signs, buildings a
+map search would find, name tags, phone numbers, emails, addresses, license plates and
+other people's private messages. If any of them is in the picture, it doesn't go on this
+site. 💛
 
 ### The link preview image
 
@@ -653,7 +695,7 @@ export const chapters: Chapter[] = [
   A few lines count for themselves (`${placeStats.countries} countries…`,
   `${playlist.tracks.length} songs…`): leave the `${…}` parts as they are and change the
   words around them.
-- **`id`** ties a page to the thing standing in the middle of it (your prints, the film,
+- **`id`** ties a page to the thing standing in the middle of it (your cards, the film,
   the monitor …). **Don't change the ids.**
 - **`category`** is which projects a page shows (a category `id` from `projects.ts`).
 - **Reordering:** move a whole line up or down and the pages, the sky's shapes and the
@@ -665,7 +707,7 @@ Under the list:
 ```ts
 export const door = {
   name: profile.name,       // the brass plate
-  also: 'Ja In · Ziyin',    // the smaller line under it (also under the letter's signature)
+  also: '',                 // a smaller line under it (also under the letter's signature); '' = none
   hint: 'Open the door',
   scroll: 'Scroll down',
 }
@@ -709,9 +751,8 @@ On a phone, if you don't see the ✏️ pencil, switch your browser to **Desktop
 
 - **Edit text:** on github.com, open the file (for example `src/content/profile.ts`) → tap
   the ✏️ pencil → make your change → **Commit changes…** → commit to the default branch.
-- **Add photos:** open the folder (for example `public/media/sikao/`) → **Add file** →
-  **Upload files** → pick your photos → **Commit changes**. On a computer you can drag a
-  whole folder in.
+- **Add a file:** open the folder → **Add file** → **Upload files** → pick it →
+  **Commit changes**. (Remember: no photos on this site.)
 
 ### Then
 

@@ -134,7 +134,7 @@ export type LatLon = { lat: number; lon: number }
 /**
  * The great-circle route between two places (the way planes fly), as an SVG
  * path in viewBox units. On this map it bows gently towards the pole. A route
- * that is shorter across the Pacific (Qingdao → San Francisco) leaves the map
+ * that is shorter across the Pacific (Tokyo → San Francisco) leaves the map
  * at the right edge and comes back in at the left: two subpaths in one `d`.
  */
 export function routePath(a: LatLon, b: LatLon, steps = 64): string {
@@ -232,7 +232,7 @@ export function fitView(
  * Nudges points apart until no two are closer than `gap` viewBox units,
  * moving each as little as it can (same order in, same order out). At world
  * zoom some of Nina's places nearly overlap (Strasbourg and the border pin are
- * 1 unit apart, Kobe and Osaka 3, Suzhou and Changshu 4), so spread the pins
+ * 1 unit apart, Kobe and Osaka 3), so spread the pins
  * before drawing them small, and draw them at their true spots when zoomed in.
  *
  * `weights` (0…1 per point, optional) scale the gap a pair keeps to the

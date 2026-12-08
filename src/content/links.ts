@@ -1,15 +1,12 @@
 import type { ContactLink } from './types'
 
 /*
- * ✏️ Nina — where people can find you. Remove any you don't want public.
+ * ✏️ Nina — where people can find you.
+ *
+ * Empty on purpose: this site is anonymous, and an account name is the fastest
+ * way to find a person. Visitors can still leave a note on the Leave page.
+ * To add a link later, put one of these between the brackets:
+ *
+ *   { id: 'email', label: 'Email', handle: 'hello@example.com', href: 'mailto:hello@example.com', emoji: '✉️' },
  */
-export const links: ContactLink[] = [
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: '@ninaa123942',
-    href: 'https://www.instagram.com/ninaa123942/',
-    emoji: '📸',
-  },
-  { id: 'github', label: 'GitHub', handle: '@nina123123', href: 'https://github.com/nina123123', emoji: '🐙' },
-]
+export const links: ContactLink[] = []

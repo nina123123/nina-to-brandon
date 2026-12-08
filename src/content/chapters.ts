@@ -40,8 +40,8 @@ export const chapters: Chapter[] = [
 export const door = {
   /** the brass plate */
   name: profile.name,
-  /** the smaller line under it */
-  also: 'Ja In · Ziyin',
+  /** a smaller line under it (also under the letter's signature); '' = none */
+  also: '',
   hint: 'Open the door',
   scroll: 'Scroll down',
 }

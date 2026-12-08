@@ -3,9 +3,9 @@
 // AI knows what the site knows and nothing more. `npm run build` runs this first, so the file
 // follows the content by itself; commit it with your content changes.
 //
-// On the way out it takes campus clues out of the text (REDACT below) and then refuses to write a
-// file that still has one (CHECKS below), so the chat can never name her school or where it is. It
-// also passes on the site's public Supabase values, which the chat's daily cap needs.
+// On the way out it can swap wordings (REDACT below) and then refuses to write a file that holds
+// one of the private words (CHECKS below), so the chat can never name what the site leaves out.
+// It also passes on the site's public Supabase values, if any, which the chat's daily cap needs.
 //
 //   node scripts/chat-facts.mjs           write api/_facts.js
 //   node scripts/chat-facts.mjs --check   exit 1 if api/_facts.js is out of date, or couldn't be
@@ -28,11 +28,11 @@ const lines = []
 const say = (...l) => lines.push(...l)
 
 say('## About Nina (the Connect page → About me)')
-say(`Name on the site: ${profile.name}. Tagline: ${profile.tagline}. From: ${profile.origin}.`)
+say(`Name on the site: ${profile.name}. Tagline: ${profile.tagline}.`)
 say(`Superpower: ${profile.superpower}.`)
 say(`Described as: ${profile.describedAs.join(', ')}.`)
 say(...profile.intro, '', ...profile.bio, '')
-say('Fun facts:', ...profile.funFacts.map((f) => `- ${f.back}`), '')
+say('Fun facts:', ...profile.funFacts.map((f) => `- ${typeof f === 'string' ? f : f.back}`), '')
 
 say('## Projects (the Explore, Build, Lead and Keep pages)')
 for (const p of projects) {
@@ -53,7 +53,7 @@ say('')
 
 say('## Places on the globe (the Go page)')
 const byKind = (kind) => places.filter((p) => p.kind === kind)
-say(`Hearts (where she comes from / home): ${byKind('heart').map((p) => `${p.name}, ${p.country}`).join('; ')}`)
+if (byKind('home').length) say(`Hearts (home): ${byKind('home').map((p) => `${p.name}, ${p.country}`).join('; ')}`)
 say(`Places she has been: ${byKind('visited').map((p) => `${p.name}, ${p.country}`).join('; ')}`)
 const notes = places.filter((p) => p.note)
 if (notes.length) say('Her postcard notes:', ...notes.map((p) => `- ${p.name}: ${p.note}`))
@@ -66,30 +66,13 @@ say('')
 
 say('## Contact')
 const ready = links.filter((l) => !l.placeholder && l.href)
-say(ready.length ? ready.map((l) => `${l.label}: ${l.handle}`).join('; ') : 'Contact details are not public yet ("coming soon"). People can leave a note on the Leave page (the guestbook).')
+say(ready.length ? ready.map((l) => `${l.label}: ${l.handle}`).join('; ') : 'There are no contact details on the site, on purpose. People can leave a note on the Leave page (the guestbook).')
 
-// Clues about which campus Nina goes to, taken out of what the AI is told. They are still in the
-// site's own words (src/content/), which is hers to decide; the chat gets the neutral version, so
-// it can't name the school, its buildings or where they are. Applied in order to the text above.
-const REDACT = [
-  [/the castle['’]s library/gi, 'the school library'],
-  [/in front of the castle/gi, 'on campus'],
-  [/\bthe castle\b/gi, 'the school'],
-  [/\bcastles?\b/gi, 'school'],
-  // a room described closely enough to find a photo of it
-  [/,? ?beside a carved stone fireplace/gi, ''],
-  [/,? ?by the carved stone fireplace/gi, ''],
-  [/ ?under a timber-vaulted ceiling/gi, ''],
-  [/\bCowbridge School\b/gi, 'a nearby school'],
-  // one named event, then any other mention of it or of the groups behind it
-  [/Seascapes Prentis x UWY: a SEASCAPES UNESCO Blue Curriculum event/gi, 'an ocean-themed human library for a UNESCO Blue Curriculum event'],
-  [/\bseascapes?\b/gi, 'ocean stories'],
-  [/\bprentis\b/gi, 'a partner group'],
-  [/\bhideout\b/gi, 'another student initiative'],
-  // £ amounts next to "UWC" point at one campus: the number says enough on its own
-  [/£/g, ''],
-  [/([\d,]+) pounds\b/gi, '$1'],
-]
+// Wordings to swap on the way out: [pattern, what the chat is told instead], applied in order to
+// the text above. Empty, because the content itself is written without names of schools, towns or
+// organisations (docs/EDITING.md, "Keeping it anonymous"). Add a pair only for a detail you want
+// on the site but not in the chat.
+const REDACT = []
 
 // .env.local (never committed) and the environment, for the private words below; .env.production
 // for the site's public Supabase values further down
@@ -110,14 +93,13 @@ const toPatterns = (list) =>
       return new RegExp(`${before}${parts.join('[^\\p{L}\\p{N}]*')}${after}`, 'iu')
     })
 
-// What must never reach the chat, checked after the replacements above, so a new clue in the
-// content stops the build instead of quietly reaching the AI. First the campus clues in the site's
-// own words (they're on the site already, so naming them here gives nothing away; api/chat.js has
-// the same list)...
-const CLUES = ['castle', 'cowbridge', 'seascape', 'prentis', 'hideout', 'doughty', '£']
-// ...then the words this site never writes: her legal name, the school's name and where it is,
-// campus slang. A list of those in a public repo would say exactly what it hides, so it lives only
-// in CHAT_PRIVATE_WORDS, in .env.local and in Vercel (docs/CHAT.md), and api/chat.js reads the same
+// What must never reach the chat, checked after the replacements above, so a slip in the content
+// stops the build instead of quietly reaching the AI. First any words that are safe to write here
+// (none are needed: api/chat.js has the same list)...
+const CLUES = []
+// ...then the words this site never writes: her surname, the names of her schools and where they
+// are. A list of those in a public repo would say exactly what it hides, so it lives only in
+// CHAT_PRIVATE_WORDS, in .env.local and in Vercel (docs/CHAT.md), and api/chat.js reads the same
 // one. Without it this part is skipped with a warning, and --check fails.
 const PRIVATE = toPatterns(env.CHAT_PRIVATE_WORDS)
 const CHECKS = [

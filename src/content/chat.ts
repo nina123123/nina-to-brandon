@@ -2,7 +2,8 @@ import type { ChatScript } from './types'
 
 /*
  * ✏️ Nina — the Ask page. Visitors tap a question and you
- * "reply" with these bubbles. Answers are drawn from your old site.
+ * "reply" with these bubbles. Keep the answers free of names, places and dates
+ * that would point at you (docs/EDITING.md, "Keeping it anonymous").
  */
 export const chat: ChatScript = {
   greeting: ['hiii 👋', 'i\'m nina! pick a question and i\'ll answer 💬'],
@@ -12,8 +13,8 @@ export const chat: ChatScript = {
       q: 'who are you?',
       a: [
         'hiii i\'m nina 👋',
-        'also ja in, or ziyin. ziyin yuan on paper lol',
-        'i\'m from south korea & china, born into twin realms of language and culture',
+        'i was born into twin realms of language and culture',
+        'and i love to connect: people, ideas and action 🔗',
       ],
       openApp: 'about',
       openLabel: 'open about me',
@@ -33,23 +34,23 @@ export const chat: ChatScript = {
       id: 'proudest',
       q: 'what are you proudest of?',
       a: [
-        'ooh hard to pick one, but sikao is way up there 💧',
-        'aman jayswal and i co-founded it to fight water poverty in kachorwa, a small town in rural southern nepal, with 4 water pumps',
-        'we were one of 22 uwc teams funded out of 125 by gomakeadifference, and i went to nepal in july 2024 to help with the installation',
+        'ooh hard to pick one, but the water pumps are way up there 💧',
+        'my co-founder and i started a small non-profit to fight water poverty in a rural town, with 4 water pumps',
+        'we won an award grant for it, and i travelled there to help with the installation',
       ],
-      openProjectId: 'sikao',
-      openLabel: 'open sikao',
+      openProjectId: 'water-pumps',
+      openLabel: 'open the water pumps',
     },
     {
       id: 'tech',
       q: 'built anything techy?',
       a: [
-        'yes!! i led the development team at set-up sensei, a student-led startup merging martial arts with ai 🤖',
+        'yes!! i led the development team at a student-led startup merging martial arts with ai 🤖',
         'we rewrote the sensor\'s code so it connects straight to our app, then trained the ai on punch & kick data from taekwondo black belts',
         'i wasn\'t the best coder or designer on the team, but i was the best at connecting everyone',
       ],
-      openProjectId: 'set-up-sensei',
-      openLabel: 'open set-up sensei',
+      openProjectId: 'martial-arts-ai',
+      openLabel: 'open martial arts × ai',
     },
     {
       id: 'hobbies',
@@ -66,9 +67,9 @@ export const chat: ChatScript = {
       id: 'fun-fact',
       q: 'tell me a fun fact!',
       a: [
-        'i\'m 158cm, so i was the shortest on my basketball team but also the fastest 🏀',
-        'in grade 7 i mostly sat on the bench, then i became point guard in the starting 5',
-        'in grade 10 i was captain of the qais girls varsity team and won my first mvp award',
+        'i was the shortest on my basketball team but also the fastest 🏀',
+        'at first i mostly sat on the bench, then i became point guard in the starting 5',
+        'later i was captain of my school\'s girls varsity team and won my first mvp award',
       ],
       openProjectId: 'basketball',
       openLabel: 'open basketball',
@@ -78,19 +79,19 @@ export const chat: ChatScript = {
       q: 'wait, you shaved your head??',
       a: [
         'yep! it was a fundraising head-shave challenge 🧑‍🦲',
-        'i raised £135 for the little dog rescue organization, and wanted to push back on toxic beauty standards in east asia',
+        'i raised money for a dog rescue organization, and wanted to push back on toxic beauty standards in east asia',
         'my first dance after the shave made me realize the confidence i have in myself',
       ],
-      openProjectId: 'amnesty-headshave',
-      openLabel: 'open amnesty headshave',
+      openProjectId: 'headshave',
+      openLabel: 'open headshave',
     },
     {
       id: 'roots',
       q: 'why cross-generational connection?',
       a: [
-        'it started with homework for my chinese class: film a documentary about your roots',
-        'i went all the way back to zibo, my mom\'s hometown, and interviewed my grandmother about her life ⌛',
-        'since then i notice her more and feel so much closer to her, so we brought the idea to my mom\'s factory workshop too',
+        'it started with homework for a school course: film a documentary about your roots',
+        'i went back to my mom\'s hometown and interviewed my grandmother about her life ⌛',
+        'since then i notice her more and feel so much closer to her, so my mom and i brought the idea to a factory workshop too',
       ],
       openProjectId: 'cross-generational-connection',
       openLabel: 'open cross-generational connection',
@@ -114,7 +115,7 @@ export const chat: ChatScript = {
       a: [
         'omg yes let\'s connect!! 🔗',
         'i connect with entrepreneurship, leadership and action, so if you have an idea for change i\'d love to hear it',
-        'drop me a message or sign my guestbook',
+        'leave me a note on the leave page: every note goes up as a firework 🎆',
       ],
       openApp: 'contact',
       openLabel: 'read my letter',

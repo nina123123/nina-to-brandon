@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { chapters } from '../../content/chapters'
 import { playSound } from '../../lib/sound'
 import { openProject, projectsOf } from '../bits'
+import { Drawn } from '../Drawn'
 import { Pic } from '../Pic'
 import type { ChapterProps } from '../Shell'
 import { markGot } from '../site'
 
 /*
  * Build: an old monitor. Its desktop has an icon per initiative; a click on
- * one "runs" it on the screen (the project's photo, its numbers) and from
+ * one "runs" it on the screen (the project's colours, its numbers) and from
  * there the whole story opens.
  */
 
@@ -36,7 +37,11 @@ export function Build({ on }: ChapterProps) {
           <div className="crt__screen" data-running={app ? '' : undefined}>
             {app ? (
               <div className="crt__app" key={app.id}>
-                {app.cover && <Pic className="crt__cover" src={app.cover} alt={app.coverAlt ?? ''} sizes="(min-width: 900px) 520px, 90vw" focus={app.coverFocus} />}
+                {app.cover ? (
+                  <Pic className="crt__cover" src={app.cover} alt={app.coverAlt ?? ''} sizes="(min-width: 900px) 520px, 90vw" focus={app.coverFocus} />
+                ) : (
+                  <Drawn className="crt__cover" colors={app.colors} sign={app.emoji} />
+                )}
                 <div className="crt__shade" />
                 <button type="button" className="crt__quit" onClick={() => setRunning(null)} aria-label={`Close ${app.title}`}>
                   ×
@@ -93,7 +98,7 @@ export function Build({ on }: ChapterProps) {
             <span className="crt__glare" aria-hidden="true" />
           </div>
           <div className="crt__chin" aria-hidden="true">
-            <span className="crt__badge">NINA · 19</span>
+            <span className="crt__badge">NINA</span>
             <span className="crt__led" data-on={app ? '' : undefined} />
           </div>
         </div>

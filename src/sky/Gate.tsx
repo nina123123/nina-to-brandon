@@ -133,12 +133,14 @@ function Leaf() {
         <rect x="60.5" y="335.5" width="139" height="41" rx="1.5" fill="none" stroke="#f3dc9c" strokeWidth="0.8" opacity="0.6" />
         <circle cx="65.5" cy="356" r="1.5" fill="#6f531c" />
         <circle cx="194.5" cy="356" r="1.5" fill="#6f531c" />
-        <text className="door__name" x="130" y="355.5" textAnchor="middle">
+        <text className="door__name" x="130" y={door.also ? 355.5 : 362} textAnchor="middle">
           {door.name}
         </text>
-        <text className="door__also" x="130" y="370.500" textAnchor="middle">
-          {door.also}
-        </text>
+        {door.also && (
+          <text className="door__also" x="130" y="370.500" textAnchor="middle">
+            {door.also}
+          </text>
+        )}
       </g>
 
       {/* the handle: a back plate, a lever and a keyhole */}

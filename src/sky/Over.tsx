@@ -4,6 +4,7 @@ import { links } from '../content/links'
 import { profile } from '../content/profile'
 import { categories, getCategory, getProject, projects } from '../content/projects'
 import type { Project } from '../content/types'
+import { isConfigured } from '../lib/guestbook'
 import { AI_BUILT_IN } from '../lib/ninaChat'
 import { playSound } from '../lib/sound'
 import { Pic } from './Pic'
@@ -178,14 +179,12 @@ function ProjectPage({ project, show }: { project: Project; show: (p: Shown) => 
   )
 }
 
-function AboutPage({ show }: { show: (p: Shown) => void }) {
+function AboutPage() {
   return (
     <article className="read">
       <header className="read__head">
-        {profile.avatar && <Pic className="read__face" src={profile.avatar} alt={profile.avatarAlt ?? profile.name} sizes="120px" eager />}
         <p className="read__kicker">About me</p>
         <h1 className="read__title">{profile.fullName}</h1>
-        {profile.aka && <p className="read__sub">{profile.aka}</p>}
         {(profile.intro ?? []).map((line) => (
           <p key={line} className="read__lead">
             {line}
@@ -195,12 +194,6 @@ function AboutPage({ show }: { show: (p: Shown) => void }) {
       </header>
 
       <ul className="read__stats">
-        {profile.origin && (
-          <li>
-            <b>{profile.origin}</b>
-            <span>where I’m from</span>
-          </li>
-        )}
         {profile.languages && (
           <li>
             <b>{profile.languages.join(' · ')}</b>
@@ -218,22 +211,6 @@ function AboutPage({ show }: { show: (p: Shown) => void }) {
           <p key={i}>{p}</p>
         ))}
       </section>
-
-      {profile.photos && profile.photos.length > 0 && (
-        <section className="read__part">
-          <h2>Photos</h2>
-          <ul className="read__gallery">
-            {profile.photos.map((g) => (
-              <li key={g.src}>
-                <button type="button" onClick={() => show(g)}>
-                  <Pic src={g.src} alt={g.alt} sizes="(min-width: 700px) 330px, 46vw" />
-                </button>
-                {g.caption && <span>{g.caption}</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       <section className="read__part">
         <h2>Fun facts</h2>
@@ -271,6 +248,8 @@ function AboutPage({ show }: { show: (p: Shown) => void }) {
 /** Who serves this build: Vercel, unless the build says otherwise (the GitHub Pages one does). */
 const HOST = import.meta.env.VITE_HOST || 'Vercel'
 
+const HAS_VIDEOS = projects.some((p) => p.videos && p.videos.length > 0)
+
 /** What the site does with visitors' data. Short, plain and true. */
 function PrivacyPage() {
   return (
@@ -284,13 +263,21 @@ function PrivacyPage() {
           Hosted on <b>{HOST}</b>, which keeps standard server logs (such as IP addresses).
         </p>
         <p>No ads, analytics or tracking cookies. Whether sound is on, and which pages you have lit up, stay in this browser.</p>
-        <p>
-          Guestbook notes are stored with <b>Supabase</b> and go up as fireworks for every visitor right away, so please leave personal info out.
-        </p>
-        <p>
-          Likes and the games’ high scores (Hoops, Flags) are kept with Supabase too. The site asks it for the like count and the high scores once when it opens. A like is counted
-          with a random id your browser keeps; a score shows the name you type with it.
-        </p>
+        {isConfigured() ? (
+          <>
+            <p>
+              Guestbook notes are stored with <b>Supabase</b> and go up as fireworks for every visitor right away, so please leave personal info out.
+            </p>
+            <p>
+              Likes and the games’ high scores (Hoops, Flags) are kept with Supabase too. The site asks it for the like count and the high scores once when it opens. A like is
+              counted with a random id your browser keeps; a score shows the name you type with it.
+            </p>
+          </>
+        ) : (
+          <p>
+            Guestbook notes, your like and the games’ high scores (Hoops, Flags) stay in this browser. They aren’t sent anywhere, and no other visitor sees them.
+          </p>
+        )}
         {AI_BUILT_IN ? (
           <p>
             On the <b>Ask</b> page, the question chips are answered in Nina’s own words. Anything you type is sent, with the chat so far, to <b>Anthropic</b> (Claude) to write a
@@ -301,21 +288,30 @@ function PrivacyPage() {
             On the <b>Ask</b> page, every answer is one Nina wrote herself. What you type there is matched to her answers in this browser and isn’t sent anywhere.
           </p>
         )}
-        <p>
-          <b>Spotify</b> and <b>YouTube</b> players load only when you press play (video thumbnails come from YouTube).
-        </p>
-        <p>
-          Questions, or a note you’d like taken down? Reach me on{' '}
-          {links.map((l, i) => (
-            <span key={l.id}>
-              {i > 0 ? ' or ' : ''}
-              <a href={l.href} target="_blank" rel="noreferrer">
-                {l.label}
-              </a>
-            </span>
-          ))}
-          .
-        </p>
+        {HAS_VIDEOS ? (
+          <p>
+            <b>Spotify</b> and <b>YouTube</b> players load only when you press play (video thumbnails come from YouTube).
+          </p>
+        ) : (
+          <p>
+            The <b>Spotify</b> player on the Listen page loads only when you press play.
+          </p>
+        )}
+        <p>This site shows no photos, no surnames and no contact details, on purpose.</p>
+        {links.length > 0 && (
+          <p>
+            Questions, or a note you’d like taken down? Reach me on{' '}
+            {links.map((l, i) => (
+              <span key={l.id}>
+                {i > 0 ? ' or ' : ''}
+                <a href={l.href} target="_blank" rel="noreferrer">
+                  {l.label}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+        )}
       </section>
     </article>
   )
@@ -341,7 +337,7 @@ function Letter() {
         {profile.superpower && <p>My superpower is {profile.superpower}.</p>}
         <p>If you have an idea for change, or just want to say hello, I’d love to hear from you.</p>
         <p className="letter__sign">{profile.name}</p>
-        <p className="letter__also">{door.also}</p>
+        {door.also && <p className="letter__also">{door.also}</p>}
         <div className="letter__ways">
           {links.map((l) => (
             <a key={l.id} href={l.href} target="_blank" rel="noreferrer">
@@ -406,7 +402,7 @@ export default function Over({ route }: { route: Route }) {
         </header>
       </article>
     )
-  } else if (route.kind === 'about') body = <AboutPage show={setPhoto} />
+  } else if (route.kind === 'about') body = <AboutPage />
   else if (route.kind === 'privacy') body = <PrivacyPage />
   else if (route.kind === 'letter') body = <Letter />
   else

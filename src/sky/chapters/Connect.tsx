@@ -2,21 +2,16 @@ import { useState } from 'react'
 import { profile } from '../../content/profile'
 import { playSound } from '../../lib/sound'
 import { hash, vars } from '../bits'
-import { Pic } from '../Pic'
+import { Drawn } from '../Drawn'
 import type { ChapterProps } from '../Shell'
 import { markGot } from '../site'
 
 /*
- * Connect: a small pile of prints of Nina. A tap on the top one slides it to
- * the back of the pile.
+ * Connect: a small pile of cards about Nina, drawn rather than photographed
+ * (profile.moments). A tap on the top one slides it to the back of the pile.
  */
 
-type Print = { src: string; alt: string; caption: string; focus?: string }
-
-const PRINTS: Print[] = [
-  ...(profile.avatar ? [{ src: profile.avatar, alt: profile.avatarAlt ?? profile.name, caption: `Hi, I'm ${profile.name}` }] : []),
-  ...(profile.photos ?? []).map((p) => ({ src: p.src, alt: p.alt, caption: p.caption ?? '', focus: p.focus })),
-]
+const PRINTS = profile.moments ?? []
 
 export function Connect({ on }: ChapterProps) {
   const [top, setTop] = useState(0)
@@ -34,10 +29,10 @@ export function Connect({ on }: ChapterProps) {
         {PRINTS.map((p, i) => {
           const at = (i - top + n) % n
           // the one just sent back is last in the pile
-          const tilt = (hash(p.src) - 0.5) * 13
+          const tilt = (hash(p.caption) - 0.5) * 13
           return (
             <button
-              key={p.src}
+              key={p.caption}
               type="button"
               className="print"
               data-at={Math.min(at, 4)}
@@ -46,10 +41,10 @@ export function Connect({ on }: ChapterProps) {
               onClick={next}
               tabIndex={at === 0 ? 0 : -1}
               aria-hidden={at !== 0}
-              aria-label={at === 0 ? `${p.caption || 'A photo of Nina'}. Next photo` : undefined}
+              aria-label={at === 0 ? `${p.caption}. Next card` : undefined}
             >
               <span className="print__photo">
-                <Pic src={p.src} alt={at === 0 ? p.alt : ''} sizes="(min-width: 900px) 300px, 60vw" focus={p.focus} eager={i < 2} />
+                <Drawn colors={p.colors} sign={p.emoji} />
               </span>
               <span className="print__caption">{p.caption}</span>
             </button>

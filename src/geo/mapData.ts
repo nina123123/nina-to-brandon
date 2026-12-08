@@ -4,8 +4,8 @@ import { project, projectRelative, relativeLon, type LatLon, type Point } from '
 
 /*
  * Everything the map draws, derived once from content/places.ts: where each
- * pin sits (in viewBox units) and the flight arc that links it to the nearer
- * of Nina's two homes 🔗. Pure data, no React.
+ * pin sits (in viewBox units) and, when places.ts marks any home, the flight
+ * arc that links it to the nearer one 🔗. Pure data, no React.
  */
 
 export type Pin = {
@@ -111,7 +111,7 @@ export type ArcPiece = {
 
 export type Arc = {
   id: string
-  /** the visited place (or Busan for the home ↔ home link) */
+  /** the visited place (or the second home for the home ↔ home link) */
   place: Place
   /** the home it flies from */
   from: Place
@@ -153,11 +153,17 @@ export function nearestHome(place: Place): Place {
   return best
 }
 
-/** One arc per visited place, from its nearest home; long routes first so short ones draw on top */
-export const ARCS: Arc[] = places
-  .filter((p) => p.kind !== 'home')
-  .map((p) => buildArc(p.id, nearestHome(p), p))
-  .sort((a, b) => b.len - a.len)
+/**
+ * One arc per visited place, from its nearest home; long routes first so short
+ * ones draw on top. None when no place is marked as a home (as here: a flight
+ * from home would say where home is).
+ */
+export const ARCS: Arc[] = homes.length
+  ? places
+      .filter((p) => p.kind !== 'home')
+      .map((p) => buildArc(p.id, nearestHome(p), p))
+      .sort((a, b) => b.len - a.len)
+  : []
 
 /** The two homes, linked 🔗 (a bigger bow so it reads as its own thing) */
 export const HOME_LINK: Arc | null = homes.length >= 2 ? buildArc('home-link', homes[0], homes[1], 0.42, 140) : null

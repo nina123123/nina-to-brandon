@@ -2,8 +2,8 @@
 
 ## Who this is for
 
-**Nina (Ja In / Ziyin Yuan)**, a builder from South Korea & China 🇰🇷🇨🇳. People describe
-her as **bright, talkative, brave, extroverted and thoughtful**. In her own words, her
+**Nina**, a builder who goes by her first name here and nothing more (see Privacy
+below). People describe her as **bright, talkative, brave, extroverted and thoughtful**. In her own words, her
 superpower is to **🔗 connect**, with her passion for change and her genuineness towards
 the people around her. She connects through explorations, initiatives, leadership and
 long-term pursuits (dance, basketball, robotics, poetry, her band). The site is for
@@ -26,16 +26,20 @@ page, and behind it one long scroll through a sky of small lights.
 - **The sky is the transition.** There are no page changes: the same particles that were a
   record become a hoop as you scroll. The thing in the middle fades in over the shape the
   particles made for it.
-- **Real objects, drawn simply.** Prints, film, a monitor, books, polaroids, a globe, a
+- **Real objects, drawn simply.** Cards, film, a monitor, books, polaroids, a globe, a
   record, game boxes, a note. Each is the object a friend would hand you ("here, look at
-  this"), and each does the one thing that object does: prints shuffle, film runs, a
+  this"), and each does the one thing that object does: cards shuffle, film runs, a
   program runs, books come off the shelf.
+- **Drawn, not photographed.** The site carries no photos. Where a picture would be there
+  is a drawn tile (`src/sky/Drawn.tsx`): the project's two colours and its emoji, pale on
+  paper (a card, a polaroid), dark with cream words on film (a title card for each part of
+  the story) and on the monitor.
 - **Depth is one click away, never required.** The pages can be scrolled through in a
   minute. A story, the games and About open over the sky and close back to the same spot.
 
 ## Vibe: dark, warm, hand-held
 
-- **Black** (`#000`) page; the light comes from the particles and the photographs.
+- **Black** (`#000`) page; the light comes from the particles and the drawn tiles.
 - **White** text at four strengths (`--fg`, `--soft`, `--dim`, `--faint`), hairlines
   (`--hair`).
 - **Gold** (`--gold`, `--gold-deep`) is the one accent: the firefly, a lit tick, the
@@ -43,7 +47,7 @@ page, and behind it one long scroll through a sky of small lights.
   is lit.
 - The objects carry their own colours (the door's green, a book's cloth, paper, film), and
   the guestbook's fireworks take the six inks a visitor can pick.
-- It should feel **made by a person**: slightly rotated prints, handwriting on tape and
+- It should feel **made by a person**: slightly rotated cards, handwriting on tape and
   sticky notes, a door that isn't perfectly symmetrical. No glassmorphism, no gradients as
   decoration, no cards with shadows floating on black.
 
@@ -110,26 +114,28 @@ say what they do ("Read the story →", "Launch").
 - Aim for touch targets of at least 44px. The ticks are thin on purpose (12px wide, 40px
   tall to press): they're a shortcut for what scrolling already does.
 - Overlays are dialogs with a name, close on Escape and give focus back.
-- Photos have real alt text. The canvases are decoration (`aria-hidden`); nothing is said
-  only by the particles.
+- The drawn tiles and the canvases are decoration (`aria-hidden`); nothing is said only by
+  them or by the particles. A photo, if one is ever added, needs real alt text.
 - Everything works without WebGL and with reduced motion.
 
 ## Privacy (non-negotiable too)
 
+- **Nina stays anonymous.** A first name only: no surname or other names, no age, no
+  hometown, no names of schools, organisations, competitions or places where she lives,
+  studies or worked, no exact dates or amounts, no photos, no contact links, no links out
+  to pages that name her. `docs/EDITING.md` ("Keeping it anonymous") has the list.
 - No analytics, ads or tracking cookies. Visitor settings live in `localStorage` only.
-- Third parties load only when a visitor asks for them: Spotify and YouTube players on play
-  (YouTube thumbnails when a project with videos is opened), Supabase when the guestbook
-  page or a game comes up, a round starts, or a like or note is sent. The one exception, so
-  everyone sees them: the site asks Supabase for the like count and the games' high scores
-  in one small request once the door is open. Fonts and flags are self-hosted.
+- No database is connected: guestbook notes, likes and scores stay in the visitor's
+  browser. (If one is connected later, Supabase is asked when the guestbook page or a game
+  comes up, a round starts, or a like or note is sent, plus one small request for the like
+  count and the high scores once the door is open.)
+- Third parties load only when a visitor asks for them: the Spotify player on play. Fonts
+  and flags are self-hosted.
 - A message typed on the Ask page goes, with the chat so far, through the site's own Vercel
   Function to Anthropic (Claude) for the AI reply; nothing of it is stored or logged, and
-  the question chips stay pre-written. The AI is told only what the site says, without
-  campus clues (`docs/CHAT.md`). The page says which answers are the AI's.
-- Other people stay private. Use roles ("my co-founder", "a friend") instead of names, and
-  no recognisable faces of friends, family, classmates or children without their OK.
-- No private contact details (personal email, phone, home address).
-- Photos lose their hidden metadata before they're committed
-  (`python3 scripts/resize-photos.py`).
+  the question chips stay pre-written. The AI is told only what the site says, and its
+  rules forbid guessing the rest (`docs/CHAT.md`). The page says which answers are the AI's.
+- Other people stay private. Use roles ("my co-founder", "a friend") instead of names.
+- No contact details at all (email, phone, address, social accounts).
 - Whenever any of this changes, update the privacy note on the site (`PrivacyPage` in
   `src/sky/Over.tsx`) so it stays true.

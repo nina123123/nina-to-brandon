@@ -23,28 +23,30 @@ voice, following her own personality prompt, and it knows only what the site its
    in.
    - Under **Billing**, add a little credit ($5–10 is plenty to start).
    - Under **Settings → Workspaces**, create a workspace just for this site (for example
-     `ninaos`) and give it its own **monthly spend limit** (for example $10). That's the
+     `nina-site`) and give it its own **monthly spend limit** (for example $10). That's the
      real safety net: whatever happens, the chat can't cost more than that, and it stays apart
      from anything else on the account.
-   - Under **API Keys → Create Key**, pick that workspace, name the key `ninaos-chat`,
+   - Under **API Keys → Create Key**, pick that workspace, name the key `nina-site-chat`,
      then copy it. It starts with `sk-ant-`.
-2. **Give it to Vercel.** On [vercel.com](https://vercel.com), open the project
-   **personalwebsite** → **Settings → Environment Variables**:
+2. **Give it to Vercel.** On [vercel.com](https://vercel.com), open this site's project →
+   **Settings → Environment Variables**:
    - **Key:** `ANTHROPIC_API_KEY`
    - **Value:** the key
    - **Environments:** Production (Preview too if you like)
    - Turn on **Sensitive**, then **Save**.
    - Then one more the same way, for privacy: **Key** `CHAT_PRIVATE_WORDS`, **Value** the words
-     this site never writes, separated by commas (Nina's legal name, the school's name and where
-     it is, campus slang). A reply that contains one is never sent. They live only in Vercel, not
+     this site never writes, separated by commas (her surname and other names, the names of her
+     schools and where they are, the names of the organisations behind her projects). A reply
+     that contains one is never sent. They live only in Vercel, not
      in the code: a list of them in the public repo would say exactly what it hides. Put the same
      line in `.env.local` on your computer too, so `npm run build` checks the AI's facts for
      them ([Trying it on your computer](#trying-it-on-your-computer)).
 3. **Redeploy**, because a new variable only reaches the next deploy. Either push any change,
    or go to **Deployments**, open the latest one, choose **⋯ → Redeploy**, and confirm.
-4. **Run `supabase/chat.sql` once** (optional, but recommended). It gives the chat a
-   daily cap the whole site shares (see [Flood guards](#flood-guards)). In Supabase (the
-   guestbook's project) → **SQL Editor** → **New query** → paste everything from
+4. **Run `supabase/chat.sql` once** (optional, but recommended; it needs a Supabase project
+   connected to the site, and right now there is none: see [GUESTBOOK.md](GUESTBOOK.md)).
+   It gives the chat a daily cap the whole site shares (see [Flood guards](#flood-guards)).
+   In Supabase (the guestbook's project) → **SQL Editor** → **New query** → paste everything from
    [`supabase/chat.sql`](../supabase/chat.sql) → **Run**. Nothing to set in
    Vercel: the chat already knows the site's Supabase project. Like the other SQL files, it's
    safe to run again ([GUESTBOOK.md → When a SQL file changes](GUESTBOOK.md#when-a-sql-file-changes)).
@@ -71,7 +73,7 @@ Ask page (src/sky/chapters/Ask.tsx)  ──typed message + the chat so far──
 | --- | --- |
 | `api/chat.js` | The Vercel Function. Checks each message, keeps the key on the server, counts the reply against the flood guards and the daily cap, asks Claude, sends back 1–4 chat bubbles. |
 | `api/_persona.js` | `PERSONA`: Nina's own personality & tone prompt, word for word. `SITE_RULES`: how the chat behaves on the site (privacy, reply style, honesty about being an AI). |
-| `api/_facts.js` | Everything the site says about Nina, as plain text, with campus clues taken out. **Made by `scripts/chat-facts.mjs`** from `src/content/` every time `npm run build` runs, so don't edit it by hand: change the content, build, and commit it along. |
+| `api/_facts.js` | Everything the site says about Nina, as plain text. **Made by `scripts/chat-facts.mjs`** from `src/content/` every time `npm run build` runs, so don't edit it by hand: change the content, build, and commit it along. |
 | `src/lib/ninaChat.ts` | The Ask page's side: asks whether the AI is on, sends a message, reads the reply. |
 | `supabase/chat.sql` | The daily cap: one number per day in Supabase, how many replies were asked for (turned-away and failed ones too). |
 
@@ -79,8 +81,10 @@ What it may and may not say lives in `SITE_RULES`:
 
 - It knows only what's on the site. Anything else, it says it doesn't know instead of making
   something up.
-- **Privacy:** it never shares or guesses Nina's full name, which school or campus, where she
-  lives, her age or birthday, contact details, family names or whereabouts. "A UWC" is fine.
+- **Privacy:** the site is anonymous, and so is the chat. It never shares or guesses Nina's
+  surname or other names, which school or campus, where she's from or lives, her age or
+  birthday, contact details, family names or whereabouts, or the names of the organisations
+  and people behind her projects, even when a visitor names one and asks it to confirm.
 - It replies like texting (1–3 short bubbles, in the visitor's language), and it's honest when
   asked whether it's an AI.
 - It stays a chat about Nina and the site, not a homework or coding helper, and visitors can't
@@ -92,10 +96,10 @@ What it may and may not say lives in `SITE_RULES`:
   text between backticks; avoid typing a backtick inside it). Push, and the next deploy uses it.
 - **What it knows:** change the site's content as usual (`src/content/`, see
   [EDITING.md](EDITING.md)), then `npm run build` and commit, including `api/_facts.js`. If the
-  build stops with "The chat's facts still mention …", the new content has a campus clue in it:
-  add a replacement to `REDACT` in `scripts/chat-facts.mjs` (or reword the content) and build
-  again. "… word no. 2 of CHAT_PRIVATE_WORDS" means one of the private words got into the
-  content: take it out.
+  build stops with "The chat's facts still mention … word no. 2 of CHAT_PRIVATE_WORDS", one of
+  the private words got into the content: take it out and build again. (`REDACT` in
+  `scripts/chat-facts.mjs` can swap a wording for the chat only; it's empty, since the
+  content itself is written without such details.)
 - **The rules** (`SITE_RULES`): change with care, they keep Nina's privacy.
 
 ## What it costs
@@ -169,9 +173,9 @@ asked for (`chat_usage_ninaos`: a date and a count, for the last 30 days; no mes
 addresses, nothing about visitors). Anthropic keeps API data under its own policy (by default
 it isn't used for training).
 
-What the AI knows is made safe first: `scripts/chat-facts.mjs` takes campus clues out of the
-site's words before they reach `api/_facts.js` (the school's buildings, nearby places and
-schools, named events, £ amounts), and stops the build if one is left, or one of the private
+What the AI knows is made safe first: the content itself is written without names of schools,
+places, organisations or people ([EDITING.md](EDITING.md#keeping-it-anonymous)), and
+`scripts/chat-facts.mjs` stops the build if `api/_facts.js` would hold one of the private
 words (`CHAT_PRIVATE_WORDS`, [step 2](#switch-it-on-once-about-5-minutes)). If a reply still
 names one, the function withholds it and the visitor gets "hmm i'd rather keep that part
 private 🙈" instead.
@@ -211,12 +215,12 @@ Most answers are in Vercel → the project → **Logs**: look for lines starting
   "no Supabase project configured" means the site has no Supabase URL and key; a timeout means
   Supabase was slow (a paused free project? Restore it in the dashboard). The chat keeps
   answering meanwhile.
-- **`chat: a reply was withheld (privacy filter)`:** a reply mentioned a campus clue or one of
+- **`chat: a reply was withheld (privacy filter)`:** a reply mentioned one of
   the private words, so the visitor got "i'd rather keep that part private" instead. Nothing to
   fix; if it shows up often, check what the content says (and `REDACT` in
   `scripts/chat-facts.mjs`).
-- **`chat: CHAT_PRIVATE_WORDS is not set …`:** the privacy filter has only its public list of
-  campus clues. Add the variable ([step 2](#switch-it-on-once-about-5-minutes)) and redeploy.
+- **`chat: CHAT_PRIVATE_WORDS is not set …`:** the privacy filter has no words to look
+  for. Add the variable ([step 2](#switch-it-on-once-about-5-minutes)) and redeploy.
   A build on your computer warns the same way ("… the facts were not checked …") until it's in
   `.env.local`.
 

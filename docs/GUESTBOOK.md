@@ -14,20 +14,22 @@ personal info out.
 After sending, they see *"up it goes. thank you!"* and their own firework has the sky to
 itself for a few seconds.
 
-> **One guestbook, two sites.** This site uses the same Supabase project and table as the
-> first version of the site (`.env.production` is the same), so a note left on either one
-> shows on both: there as a paper note on the wall, here as a firework. Notes written on
-> the first site may carry a sticker; this site doesn't show stickers and sends none. To
-> give this site a guestbook of its own, follow the steps below with a new Supabase
-> project and put its URL and key in `.env.production`.
+> **Not connected, on purpose.** `.env.production` is empty, so right now every note stays
+> in the browser it was written in ([on-device mode](#before-the-table-exists-opens-soon)):
+> nothing a visitor types is sent anywhere, and nobody else sees it. The same goes for the
+> like and the games' scores. Everything below is how to give the site a shared guestbook:
+> use a **new** Supabase project made for this site (never another site's: both would show
+> the same notes, names included) and put its URL and key in `.env.production`. Remember
+> that notes are then public the moment they're sent, with whatever name the visitor types.
 
 The notes live in a free **[Supabase](https://supabase.com)** database (a hosted Postgres
 with a friendly dashboard), in a table of this site's own: **`public.guestbook`**.
 
-> **Status: connected.** `.env.production` has the site's own project URL and publishable
-> key ([step 2](#2-connect-the-site)). If the live guestbook only ever shows three sample
-> notes ([on-device mode](#before-the-table-exists-opens-soon)), the table isn't in that project yet:
-> run `supabase/guestbook.sql` there ([step 1](#1-create-the-project-and-the-table-once)).
+> **Status: not connected.** `.env.production` has no project URL or key
+> ([step 2](#2-connect-the-site)), so the live guestbook shows three sample notes and
+> keeps each visitor's own ([on-device mode](#before-the-table-exists-opens-soon)). Once
+> the values are in: if it still only shows the samples, the table isn't in that project
+> yet; run `supabase/guestbook.sql` there ([step 1](#1-create-the-project-and-the-table-once)).
 > Notes used to wait for approval: if the project was set up before that changed, run
 > `supabase/guestbook.sql` again (SQL Editor → paste everything → Run) so new notes go
 > up right away. Notes that were still waiting stay hidden until you put them up
@@ -94,7 +96,7 @@ updates it).
 | `created_at` | when the note was posted, filled in automatically by the database |
 | `name` | the visitor's name, 1–40 characters |
 | `message` | the note, 1–280 characters |
-| `sticker` | a sticker (the first site lets visitors pick one; notes from this site have none) |
+| `sticker` | a sticker (the table has the column; notes from this site have none) |
 | `color` | one of `lavender`, `peach`, `butter`, `mint`, `sky`, `pink` |
 | `hidden` | **`true` = taken down**. New notes start as `false`, showing. |
 

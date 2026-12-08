@@ -60,13 +60,13 @@ function toPatterns(/** @type {string | undefined} */ list) {
     })
 }
 
-// A reply that still points at her school doesn't go out. First the campus clues in the site's
-// own words, the ones scripts/chat-facts.mjs keeps out of what the AI is told (they're on the site
-// already, so naming them here gives nothing away; keep the two lists in step)...
-const CLUES = [/castle/i, /cowbridge/i, /seascape/i, /prentis/i, /hideout/i, /doughty/i, /£/]
-// ...then the words this site never writes: her legal name, the school's name and where it is,
-// campus slang. A list of those in a public repo would say exactly what it hides, so it lives only
-// in CHAT_PRIVATE_WORDS, set in Vercel: the same list scripts/chat-facts.mjs checks the facts with.
+// A reply that says what the site leaves out doesn't go out. First any words that are safe to
+// write here (none are needed; keep this list in step with the one in scripts/chat-facts.mjs)...
+/** @type {RegExp[]} */
+const CLUES = []
+// ...then the words this site never writes: her surname, the names of her schools and where they
+// are. A list of those in a public repo would say exactly what it hides, so it lives only in
+// CHAT_PRIVATE_WORDS, set in Vercel: the same list scripts/chat-facts.mjs checks the facts with.
 const PRIVATE = toPatterns(process.env.CHAT_PRIVATE_WORDS)
 
 const SYSTEM = `${SITE_RULES}
@@ -296,9 +296,9 @@ export async function POST(/** @type {Request} */ request) {
       else if (!all[0].endsWith('…')) all[0] = `${all[0]}…`
     }
     const bubbles = all.slice(0, MAX_BUBBLES).map(clip)
-    // the last line: whatever the rules and the facts do, a reply that points at the school stays in
+    // the last line: whatever the rules and the facts do, a reply with a private word stays in
     if (!PRIVATE.length && !saidNoWords) {
-      console.error('chat: CHAT_PRIVATE_WORDS is not set, so the privacy filter has only its public list (docs/CHAT.md)')
+      console.error('chat: CHAT_PRIVATE_WORDS is not set, so the privacy filter has no words to look for (docs/CHAT.md)')
       saidNoWords = true
     }
     if ([...CLUES, ...PRIVATE].some((clue) => clue.test(bubbles.join('\n')))) {

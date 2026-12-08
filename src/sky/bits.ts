@@ -20,17 +20,6 @@ export const tip = (text: string) => ({
 
 export const projectsOf = (category: string | undefined): Project[] => projects.filter((p) => p.categoryId === category)
 
-export type Shot = { src: string; alt: string; focus?: string }
-
-/** Every photo a project has: its cover, the ones in its story, its gallery. */
-export function shotsOf(p: Project): Shot[] {
-  const all: Shot[] = []
-  if (p.cover) all.push({ src: p.cover, alt: p.coverAlt ?? p.title, focus: p.coverFocus })
-  for (const s of p.story) if (s.image) all.push({ src: s.image, alt: s.imageAlt ?? s.heading })
-  for (const g of p.gallery ?? []) all.push({ src: g.src, alt: g.alt })
-  return all.filter((s, i) => all.findIndex((o) => o.src === s.src) === i)
-}
-
 /** Open a project to read, from a chapter (whose tick turns gold). */
 export function openProject(id: string, from: ChapterId) {
   hideTip()

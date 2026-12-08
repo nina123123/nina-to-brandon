@@ -13,7 +13,7 @@ import { hideTip, markGot, showTip } from '../site'
 
 /*
  * Go: a glass globe, the land drawn in points of light, with a pin for every
- * place Nina has been (her two homes are hearts). Drag it round; a pin, or a
+ * place Nina has been (a place marked as a home would be a heart; none is). Drag it round; a pin, or a
  * flag underneath, shows the place.
  */
 

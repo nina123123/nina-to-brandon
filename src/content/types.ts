@@ -6,10 +6,9 @@
 export type Profile = {
   /** Short name used in greetings: "hi, i'm {name}" */
   name: string
-  /** Full name, on About me and the last page */
+  /** The name on About me and the last page (here the same first name: see docs/EDITING.md, "Keeping it anonymous") */
   fullName: string
-  age: number
-  /** One-liner under the greeting, e.g. "19 · builder · dreamer" */
+  /** One-liner under the greeting, e.g. "builder · dreamer" */
   tagline: string
   /** Words other people use to describe Nina */
   describedAs: string[]
@@ -19,21 +18,12 @@ export type Profile = {
   currently: { label: string; value: string }[]
   /** A fact, or { front: short teaser for the card front, back: the full fact } */
   funFacts: (string | { front: string; back: string })[]
-  /** Path under /public (e.g. "media/nina.jpg") or undefined for a drawn avatar */
-  avatar?: string
-  avatarAlt?: string
-  location?: string
-  /** Other names, e.g. "Ja In, Ziyin or Nina" */
-  aka?: string
-  /** Where Nina is from, e.g. "South Korea & China 🇰🇷🇨🇳" */
-  origin?: string
   /** Nina's superpower line (her own words) */
   superpower?: string
   /** Short intro lines from her About Me, first person */
   intro?: string[]
-  /** Photos of Nina (the prints on the Connect page, and About me) */
-  /** `focus` is a CSS object-position for square crops (e.g. "50% 6%" keeps a face near the top) */
-  photos?: { src: string; alt: string; caption?: string; focus?: string }[]
+  /** The pile of cards on the Connect page: drawn (two colours and an emoji), not photographed */
+  moments?: { emoji: string; caption: string; colors: [string, string] }[]
   languages?: string[]
   /** True while this is still placeholder copy */
   placeholder?: boolean
@@ -93,7 +83,7 @@ export type Project = {
   /** URL-safe id: the project's address is #/project/<id> */
   id: string
   title: string
-  /** Short clarifier under the title, e.g. "H2OPE for Kachorwa · NGO co-founder" */
+  /** Short clarifier under the title, e.g. "Clean water · co-founder" */
   subtitle?: string
   /** Display year or range, e.g. "2023" or "2022 – now"; '' when undated */
   year: string
@@ -196,13 +186,13 @@ export type PlaceKind = 'home' | 'visited'
 export type Place = {
   /** URL-safe id */
   id: string
-  /** English display name, e.g. "Qingdao" */
+  /** English display name, e.g. "Lisbon" */
   name: string
-  /** Name in the local script, e.g. "青岛" (omit when it's the same as `name` or unsure) */
+  /** Name in the local script, e.g. "Lisboa" (omit when it's the same as `name` or unsure) */
   local?: string
   /** BCP 47 tag of `local`; defaults to the first greeting's `lang` */
   localLang?: string
-  /** Country for display, e.g. "China" */
+  /** Country for display, e.g. "Portugal" */
   country: string
   /** ISO 3166-1 alpha-2 codes for flags and the country filter. The first one is the
    *  country the place counts towards; a border pin lists both sides, e.g. ['FR', 'DE'] */
@@ -218,7 +208,7 @@ export type Place = {
   greetings: [Greeting, ...Greeting[]]
   /** Projects that happened here (ids from projects.ts) */
   relatedProjects?: string[]
-  /** A photo of this place, under /public (e.g. "media/sikao/g1.webp") */
+  /** A photo of this place, under /public (e.g. "media/lisbon/g1.webp") */
   photo?: string
   photoAlt?: string
   /** Focal point of the photo when its card crops it, as a CSS object-position (e.g. "50% 75%") */

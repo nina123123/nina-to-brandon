@@ -1,6 +1,7 @@
 import { chapters } from '../../content/chapters'
 import { useMedia } from '../../lib/useMedia'
 import { hash, openProject, projectsOf, tip, vars } from '../bits'
+import { Drawn } from '../Drawn'
 import { Pic } from '../Pic'
 
 /*
@@ -34,7 +35,7 @@ export function Keep() {
                   <li key={p.id} style={vars({ '--drop': droop(t).toFixed(3), '--tilt': `${((hash(p.id) - 0.5) * 9).toFixed(2)}deg`, '--delay': `${(hash(p.id + 'd') * -4).toFixed(2)}s` })}>
                     <button type="button" className="peg" onClick={() => openProject(p.id, 'keep')} aria-label={`Read: ${p.title}`} {...tip(p.summary.length > 90 ? p.title : p.summary)}>
                       <span className="peg__clip" aria-hidden="true" />
-                      <span className="peg__photo">{p.cover ? <Pic src={p.cover} alt={p.coverAlt ?? ''} sizes="(min-width: 900px) 170px, 30vw" focus={p.coverFocus} /> : <span style={{ background: `linear-gradient(140deg, ${p.colors[0]}, ${p.colors[1]})` }} />}</span>
+                      <span className="peg__photo">{p.cover ? <Pic src={p.cover} alt={p.coverAlt ?? ''} sizes="(min-width: 900px) 170px, 30vw" focus={p.coverFocus} /> : <Drawn colors={p.colors} sign={p.emoji} />}</span>
                       <span className="peg__caption">{p.title}</span>
                     </button>
                   </li>

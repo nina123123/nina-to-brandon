@@ -3,8 +3,8 @@ import type { Greeting, Place, PlaceCountry, PlaceCountryInfo } from './types'
 /*
  * ✏️ Nina — every place on your globe (the Go page) 🗺️
  *
- * Your two homes glow as hearts ♥, every other place is a small light ✦.
- * Picking a pin, or a country's flag, turns the globe to it and shows its card.
+ * Every place is a small light ✦. Picking a pin, or a country's flag, turns the
+ * globe to it and shows its card.
  *
  * To add a place, copy any block below and change:
  *   id        a short unique name, lowercase with dashes ("kyoto", "new-york")
@@ -12,17 +12,15 @@ import type { Greeting, Place, PlaceCountry, PlaceCountryInfo } from './types'
  *   local     its name in the local script ("京都"), or leave it out
  *   country / countryCodes   the country, and its two-letter code (see COUNTRIES below;
  *             add the country there too if it's a new one)
- *   kind      'home' or 'visited'
+ *   kind      'visited' ('home' draws a heart ♥ and starts the flight lines there;
+ *             this site lists no home on purpose)
  *   lat, lon  right-click the spot in Google Maps and copy the two numbers it shows
  *             (latitude first; west and south are negative)
  *   greetings how people say hello there: one of HELLO below, or a new one
- *   note      your note! a line or two about the place, in your words (on its card)
+ *   note      a line or two about the place (on its card); keep it free of anything
+ *             that says where you live or study
  *   noFlag    true: no flag for it (it still counts towards its country)
- * The stats ("16 countries · 45 places") count themselves.
- *
- * The notes are empty on purpose: they're yours to write. A place may also
- * link projects (relatedProjects) and a photo, but only ones that really
- * happened there; each link below says where in your content it comes from.
+ * The stats ("16 countries · 42 places") count themselves.
  */
 
 /** "hello" in every language on the map */
@@ -33,12 +31,10 @@ export const HELLO = {
   fr: { text: 'Bonjour', language: 'French', lang: 'fr' },
   de: { text: 'Hallo', language: 'German', lang: 'de' },
   en: { text: 'Hello', language: 'English', lang: 'en' },
-  cy: { text: 'Shwmae', language: 'Welsh', lang: 'cy' },
   no: { text: 'Hei', language: 'Norwegian', lang: 'no' },
   ne: { text: 'नमस्ते', romanized: 'namaste', language: 'Nepali', lang: 'ne' },
   it: { text: 'Ciao', language: 'Italian', lang: 'it' },
   ban: { text: 'Om Swastiastu', language: 'Balinese', lang: 'ban' },
-  // Dhivehi is written in Thaana, which many phones have no font for: the Latin spelling instead
   darija: { text: 'سلام', romanized: 'salam', language: 'Darija (Moroccan Arabic)', lang: 'ar-MA' },
   au: { text: "G'day", language: 'English', lang: 'en-AU' },
   mi: { text: 'Kia ora', language: 'Māori', lang: 'mi' },
@@ -48,7 +44,7 @@ export const HELLO = {
   ar: { text: 'مرحبا', romanized: 'marhaba', language: 'Arabic', lang: 'ar' },
 } satisfies Record<string, Greeting>
 
-/** Countries on the map, in the order the filter chips show them (your homes first) */
+/** Countries on the map, in the order the filter chips show them */
 export const COUNTRIES: PlaceCountryInfo[] = [
   { code: 'CN', name: 'China', local: '中国', lang: 'zh', continent: 'Asia' },
   { code: 'KR', name: 'South Korea', local: '한국', lang: 'ko', continent: 'Asia' },
@@ -69,42 +65,6 @@ export const COUNTRIES: PlaceCountryInfo[] = [
 ]
 
 export const places: Place[] = [
-  // ── homes ♥ ───────────────────────────────────────────────────────
-  {
-    id: 'qingdao',
-    name: 'Qingdao',
-    local: '青岛',
-    country: 'China',
-    countryCodes: ['CN'],
-    kind: 'home',
-    lat: 36.07,
-    lon: 120.38,
-    emoji: '⛵',
-    greetings: [HELLO.zh],
-    // projects.ts: dance (subtitle "a 9th-grade K-pop club in Qingdao", QAIS section, Qingdao flashmobs);
-    // basketball (QAIS team & captain; profile.ts bio: "Qingdao Amerasia International School (QAIS)");
-    // set-up-sensei ("I pitched to the Qingdao Entrepreneurship Alliance");
-    // cross-generational-connection ("Design Thinking Workshop in Qingdao")
-    relatedProjects: ['dance', 'basketball', 'set-up-sensei', 'cross-generational-connection'],
-    // projects.ts, cross-generational-connection gallery: caption "By the sea in Qingdao"
-    photo: 'media/cross-generational-connection/g7.webp',
-    photoAlt: 'Students in matching light-blue polos gather around an older person in a sun hat at a seaside railing in Qingdao',
-    note: '',
-  },
-  {
-    id: 'busan',
-    name: 'Busan',
-    local: '부산',
-    country: 'South Korea',
-    countryCodes: ['KR'],
-    kind: 'home',
-    lat: 35.18,
-    lon: 129.08,
-    emoji: '🌊',
-    greetings: [HELLO.ko],
-    note: '',
-  },
-
   // ── China 🇨🇳 ─────────────────────────────────────────────────────
   {
     id: 'beijing',
@@ -143,24 +103,6 @@ export const places: Place[] = [
     lon: 120.59,
     emoji: '🛶',
     greetings: [HELLO.zh],
-    note: '',
-  },
-  {
-    id: 'changshu',
-    name: 'Changshu',
-    local: '常熟',
-    country: 'China',
-    countryCodes: ['CN'],
-    kind: 'visited',
-    lat: 31.65,
-    lon: 120.75,
-    emoji: '🌾',
-    greetings: [HELLO.zh],
-    // UWC Changshu China: profile.ts bio ("My school journey has taken me from Qingdao Amerasia
-    // International School (QAIS) to UWC Changshu China");
-    // projects.ts: dance ("Repeated 10th grade · UWC Changshu China"),
-    // basketball ("through frequent changes of school: QAIS, UWC CSC and UWC AC")
-    relatedProjects: ['dance', 'basketball'],
     note: '',
   },
   {
@@ -389,27 +331,6 @@ export const places: Place[] = [
     greetings: [HELLO.ne],
     note: '',
   },
-  {
-    // A village in Bara District, Madhesh Province, near the Indian border.
-    // Approximate: the best source gives it to the minute (26°53′N 85°10′E).
-    id: 'kachorwa',
-    name: 'Kachorwa',
-    country: 'Nepal',
-    countryCodes: ['NP'],
-    kind: 'visited',
-    lat: 26.88,
-    lon: 85.17,
-    approx: true,
-    emoji: '💧',
-    greetings: [HELLO.ne],
-    // projects.ts, sikao: "giving Kachorwa … convenient water access by implementing 4 water pumps";
-    // profile.ts bio: "in July 2024 I travelled to Nepal to facilitate the installation of 4 water pumps in Kachorwa"
-    relatedProjects: ['sikao'],
-    // projects.ts, sikao story: "a plaque on the pump names the project H2OPE for Kachorwa"
-    photo: 'media/sikao/g1.webp',
-    photoAlt: 'A man works a red hand pump on a new concrete platform as fresh water pours into a green bucket; a plaque on the pump names the project H2OPE for Kachorwa',
-    note: '',
-  },
 
   // ── Indonesia 🇮🇩 ─────────────────────────────────────────────────
   {
@@ -587,41 +508,6 @@ export const places: Place[] = [
     lon: -0.13,
     emoji: '🎡',
     greetings: [HELLO.en],
-    note: '',
-  },
-  {
-    // A whole country of the UK, so the pin sits at UWC Atlantic College, St Donat's
-    id: 'wales',
-    name: 'Wales',
-    local: 'Cymru',
-    country: 'UK',
-    countryCodes: ['GB'],
-    kind: 'visited',
-    lat: 51.4,
-    lon: -3.53,
-    emoji: '🐉',
-    greetings: [HELLO.cy],
-    // UWC Atlantic College: profile.ts bio ("then UWC Atlantic College in Wales. At Atlantic, I led ARDEI …,
-    // I was one of four East Asian Regional (National) Leaders …, organized Human Libraries … and shared
-    // Laozi's philosophy of water at Symposium"); projects.ts: human-libraries ("here at Atlantic College"),
-    // east-asia-regional-leader ("200+ sachets … all the way from China to Wales"), anti-racism-council
-    // ("UWC AC"), dance ("11th grade · UWC Atlantic: after shaving", which also places amnesty-headshave
-    // there: "Chili was my first dance after the Amnesty Headshave"), set-up-sensei ("pitched our project
-    // to UWC Atlantic Lighthouse", partners in Cardiff), basketball ("QAIS, UWC CSC and UWC AC")
-    relatedProjects: [
-      'human-libraries',
-      'east-asia-regional-leader',
-      'anti-racism-council',
-      'symposium',
-      'amnesty-headshave',
-      'dance',
-      'set-up-sensei',
-      'basketball',
-    ],
-    // projects.ts, human-libraries: Nina "in front of the castle" (the castle whose library hosts them, at Atlantic College)
-    photo: 'media/human-libraries/g3.webp',
-    photoFocus: '50% 72%',
-    photoAlt: 'Nina smiling in a purple hoodie in front of the castle at UWC Atlantic College, decorated with doodled hearts, the words "Smile, Love, Care", a sun, and the flags of China and South Korea',
     note: '',
   },
 
